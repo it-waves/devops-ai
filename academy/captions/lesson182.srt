@@ -1,0 +1,1235 @@
+1
+00:00:00,500 --> 00:00:01,885
+Your pipeline builds,
+
+2
+00:00:01,885 --> 00:00:02,545
+and tests,
+
+3
+00:00:02,545 --> 00:00:03,204
+and ships.
+
+4
+00:00:03,204 --> 00:00:03,996
+But to ship,
+
+5
+00:00:03,996 --> 00:00:04,985
+it needs power.
+
+6
+00:00:04,985 --> 00:00:06,898
+It has to push to a registry,
+
+7
+00:00:06,898 --> 00:00:08,415
+or deploy to the cloud.
+
+8
+00:00:08,965 --> 00:00:13,935
+And the lazy answer is a password, pasted into the settings, and left there for years.
+
+9
+00:00:14,485 --> 00:00:17,173
+One leak, and a stranger owns your cloud account.
+
+10
+00:00:17,723 --> 00:00:18,945
+Today we fix that,
+
+11
+00:00:18,945 --> 00:00:20,981
+with real runs on real GitHub.
+
+12
+00:00:20,981 --> 00:00:22,949
+A token with the least power.
+
+13
+00:00:22,949 --> 00:00:24,578
+Values that stay hidden.
+
+14
+00:00:24,578 --> 00:00:26,342
+And no stored keys at all.
+
+15
+00:00:27,892 --> 00:00:29,321
+Here is what to expect.
+
+16
+00:00:29,871 --> 00:00:35,695
+One: six new words. Token, permission, secret, environment, OIDC, and approval.
+
+17
+00:00:36,245 --> 00:00:37,390
+Two: a live demo,
+
+18
+00:00:37,390 --> 00:00:38,333
+in four steps.
+
+19
+00:00:38,333 --> 00:00:40,353
+A token with too little power,
+
+20
+00:00:40,353 --> 00:00:41,498
+and what happens.
+
+21
+00:00:41,498 --> 00:00:43,653
+Then exactly the power it needs.
+
+22
+00:00:43,653 --> 00:00:45,539
+Then a short lived identity,
+
+23
+00:00:45,539 --> 00:00:47,155
+instead of a stored key.
+
+24
+00:00:47,155 --> 00:00:47,761
+And last,
+
+25
+00:00:47,761 --> 00:00:48,434
+one build,
+
+26
+00:00:48,434 --> 00:00:50,859
+promoted from staging to production.
+
+27
+00:00:51,409 --> 00:00:55,697
+Three: the trust policy, and the settings that only an owner can change.
+
+28
+00:00:56,247 --> 00:00:59,895
+Four: the mistakes beginners make, and where to find the lab files.
+
+29
+00:01:01,445 --> 00:01:04,709
+Six words. Together they are the whole story of safe shipping.
+
+30
+00:01:05,259 --> 00:01:05,799
+A token.
+
+31
+00:01:05,799 --> 00:01:07,891
+Every run gets a temporary one,
+
+32
+00:01:07,891 --> 00:01:09,510
+called the GitHub token.
+
+33
+00:01:09,510 --> 00:01:11,467
+It expires when the run ends.
+
+34
+00:01:12,017 --> 00:01:14,531
+A permission is what that token may do.
+
+35
+00:01:14,531 --> 00:01:15,434
+Read the code.
+
+36
+00:01:15,434 --> 00:01:16,401
+Write an issue.
+
+37
+00:01:16,401 --> 00:01:18,335
+Never more than the job needs.
+
+38
+00:01:18,335 --> 00:01:20,785
+That idea has a name: least privilege.
+
+39
+00:01:21,335 --> 00:01:24,993
+A secret is a stored value that GitHub hides in the logs,
+
+40
+00:01:24,993 --> 00:01:26,020
+like a password.
+
+41
+00:01:26,020 --> 00:01:28,780
+Use secrets only for what you cannot avoid.
+
+42
+00:01:29,330 --> 00:01:32,241
+An environment is a named place you deploy to,
+
+43
+00:01:32,241 --> 00:01:33,950
+like staging or production.
+
+44
+00:01:33,950 --> 00:01:35,595
+It can have its own rules,
+
+45
+00:01:35,595 --> 00:01:36,861
+and its own secrets.
+
+46
+00:01:37,411 --> 00:01:37,788
+OIDC,
+
+47
+00:01:37,788 --> 00:01:39,071
+Open I D Connect,
+
+48
+00:01:39,071 --> 00:01:41,937
+lets a run prove who it is to a cloud,
+
+49
+00:01:41,937 --> 00:01:44,502
+with a short lived identity token.
+
+50
+00:01:44,502 --> 00:01:46,840
+No password is stored anywhere.
+
+51
+00:01:47,390 --> 00:01:52,254
+And an approval is a person who must say yes, before a job may use an environment.
+
+52
+00:01:52,804 --> 00:01:56,922
+Token, permission, secret, environment, OIDC, approval.
+
+53
+00:02:00,472 --> 00:02:02,574
+The same repository as before,
+
+54
+00:02:02,574 --> 00:02:04,186
+cloud cart actions lab.
+
+55
+00:02:04,186 --> 00:02:06,709
+This time it has no workflow at all.
+
+56
+00:02:06,709 --> 00:02:08,741
+We build a shipping workflow,
+
+57
+00:02:08,741 --> 00:02:10,073
+one idea at a time,
+
+58
+00:02:10,073 --> 00:02:12,525
+and watch every run on real GitHub.
+
+59
+00:02:13,075 --> 00:02:14,384
+Idea one: the token.
+
+60
+00:02:14,384 --> 00:02:16,608
+Every run receives a GitHub token,
+
+61
+00:02:16,608 --> 00:02:18,571
+and we choose its permissions.
+
+62
+00:02:18,571 --> 00:02:21,319
+The safe habit is to start with the least.
+
+63
+00:02:21,319 --> 00:02:23,675
+At the top of the file: permissions,
+
+64
+00:02:23,675 --> 00:02:24,264
+contents,
+
+65
+00:02:24,264 --> 00:02:24,591
+read.
+
+66
+00:02:24,591 --> 00:02:25,638
+In the terminal,
+
+67
+00:02:25,638 --> 00:02:26,946
+we copy the file in,
+
+68
+00:02:26,946 --> 00:02:27,731
+and show it.
+
+69
+00:02:30,681 --> 00:02:32,098
+Read it from the top.
+
+70
+00:02:32,098 --> 00:02:33,986
+The event is a push to main.
+
+71
+00:02:33,986 --> 00:02:36,211
+The token may only read the code.
+
+72
+00:02:36,211 --> 00:02:37,021
+And one job,
+
+73
+00:02:37,021 --> 00:02:37,965
+with one step,
+
+74
+00:02:37,965 --> 00:02:41,135
+that tries to create a label on the repository.
+
+75
+00:02:41,685 --> 00:02:43,388
+Creating a label is a write.
+
+76
+00:02:43,388 --> 00:02:44,666
+Our token only reads,
+
+77
+00:02:44,666 --> 00:02:45,883
+so this should fail.
+
+78
+00:02:45,883 --> 00:02:46,492
+We commit,
+
+79
+00:02:46,492 --> 00:02:47,039
+and push.
+
+80
+00:02:51,889 --> 00:02:57,287
+GitHub starts a fresh machine, hands it a token that can only read, and runs our one step.
+
+81
+00:03:08,837 --> 00:03:13,999
+In Chrome, the Actions tab. A red cross. The run failed, exactly as we planned.
+
+82
+00:03:14,549 --> 00:03:16,057
+The log tells us why.
+
+83
+00:03:16,057 --> 00:03:20,077
+In the terminal: resource not accessible by integration,
+
+84
+00:03:20,077 --> 00:03:20,723
+HTTP 403.
+
+85
+00:03:20,723 --> 00:03:22,877
+Four oh three means forbidden.
+
+86
+00:03:22,877 --> 00:03:25,174
+It is the message you will meet,
+
+87
+00:03:25,174 --> 00:03:28,117
+whenever a token is missing a permission.
+
+88
+00:03:28,667 --> 00:03:31,375
+The fix is not to give the token everything.
+
+89
+00:03:31,375 --> 00:03:34,883
+We give this one job the one permission it needs: issues,
+
+90
+00:03:34,883 --> 00:03:35,252
+write.
+
+91
+00:03:35,252 --> 00:03:36,667
+Look at the difference.
+
+92
+00:03:40,117 --> 00:03:41,995
+The workflow stays read only.
+
+93
+00:03:41,995 --> 00:03:44,002
+Only this job may write issues.
+
+94
+00:03:44,002 --> 00:03:46,721
+If a step in this job is ever compromised,
+
+95
+00:03:46,721 --> 00:03:48,857
+the damage has a fence around it.
+
+96
+00:03:48,857 --> 00:03:51,317
+And a second step cleans up the label.
+
+97
+00:03:51,867 --> 00:03:53,041
+We commit, and push.
+
+98
+00:03:57,291 --> 00:04:02,091
+Same machine, same job. But now the token carries one extra permission.
+
+99
+00:04:13,541 --> 00:04:13,938
+Green.
+
+100
+00:04:13,938 --> 00:04:17,314
+And the log shows the permissions the job received.
+
+101
+00:04:17,314 --> 00:04:17,777
+Issues,
+
+102
+00:04:17,777 --> 00:04:18,175
+write.
+
+103
+00:04:18,175 --> 00:04:18,770
+Contents,
+
+104
+00:04:18,770 --> 00:04:19,101
+read.
+
+105
+00:04:19,101 --> 00:04:19,962
+Nothing else.
+
+106
+00:04:20,512 --> 00:04:21,721
+Idea two: secrets.
+
+107
+00:04:21,721 --> 00:04:24,205
+We have no stored secret in this lab,
+
+108
+00:04:24,205 --> 00:04:26,757
+but we can watch how GitHub hides one.
+
+109
+00:04:26,757 --> 00:04:29,107
+A step makes a value while it runs,
+
+110
+00:04:29,107 --> 00:04:31,121
+and tells the runner: mask it.
+
+111
+00:04:31,121 --> 00:04:32,800
+The command is: add mask.
+
+112
+00:04:33,350 --> 00:04:36,102
+We replace the file with a new version, and show it.
+
+113
+00:04:39,552 --> 00:04:40,184
+Two steps.
+
+114
+00:04:40,184 --> 00:04:41,701
+The first makes a value,
+
+115
+00:04:41,701 --> 00:04:42,270
+masks it,
+
+116
+00:04:42,270 --> 00:04:43,913
+and then prints it anyway.
+
+117
+00:04:43,913 --> 00:04:46,758
+The second asks GitHub for an identity token,
+
+118
+00:04:46,758 --> 00:04:47,706
+and decodes it.
+
+119
+00:04:47,706 --> 00:04:49,792
+We come back to that in a minute.
+
+120
+00:04:50,342 --> 00:04:51,515
+We commit, and push.
+
+121
+00:04:55,965 --> 00:05:00,339
+A fresh machine again, with a new permission, I D token, write. We will see why.
+
+122
+00:05:08,089 --> 00:05:10,034
+In the terminal: the value is,
+
+123
+00:05:10,034 --> 00:05:10,812
+three stars.
+
+124
+00:05:10,812 --> 00:05:11,720
+We printed it,
+
+125
+00:05:11,720 --> 00:05:12,887
+and GitHub hid it.
+
+126
+00:05:12,887 --> 00:05:16,065
+Secrets from the settings get the same treatment.
+
+127
+00:05:16,065 --> 00:05:17,816
+But a mask is a safety net,
+
+128
+00:05:17,816 --> 00:05:18,529
+not a plan.
+
+129
+00:05:18,529 --> 00:05:19,566
+Encode a secret,
+
+130
+00:05:19,566 --> 00:05:21,317
+and the copy is not hidden.
+
+131
+00:05:21,317 --> 00:05:22,809
+So never print secrets.
+
+132
+00:05:23,359 --> 00:05:24,051
+Idea three,
+
+133
+00:05:24,051 --> 00:05:26,193
+the big one: no stored key at all.
+
+134
+00:05:26,193 --> 00:05:28,649
+Think about how a deploy usually works.
+
+135
+00:05:28,649 --> 00:05:30,097
+You create a cloud key,
+
+136
+00:05:30,097 --> 00:05:31,734
+paste it into the secrets,
+
+137
+00:05:31,734 --> 00:05:33,561
+and it lives there for years,
+
+138
+00:05:33,561 --> 00:05:34,568
+with full power,
+
+139
+00:05:34,568 --> 00:05:36,457
+even when nobody is deploying.
+
+140
+00:05:37,007 --> 00:05:38,822
+OIDC changes the question.
+
+141
+00:05:38,822 --> 00:05:41,265
+Instead of a key stored in advance,
+
+142
+00:05:41,265 --> 00:05:44,615
+the run asks GitHub for a signed identity token,
+
+143
+00:05:44,615 --> 00:05:45,313
+right now.
+
+144
+00:05:45,313 --> 00:05:47,476
+The cloud checks the signature,
+
+145
+00:05:47,476 --> 00:05:48,942
+checks who is asking,
+
+146
+00:05:48,942 --> 00:05:51,175
+and hands back temporary access,
+
+147
+00:05:51,175 --> 00:05:52,431
+for about an hour.
+
+148
+00:05:52,981 --> 00:05:57,973
+That is the token our second step asked for. In the terminal, its claims, decoded.
+
+149
+00:05:58,523 --> 00:05:59,775
+Four claims matter.
+
+150
+00:05:59,775 --> 00:06:00,500
+The issuer,
+
+151
+00:06:00,500 --> 00:06:01,950
+who signed it: GitHub.
+
+152
+00:06:01,950 --> 00:06:02,806
+The audience,
+
+153
+00:06:02,806 --> 00:06:04,520
+who it is meant for: here,
+
+154
+00:06:04,520 --> 00:06:06,431
+the token service of a cloud.
+
+155
+00:06:06,431 --> 00:06:07,221
+The subject,
+
+156
+00:06:07,221 --> 00:06:08,671
+which names the owner,
+
+157
+00:06:08,671 --> 00:06:09,659
+the repository,
+
+158
+00:06:09,659 --> 00:06:10,648
+and the branch.
+
+159
+00:06:10,648 --> 00:06:11,439
+And the ref,
+
+160
+00:06:11,439 --> 00:06:12,625
+the branch itself.
+
+161
+00:06:13,175 --> 00:06:16,409
+A cloud then says: accept tokens from GitHub,
+
+162
+00:06:16,409 --> 00:06:19,572
+only when the subject matches my repository.
+
+163
+00:06:19,572 --> 00:06:20,938
+Another repository,
+
+164
+00:06:20,938 --> 00:06:22,232
+or another branch,
+
+165
+00:06:22,232 --> 00:06:23,166
+gets nothing.
+
+166
+00:06:23,166 --> 00:06:25,754
+That is why OIDC beats a stored key.
+
+167
+00:06:25,754 --> 00:06:26,976
+Nothing to steal.
+
+168
+00:06:26,976 --> 00:06:28,270
+Nothing to rotate.
+
+169
+00:06:28,270 --> 00:06:31,073
+And a token that is useless in an hour.
+
+170
+00:06:31,623 --> 00:06:33,244
+Idea four: environments,
+
+171
+00:06:33,244 --> 00:06:34,190
+and promotion.
+
+172
+00:06:34,190 --> 00:06:37,161
+Staging and production are different places,
+
+173
+00:06:37,161 --> 00:06:38,579
+with different rules.
+
+174
+00:06:38,579 --> 00:06:40,876
+A job names the one it deploys to,
+
+175
+00:06:40,876 --> 00:06:43,037
+with a single line: environment.
+
+176
+00:06:43,587 --> 00:06:45,190
+We replace the file again.
+
+177
+00:06:45,190 --> 00:06:46,608
+The whole file is long,
+
+178
+00:06:46,608 --> 00:06:49,568
+so we show only the lines that matter: the jobs,
+
+179
+00:06:49,568 --> 00:06:50,185
+the needs,
+
+180
+00:06:50,185 --> 00:06:51,480
+and the environments.
+
+181
+00:06:53,030 --> 00:06:53,784
+Three jobs.
+
+182
+00:06:53,784 --> 00:06:54,195
+Build,
+
+183
+00:06:54,195 --> 00:06:54,537
+once.
+
+184
+00:06:54,537 --> 00:06:55,428
+Then staging,
+
+185
+00:06:55,428 --> 00:06:56,661
+which needs build.
+
+186
+00:06:56,661 --> 00:06:57,757
+Then production,
+
+187
+00:06:57,757 --> 00:06:59,127
+which needs staging.
+
+188
+00:06:59,127 --> 00:07:02,347
+And a job that names an environment creates it,
+
+189
+00:07:02,347 --> 00:07:04,059
+if it does not exist yet.
+
+190
+00:07:04,609 --> 00:07:06,963
+The build uploads the jar one time.
+
+191
+00:07:06,963 --> 00:07:09,653
+Both deploy jobs download that same jar.
+
+192
+00:07:09,653 --> 00:07:11,805
+We never rebuild for production.
+
+193
+00:07:11,805 --> 00:07:13,889
+What we tested is what we ship.
+
+194
+00:07:14,439 --> 00:07:15,613
+We commit, and push.
+
+195
+00:07:19,563 --> 00:07:24,149
+Three machines, one after another. Build first, then staging, then production.
+
+196
+00:08:07,199 --> 00:08:07,863
+In Chrome,
+
+197
+00:08:07,863 --> 00:08:08,394
+the run.
+
+198
+00:08:08,394 --> 00:08:10,585
+The graph shows the chain: build,
+
+199
+00:08:10,585 --> 00:08:11,448
+then staging,
+
+200
+00:08:11,448 --> 00:08:12,511
+then production.
+
+201
+00:08:12,511 --> 00:08:13,175
+One build,
+
+202
+00:08:13,175 --> 00:08:14,303
+promoted forward.
+
+203
+00:08:14,853 --> 00:08:15,747
+Now the proof.
+
+204
+00:08:15,747 --> 00:08:16,769
+In the terminal,
+
+205
+00:08:16,769 --> 00:08:18,492
+the fingerprint of the jar,
+
+206
+00:08:18,492 --> 00:08:19,194
+in staging,
+
+207
+00:08:19,194 --> 00:08:20,727
+and again in production.
+
+208
+00:08:20,727 --> 00:08:23,344
+The same fingerprint means the same file.
+
+209
+00:08:23,894 --> 00:08:28,170
+And the identity token in production now carries the environment.
+
+210
+00:08:28,170 --> 00:08:30,473
+The subject ends with: environment,
+
+211
+00:08:30,473 --> 00:08:31,196
+production.
+
+212
+00:08:31,196 --> 00:08:36,459
+A cloud can say: only the production environment may assume the production role.
+
+213
+00:08:37,009 --> 00:08:38,873
+That is a safe release path.
+
+214
+00:08:38,873 --> 00:08:39,938
+Least privilege.
+
+215
+00:08:39,938 --> 00:08:40,869
+Hidden values.
+
+216
+00:08:40,869 --> 00:08:41,868
+No stored keys.
+
+217
+00:08:41,868 --> 00:08:42,799
+And one build,
+
+218
+00:08:42,799 --> 00:08:44,796
+promoted through environments.
+
+219
+00:08:46,346 --> 00:08:52,127
+Here is the other half of OIDC, the trust policy. It lives in your cloud, not in GitHub.
+
+220
+00:08:52,677 --> 00:08:53,175
+In AWS,
+
+221
+00:08:53,175 --> 00:08:56,301
+you register GitHub as an identity provider,
+
+222
+00:08:56,301 --> 00:08:57,580
+and create a role.
+
+223
+00:08:57,580 --> 00:08:59,569
+The role has a trust policy,
+
+224
+00:08:59,569 --> 00:09:01,061
+a list of conditions.
+
+225
+00:09:01,611 --> 00:09:04,573
+The audience must be the cloud's token service.
+
+226
+00:09:04,573 --> 00:09:06,968
+And the subject must match: our owner,
+
+227
+00:09:06,968 --> 00:09:07,914
+our repository,
+
+228
+00:09:07,914 --> 00:09:09,867
+and the production environment.
+
+229
+00:09:10,417 --> 00:09:12,972
+A token from another repository fails.
+
+230
+00:09:12,972 --> 00:09:15,594
+A token from another environment fails.
+
+231
+00:09:15,594 --> 00:09:19,292
+So only the exact job you intended can assume the role.
+
+232
+00:09:19,842 --> 00:09:21,983
+The workflow then uses one action,
+
+233
+00:09:21,983 --> 00:09:24,754
+to swap the token for temporary credentials.
+
+234
+00:09:24,754 --> 00:09:26,391
+Not one secret was stored.
+
+235
+00:09:26,391 --> 00:09:29,918
+We could not use a real cloud account in this recording,
+
+236
+00:09:29,918 --> 00:09:32,059
+so this screen is an illustration,
+
+237
+00:09:32,059 --> 00:09:34,263
+with the real subject from our run.
+
+238
+00:09:35,813 --> 00:09:40,890
+The last pieces live in the repository settings, because only an owner can change them.
+
+239
+00:09:41,440 --> 00:09:42,043
+Settings,
+
+240
+00:09:42,043 --> 00:09:43,249
+then Environments,
+
+241
+00:09:43,249 --> 00:09:44,321
+then production.
+
+242
+00:09:44,321 --> 00:09:45,862
+Add required reviewers.
+
+243
+00:09:45,862 --> 00:09:47,872
+When a job targets production,
+
+244
+00:09:47,872 --> 00:09:48,877
+the run pauses,
+
+245
+00:09:48,877 --> 00:09:51,021
+and the reviewer gets a request.
+
+246
+00:09:51,021 --> 00:09:53,366
+Nothing deploys until they approve.
+
+247
+00:09:53,916 --> 00:09:57,798
+Add a deployment branch rule: only main may deploy to production.
+
+248
+00:09:57,798 --> 00:09:59,770
+A feature branch cannot reach it,
+
+249
+00:09:59,770 --> 00:10:01,681
+however the workflow is written.
+
+250
+00:10:02,231 --> 00:10:03,034
+And secrets.
+
+251
+00:10:03,034 --> 00:10:05,443
+A secret can live in the repository,
+
+252
+00:10:05,443 --> 00:10:06,915
+or in one environment.
+
+253
+00:10:06,915 --> 00:10:10,528
+Keep production secrets in the production environment,
+
+254
+00:10:10,528 --> 00:10:13,004
+so a staging job can never read them.
+
+255
+00:10:13,554 --> 00:10:16,527
+Variables are for values that are not secret,
+
+256
+00:10:16,527 --> 00:10:17,452
+like a region,
+
+257
+00:10:17,452 --> 00:10:18,443
+or a host name.
+
+258
+00:10:18,443 --> 00:10:19,368
+In a workflow,
+
+259
+00:10:19,368 --> 00:10:21,416
+a secret is read with: secrets,
+
+260
+00:10:21,416 --> 00:10:21,680
+dot,
+
+261
+00:10:21,680 --> 00:10:22,010
+name.
+
+262
+00:10:22,010 --> 00:10:23,860
+GitHub hides it in the logs,
+
+263
+00:10:23,860 --> 00:10:27,229
+and does not pass it to a pull request from a fork.
+
+264
+00:10:27,779 --> 00:10:29,840
+Set this up in your own repository,
+
+265
+00:10:29,840 --> 00:10:31,312
+as part of your practice.
+
+266
+00:10:31,312 --> 00:10:34,374
+We could not apply these settings in this recording,
+
+267
+00:10:34,374 --> 00:10:36,376
+so this screen is an illustration.
+
+268
+00:10:37,926 --> 00:10:40,102
+Beginner mistakes, and how to spot them.
+
+269
+00:10:40,652 --> 00:10:41,587
+Four oh three,
+
+270
+00:10:41,587 --> 00:10:46,194
+resource not accessible by integration: the token lacks a permission.
+
+271
+00:10:46,194 --> 00:10:47,797
+Add that one permission,
+
+272
+00:10:47,797 --> 00:10:48,865
+to that one job.
+
+273
+00:10:49,415 --> 00:10:55,005
+Printing a secret to debug. A mask hides only the exact value. Never print secrets.
+
+274
+00:10:55,555 --> 00:11:00,931
+A pull request from a fork has no secrets. That is by design. Do not work around it.
+
+275
+00:11:01,481 --> 00:11:07,070
+OIDC fails to get a token: the job is missing the permission, I D token, write.
+
+276
+00:11:07,620 --> 00:11:12,286
+A production job runs without approval: the environment name is misspelled,
+
+277
+00:11:12,286 --> 00:11:13,841
+so GitHub made a new one,
+
+278
+00:11:13,841 --> 00:11:15,023
+with no protection.
+
+279
+00:11:16,573 --> 00:11:19,368
+Where to find the lab. Pause here, and write it down.
+
+280
+00:11:19,918 --> 00:11:28,152
+One: the repository, github.com/it-waves/devops-ai, in the folder academy/lab.
+
+281
+00:11:28,702 --> 00:11:33,310
+Two: the files, four versions of ship dot YML, numbered one to four.
+
+282
+00:11:33,860 --> 00:11:38,532
+Three: in your own free repository, add them one by one, and watch each run.
+
+283
+00:11:39,082 --> 00:11:43,584
+Four: add a required reviewer to production, in your repository settings.
+
+284
+00:11:44,134 --> 00:11:47,462
+Five: when you finish, delete the practice repository.
+
+285
+00:11:48,012 --> 00:11:49,654
+The link is in the description.
+
+286
+00:11:51,204 --> 00:11:53,444
+Your turn, in your own repository.
+
+287
+00:11:53,994 --> 00:11:58,346
+One: set permissions to contents read, and make a step fail with 403.
+
+288
+00:11:58,896 --> 00:12:02,565
+Two: give one job exactly one permission, and watch it pass.
+
+289
+00:12:03,115 --> 00:12:06,870
+Three: print the identity token claims, and find the subject.
+
+290
+00:12:07,420 --> 00:12:11,132
+Four: add staging and production, and promote one artifact.
+
+291
+00:12:11,682 --> 00:12:15,351
+Five: in the settings, add a required reviewer to production.
+
+292
+00:12:15,901 --> 00:12:17,629
+Pause the video, and do it now.
+
+293
+00:12:33,179 --> 00:12:34,054
+Quick check.
+
+294
+00:12:34,604 --> 00:12:36,630
+What is least privilege, for a token?
+
+295
+00:12:37,180 --> 00:12:39,740
+Why is OIDC safer than a stored key?
+
+296
+00:12:40,290 --> 00:12:42,786
+Why promote one build, instead of rebuilding?
+
+297
+00:12:43,336 --> 00:12:45,086
+What does a required reviewer do?
+
+298
+00:12:45,636 --> 00:12:48,073
+Objectives covered: M C twenty,
+
+299
+00:12:48,073 --> 00:12:49,252
+objective five,
+
+300
+00:12:49,252 --> 00:12:49,881
+secrets,
+
+301
+00:12:49,881 --> 00:12:50,903
+environments,
+
+302
+00:12:50,903 --> 00:12:52,160
+and permissions.
+
+303
+00:12:52,160 --> 00:12:53,261
+Objective six,
+
+304
+00:12:53,261 --> 00:12:53,654
+OIDC.
+
+305
+00:12:53,654 --> 00:12:55,226
+And objective seven,
+
+306
+00:12:55,226 --> 00:12:57,113
+approvals and promotion.
+
+307
+00:12:57,663 --> 00:12:59,732
+Pause the video, and answer out loud.
+
+308
+00:13:10,282 --> 00:13:13,568
+Next: the mastery lab. Break it, fix it, and prove it.
+
+309
+00:13:14,118 --> 00:13:17,446
+If this helped, like, share and subscribe, so you do not miss it.

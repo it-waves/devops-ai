@@ -1,0 +1,31 @@
+Lesson 182 of the DevOps Engineering Bootcamp, the third lesson of the GitHub Actions domain. We ship the Cloud Cart pipeline without storing long-lived secrets, live on GitHub. A token with too little power fails with a 403, and we give the job exactly the one permission it needs. A runtime value is masked in the log. A run asks GitHub for a short-lived OIDC identity token, and we decode its claims. Then one build is promoted from staging to production, with the same jar fingerprint in both.
+
+Six words to know: token, permission, secret, environment, OIDC, approval.
+
+Chapters
+0:00 Ship without secrets
+0:27 What to expect
+1:01 Six more words
+1:58 Live: token, secrets, OIDC, environments
+8:46 The trust policy
+9:35 Approvals and secrets in settings
+10:37 Beginner mistakes
+11:16 Where to find the lab
+11:51 Your turn
+12:33 Quick check
+
+Objectives covered: MC20-O05, MC20-O06 and MC20-O07 (secrets, environments and permissions, OIDC, approvals and promotion).
+
+Lab files: github.com/it-waves/devops-ai, folder academy/lab/lab182 (ship-1.yml to ship-4.yml). Use a throwaway repository of your own, and delete it when you are done.
+
+Honest notes: the GitHub pages and terminal are a real recording of a public throwaway repository and real GitHub-hosted runners. GitHub asks you to sign in to view raw logs, so the logs shown in the terminal are read with the gh command line tool. Repository settings for secrets, environment protection and required reviewers could not be changed from the recording environment, so the approvals and secrets screen is a labelled illustration, and the demo does not store a real secret: the masked value is created while the run executes. The trust policy screen is also an illustration, because no real cloud account was used; the subject shown comes from the real run. Environments were created by naming them in the workflow. In the first part of the live recording, a small area of the repository page is covered by a white box. The narration is synthetic speech. The hook, plan, vocabulary, mistakes, your-turn and recap screens are labelled illustrations, not captures.
+
+Previous lesson: GitHub Actions Faster and Safer: Cache, Artifacts, Matrix, Reusable Workflows, Live | Lesson 181 https://youtu.be/OX63FKK9AMc
+Next: the GitHub Actions mastery lab, where you break it, fix it, and prove it.
+
+If this helped, like, share and subscribe to DevOps Simplified so you do not miss the next lesson.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#devops #githubactions #oidc #cicd #devopsbootcamp

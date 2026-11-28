@@ -1,0 +1,23 @@
+name: Ship
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  oidc:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Mask a runtime value
+        run: |
+          VALUE=$(date +%s | sha256sum | cut -c1-16)
+          echo "::add-mask::$VALUE"
+          echo "The value is $VALUE"
+      - name: Ask GitHub for an identity token
+        run: |
+          URL="$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com"
+          TOKEN=$(curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$URL" | jq -r .value)
+          echo "$TOKEN" | cut -d. -f2 | tr '_-' '/+' | awk '{ while (length($0) % 4) $0 = $0 "="; print }' | base64 -d | jq '{iss, aud, sub, repository, ref, environment}'
