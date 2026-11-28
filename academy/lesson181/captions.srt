@@ -1,0 +1,1371 @@
+1
+00:00:00,500 --> 00:00:01,780
+Your pipeline works.
+
+2
+00:00:01,780 --> 00:00:03,956
+But every run starts from nothing,
+
+3
+00:00:03,956 --> 00:00:06,580
+so it downloads the same libraries again,
+
+4
+00:00:06,580 --> 00:00:07,732
+every single time.
+
+5
+00:00:08,282 --> 00:00:09,288
+It builds a jar,
+
+6
+00:00:09,288 --> 00:00:11,551
+and then the machine is thrown away,
+
+7
+00:00:11,551 --> 00:00:12,808
+and the jar is gone.
+
+8
+00:00:12,808 --> 00:00:15,386
+And it tests on only one version of Java.
+
+9
+00:00:15,936 --> 00:00:20,267
+And nothing stops a teammate from merging a pull request whose tests are red.
+
+10
+00:00:20,817 --> 00:00:26,193
+Today we fix all of it, with real runs on real GitHub. Faster, smarter, and safer.
+
+11
+00:00:27,743 --> 00:00:29,172
+Here is what to expect.
+
+12
+00:00:29,722 --> 00:00:31,103
+One: six new words.
+
+13
+00:00:31,103 --> 00:00:31,539
+Cache,
+
+14
+00:00:31,539 --> 00:00:32,193
+artifact,
+
+15
+00:00:32,193 --> 00:00:32,702
+matrix,
+
+16
+00:00:32,702 --> 00:00:34,010
+reusable workflow,
+
+17
+00:00:34,010 --> 00:00:35,100
+required check,
+
+18
+00:00:35,100 --> 00:00:36,336
+and pull request.
+
+19
+00:00:36,886 --> 00:00:37,994
+Two: a live demo.
+
+20
+00:00:37,994 --> 00:00:39,558
+We measure the pipeline,
+
+21
+00:00:39,558 --> 00:00:41,708
+then make it faster with a cache,
+
+22
+00:00:41,708 --> 00:00:43,533
+keep the jar as an artifact,
+
+23
+00:00:43,533 --> 00:00:46,400
+and test on two Java versions with a matrix.
+
+24
+00:00:46,950 --> 00:00:49,831
+Then we move the build into a reusable workflow,
+
+25
+00:00:49,831 --> 00:00:52,412
+and open a pull request with a broken test.
+
+26
+00:00:52,962 --> 00:00:55,372
+Three: the rule that guards the main branch.
+
+27
+00:00:55,922 --> 00:00:59,570
+Four: the mistakes beginners make, and where to find the lab files.
+
+28
+00:01:01,120 --> 00:01:03,936
+Six words. Each one answers a real problem.
+
+29
+00:01:04,486 --> 00:01:08,316
+A cache is a saved copy of files that a later run can reuse.
+
+30
+00:01:08,316 --> 00:01:10,486
+We will cache the Maven libraries,
+
+31
+00:01:10,486 --> 00:01:12,593
+so they are not downloaded again.
+
+32
+00:01:13,143 --> 00:01:15,722
+An artifact is a file that a run keeps,
+
+33
+00:01:15,722 --> 00:01:17,441
+after the machine is gone.
+
+34
+00:01:17,441 --> 00:01:17,970
+Our jar,
+
+35
+00:01:17,970 --> 00:01:19,095
+or a test report.
+
+36
+00:01:19,645 --> 00:01:22,603
+A matrix runs the same job several times,
+
+37
+00:01:22,603 --> 00:01:24,190
+with different values.
+
+38
+00:01:24,190 --> 00:01:25,056
+For example,
+
+39
+00:01:25,056 --> 00:01:26,138
+Java seventeen,
+
+40
+00:01:26,138 --> 00:01:27,581
+and Java twenty one.
+
+41
+00:01:28,131 --> 00:01:31,905
+A reusable workflow is a workflow that other workflows can call,
+
+42
+00:01:31,905 --> 00:01:33,380
+a little like a function.
+
+43
+00:01:33,380 --> 00:01:34,854
+You write the build once,
+
+44
+00:01:34,854 --> 00:01:36,152
+and use it everywhere.
+
+45
+00:01:36,702 --> 00:01:42,419
+A required check is a rule on a branch: this change cannot merge until these jobs are green.
+
+46
+00:01:42,969 --> 00:01:45,417
+And a pull request is a proposed change.
+
+47
+00:01:45,417 --> 00:01:46,946
+It runs the checks first,
+
+48
+00:01:46,946 --> 00:01:49,455
+and the team reviews it before it merges.
+
+49
+00:01:50,005 --> 00:01:50,452
+Cache,
+
+50
+00:01:50,452 --> 00:01:51,123
+artifact,
+
+51
+00:01:51,123 --> 00:01:51,645
+matrix,
+
+52
+00:01:51,645 --> 00:01:52,316
+reusable,
+
+53
+00:01:52,316 --> 00:01:52,987
+required,
+
+54
+00:01:52,987 --> 00:01:53,956
+pull request.
+
+55
+00:01:53,956 --> 00:01:54,701
+Six words,
+
+56
+00:01:54,701 --> 00:01:56,789
+and a professional pipeline.
+
+57
+00:02:00,339 --> 00:02:03,260
+This is the same repository as last lesson,
+
+58
+00:02:03,260 --> 00:02:04,823
+cloud cart actions lab,
+
+59
+00:02:04,823 --> 00:02:06,861
+with the CI workflow we wrote.
+
+60
+00:02:06,861 --> 00:02:09,918
+It builds and tests Cloud Cart on every push.
+
+61
+00:02:17,968 --> 00:02:18,350
+First,
+
+62
+00:02:18,350 --> 00:02:19,051
+a baseline,
+
+63
+00:02:19,051 --> 00:02:21,344
+so we can measure before we improve.
+
+64
+00:02:21,344 --> 00:02:22,363
+In the terminal,
+
+65
+00:02:22,363 --> 00:02:23,382
+an empty commit,
+
+66
+00:02:23,382 --> 00:02:24,784
+which changes nothing,
+
+67
+00:02:24,784 --> 00:02:26,313
+and only triggers a run.
+
+68
+00:02:26,313 --> 00:02:27,077
+Then a push.
+
+69
+00:02:27,627 --> 00:02:30,027
+While GitHub starts a fresh machine,
+
+70
+00:02:30,027 --> 00:02:32,694
+think about what that machine has to do.
+
+71
+00:02:32,694 --> 00:02:33,627
+It needs Java.
+
+72
+00:02:33,627 --> 00:02:37,494
+And then Maven must download every library the build uses.
+
+73
+00:02:37,494 --> 00:02:38,160
+Every run,
+
+74
+00:02:38,160 --> 00:02:38,827
+from zero.
+
+75
+00:02:58,077 --> 00:02:58,715
+In Chrome,
+
+76
+00:02:58,715 --> 00:02:59,736
+the Actions tab.
+
+77
+00:02:59,736 --> 00:03:00,246
+One run,
+
+78
+00:03:00,246 --> 00:03:01,331
+and on the right,
+
+79
+00:03:01,331 --> 00:03:02,415
+how long it took.
+
+80
+00:03:02,415 --> 00:03:03,627
+Remember that time.
+
+81
+00:03:03,627 --> 00:03:04,840
+It is our baseline.
+
+82
+00:03:07,890 --> 00:03:09,052
+Idea one: a cache.
+
+83
+00:03:09,052 --> 00:03:12,411
+Maven keeps its libraries in a folder on the runner.
+
+84
+00:03:12,411 --> 00:03:15,188
+If we save that folder at the end of a run,
+
+85
+00:03:15,188 --> 00:03:16,997
+the next run can restore it,
+
+86
+00:03:16,997 --> 00:03:19,580
+instead of downloading everything again.
+
+87
+00:03:20,130 --> 00:03:22,021
+The change is a single line.
+
+88
+00:03:22,021 --> 00:03:23,574
+In the setup java step,
+
+89
+00:03:23,574 --> 00:03:24,520
+we add: cache,
+
+90
+00:03:24,520 --> 00:03:24,925
+colon,
+
+91
+00:03:24,925 --> 00:03:25,330
+maven.
+
+92
+00:03:25,330 --> 00:03:27,626
+We insert it with a small command.
+
+93
+00:03:27,626 --> 00:03:28,639
+In your editor,
+
+94
+00:03:28,639 --> 00:03:30,328
+you would simply type it.
+
+95
+00:03:30,878 --> 00:03:33,039
+Git diff shows it: one line added,
+
+96
+00:03:33,039 --> 00:03:34,246
+under java version.
+
+97
+00:03:34,246 --> 00:03:35,581
+Nothing else changed.
+
+98
+00:03:35,581 --> 00:03:36,216
+We commit,
+
+99
+00:03:36,216 --> 00:03:36,979
+and we push.
+
+100
+00:03:39,629 --> 00:03:42,186
+This first run has nothing to restore,
+
+101
+00:03:42,186 --> 00:03:44,137
+so Maven downloads as before.
+
+102
+00:03:44,137 --> 00:03:44,877
+At the end,
+
+103
+00:03:44,877 --> 00:03:46,424
+GitHub saves the cache.
+
+104
+00:03:46,424 --> 00:03:47,905
+So to see the benefit,
+
+105
+00:03:47,905 --> 00:03:49,318
+we need a second run.
+
+106
+00:03:49,318 --> 00:03:50,192
+And remember,
+
+107
+00:03:50,192 --> 00:03:53,153
+a cache is saved only when the job succeeds,
+
+108
+00:03:53,153 --> 00:03:55,373
+so a red run can never poison it.
+
+109
+00:04:08,123 --> 00:04:10,278
+Another empty commit, and another push.
+
+110
+00:04:13,428 --> 00:04:14,302
+While it runs,
+
+111
+00:04:14,302 --> 00:04:16,364
+notice one thing about the cache.
+
+112
+00:04:16,364 --> 00:04:18,612
+Its key is built from your pom file.
+
+113
+00:04:18,612 --> 00:04:20,174
+Change your dependencies,
+
+114
+00:04:20,174 --> 00:04:21,424
+and the key changes,
+
+115
+00:04:21,424 --> 00:04:22,923
+so a new cache is saved.
+
+116
+00:04:22,923 --> 00:04:24,734
+The cache can never go stale.
+
+117
+00:04:44,284 --> 00:04:44,955
+In Chrome,
+
+118
+00:04:44,955 --> 00:04:45,694
+three runs.
+
+119
+00:04:45,694 --> 00:04:46,901
+Look at the times.
+
+120
+00:04:46,901 --> 00:04:47,774
+The last run,
+
+121
+00:04:47,774 --> 00:04:48,646
+the warm one,
+
+122
+00:04:48,646 --> 00:04:49,384
+is shorter,
+
+123
+00:04:49,384 --> 00:04:52,203
+because the libraries came from the cache.
+
+124
+00:04:52,203 --> 00:04:53,545
+Cloud Cart is small,
+
+125
+00:04:53,545 --> 00:04:55,088
+so the saving is small.
+
+126
+00:04:55,088 --> 00:04:56,229
+On a big project,
+
+127
+00:04:56,229 --> 00:04:57,705
+a cache saves minutes,
+
+128
+00:04:57,705 --> 00:04:58,578
+on every run.
+
+129
+00:05:02,128 --> 00:05:03,965
+Do not take our word for it.
+
+130
+00:05:03,965 --> 00:05:05,146
+The log proves it.
+
+131
+00:05:05,146 --> 00:05:06,195
+In the terminal,
+
+132
+00:05:06,195 --> 00:05:09,345
+the previous run says: maven cache is not found.
+
+133
+00:05:09,345 --> 00:05:11,641
+And the latest run says: cache hit.
+
+134
+00:05:11,641 --> 00:05:12,297
+Same step,
+
+135
+00:05:12,297 --> 00:05:12,888
+two runs,
+
+136
+00:05:12,888 --> 00:05:14,331
+two different results.
+
+137
+00:05:14,331 --> 00:05:16,037
+That is the cache at work.
+
+138
+00:05:19,587 --> 00:05:21,070
+Idea two: an artifact.
+
+139
+00:05:21,070 --> 00:05:22,552
+The build makes a jar.
+
+140
+00:05:22,552 --> 00:05:24,035
+But when the job ends,
+
+141
+00:05:24,035 --> 00:05:25,585
+the machine is deleted,
+
+142
+00:05:25,585 --> 00:05:27,270
+and the jar goes with it.
+
+143
+00:05:27,270 --> 00:05:30,168
+An artifact tells GitHub: keep these files.
+
+144
+00:05:30,718 --> 00:05:33,324
+We append a step to the end of the file,
+
+145
+00:05:33,324 --> 00:05:34,693
+with a here document.
+
+146
+00:05:34,693 --> 00:05:36,647
+The step uses upload artifact.
+
+147
+00:05:36,647 --> 00:05:37,559
+It has a name,
+
+148
+00:05:37,559 --> 00:05:40,361
+and a path: every jar in the target folder.
+
+149
+00:05:43,411 --> 00:05:44,584
+We commit, and push.
+
+150
+00:05:48,334 --> 00:05:49,233
+Same pipeline,
+
+151
+00:05:49,233 --> 00:05:50,452
+same fresh machine.
+
+152
+00:05:50,452 --> 00:05:51,094
+This time,
+
+153
+00:05:51,094 --> 00:05:53,084
+the last step collects the jar,
+
+154
+00:05:53,084 --> 00:05:54,046
+and uploads it,
+
+155
+00:05:54,046 --> 00:05:55,972
+before the machine disappears.
+
+156
+00:06:30,722 --> 00:06:31,396
+In Chrome,
+
+157
+00:06:31,396 --> 00:06:32,746
+we open the new run.
+
+158
+00:06:32,746 --> 00:06:34,703
+At the bottom of the summary,
+
+159
+00:06:34,703 --> 00:06:36,052
+Artifacts: cart jar.
+
+160
+00:06:36,052 --> 00:06:37,132
+GitHub keeps it,
+
+161
+00:06:37,132 --> 00:06:38,954
+for ninety days by default.
+
+162
+00:06:38,954 --> 00:06:40,304
+You can download it,
+
+163
+00:06:40,304 --> 00:06:43,138
+or hand it to a later job that deploys it.
+
+164
+00:06:50,688 --> 00:06:52,274
+Idea three: a matrix.
+
+165
+00:06:52,274 --> 00:06:54,841
+Your users may run Java seventeen,
+
+166
+00:06:54,841 --> 00:06:56,276
+or Java twenty one.
+
+167
+00:06:56,276 --> 00:06:58,466
+Does Cloud Cart work on both?
+
+168
+00:06:58,466 --> 00:07:02,016
+A matrix runs the same job once for each value.
+
+169
+00:07:02,566 --> 00:07:06,256
+We replace the workflow file with a new version, and look at the difference.
+
+170
+00:07:09,206 --> 00:07:10,092
+Four changes.
+
+171
+00:07:10,092 --> 00:07:11,045
+Under the job,
+
+172
+00:07:11,045 --> 00:07:11,794
+a strategy.
+
+173
+00:07:11,794 --> 00:07:12,884
+Fail fast false,
+
+174
+00:07:12,884 --> 00:07:16,220
+so one failing version does not cancel the other.
+
+175
+00:07:16,220 --> 00:07:17,718
+Then the matrix: java,
+
+176
+00:07:17,718 --> 00:07:19,421
+seventeen and twenty one.
+
+177
+00:07:19,421 --> 00:07:21,804
+Wherever the Java version appeared,
+
+178
+00:07:21,804 --> 00:07:23,779
+we now write matrix dot java.
+
+179
+00:07:23,779 --> 00:07:26,707
+And the artifact name includes the version,
+
+180
+00:07:26,707 --> 00:07:29,772
+because two jobs cannot upload the same name.
+
+181
+00:07:30,322 --> 00:07:31,495
+We commit, and push.
+
+182
+00:07:35,645 --> 00:07:38,297
+GitHub now starts two machines at once,
+
+183
+00:07:38,297 --> 00:07:40,066
+one for each Java version.
+
+184
+00:07:40,066 --> 00:07:41,562
+They run side by side,
+
+185
+00:07:41,562 --> 00:07:44,690
+so the pipeline takes about as long as before.
+
+186
+00:08:10,740 --> 00:08:16,095
+In Chrome, the new run. On the left, two jobs: build seventeen, and build twenty one.
+
+187
+00:08:27,645 --> 00:08:28,651
+Both are green.
+
+188
+00:08:28,651 --> 00:08:30,930
+Cloud Cart works on both versions,
+
+189
+00:08:30,930 --> 00:08:32,875
+and we know it on every push.
+
+190
+00:08:32,875 --> 00:08:33,813
+At the bottom,
+
+191
+00:08:33,813 --> 00:08:34,752
+two artifacts,
+
+192
+00:08:34,752 --> 00:08:36,093
+one jar per version.
+
+193
+00:08:36,643 --> 00:08:38,842
+Idea four: a reusable workflow.
+
+194
+00:08:38,842 --> 00:08:40,616
+Imagine ten repositories,
+
+195
+00:08:40,616 --> 00:08:42,248
+all copying this build.
+
+196
+00:08:42,248 --> 00:08:43,241
+Fix one thing,
+
+197
+00:08:43,241 --> 00:08:45,015
+and you fix it ten times.
+
+198
+00:08:45,015 --> 00:08:45,583
+Instead,
+
+199
+00:08:45,583 --> 00:08:47,286
+we write the build once,
+
+200
+00:08:47,286 --> 00:08:48,421
+in its own file,
+
+201
+00:08:48,421 --> 00:08:49,272
+and call it.
+
+202
+00:08:49,822 --> 00:08:52,766
+We copy in the build file, and show its first lines.
+
+203
+00:08:56,916 --> 00:08:58,094
+Look at the event.
+
+204
+00:08:58,094 --> 00:08:58,682
+Not push.
+
+205
+00:08:58,682 --> 00:08:59,598
+Workflow call,
+
+206
+00:08:59,598 --> 00:09:02,280
+which means: other workflows may call me.
+
+207
+00:09:02,280 --> 00:09:03,719
+And it takes an input,
+
+208
+00:09:03,719 --> 00:09:04,831
+the Java version.
+
+209
+00:09:05,381 --> 00:09:08,581
+Now the CI file shrinks. We copy it in, and show it.
+
+210
+00:09:12,031 --> 00:09:13,407
+Only fourteen lines.
+
+211
+00:09:13,407 --> 00:09:14,576
+A job named test,
+
+212
+00:09:14,576 --> 00:09:16,021
+with the same matrix.
+
+213
+00:09:16,021 --> 00:09:17,465
+But instead of steps,
+
+214
+00:09:17,465 --> 00:09:18,428
+it says: uses,
+
+215
+00:09:18,428 --> 00:09:19,735
+the build workflow,
+
+216
+00:09:19,735 --> 00:09:22,143
+with the Java version as the input.
+
+217
+00:09:22,693 --> 00:09:24,208
+We add, commit, and push.
+
+218
+00:09:29,158 --> 00:09:31,919
+The test job now calls the build workflow,
+
+219
+00:09:31,919 --> 00:09:32,313
+twice,
+
+220
+00:09:32,313 --> 00:09:33,760
+once for each version.
+
+221
+00:09:33,760 --> 00:09:35,600
+The steps live in one place.
+
+222
+00:10:03,850 --> 00:10:04,513
+In Chrome,
+
+223
+00:10:04,513 --> 00:10:05,972
+the job names changed.
+
+224
+00:10:05,972 --> 00:10:06,967
+Test seventeen,
+
+225
+00:10:06,967 --> 00:10:07,763
+slash build.
+
+226
+00:10:07,763 --> 00:10:09,023
+The caller is test,
+
+227
+00:10:09,023 --> 00:10:11,211
+and the called workflow is build.
+
+228
+00:10:11,211 --> 00:10:12,603
+Remember these names.
+
+229
+00:10:12,603 --> 00:10:14,261
+We need them in a minute.
+
+230
+00:10:20,811 --> 00:10:23,196
+Idea five: protect the main branch.
+
+231
+00:10:23,196 --> 00:10:23,878
+Until now,
+
+232
+00:10:23,878 --> 00:10:25,718
+we pushed straight to main.
+
+233
+00:10:25,718 --> 00:10:26,399
+In a team,
+
+234
+00:10:26,399 --> 00:10:28,580
+changes arrive as pull requests,
+
+235
+00:10:28,580 --> 00:10:31,306
+and the checks run before anyone merges.
+
+236
+00:10:31,306 --> 00:10:32,124
+We make one,
+
+237
+00:10:32,124 --> 00:10:33,078
+with a branch.
+
+238
+00:10:34,628 --> 00:10:36,810
+We change the expected total again,
+
+239
+00:10:36,810 --> 00:10:37,746
+a wrong number,
+
+240
+00:10:37,746 --> 00:10:38,432
+on purpose.
+
+241
+00:10:38,432 --> 00:10:39,055
+We commit,
+
+242
+00:10:39,055 --> 00:10:40,302
+and push the branch.
+
+243
+00:10:43,452 --> 00:10:44,949
+Now the pull request.
+
+244
+00:10:44,949 --> 00:10:48,084
+A small helper opens it with the GitHub API.
+
+245
+00:10:48,084 --> 00:10:49,722
+In your own repository,
+
+246
+00:10:49,722 --> 00:10:52,002
+the green button on the website,
+
+247
+00:10:52,002 --> 00:10:53,356
+or the G H command,
+
+248
+00:10:53,356 --> 00:10:54,354
+does the same.
+
+249
+00:10:54,904 --> 00:10:57,888
+A pull request run is different from a push run.
+
+250
+00:10:57,888 --> 00:11:01,432
+GitHub tests the result of merging your branch into main,
+
+251
+00:11:01,432 --> 00:11:02,987
+before the merge happens.
+
+252
+00:11:02,987 --> 00:11:05,101
+So the team sees the answer first.
+
+253
+00:11:45,351 --> 00:11:45,988
+In Chrome,
+
+254
+00:11:45,988 --> 00:11:47,453
+the pull requests list,
+
+255
+00:11:47,453 --> 00:11:48,790
+and our pull request.
+
+256
+00:11:48,790 --> 00:11:50,255
+We open its Checks tab.
+
+257
+00:11:50,255 --> 00:11:53,440
+Here is the CI check that ran on the pull request.
+
+258
+00:11:53,440 --> 00:11:54,140
+We open it.
+
+259
+00:12:11,290 --> 00:12:11,556
+Red.
+
+260
+00:12:11,556 --> 00:12:13,744
+Both jobs failed: test seventeen,
+
+261
+00:12:13,744 --> 00:12:15,070
+and test twenty one,
+
+262
+00:12:15,070 --> 00:12:18,916
+because the expected total is wrong on both Java versions.
+
+263
+00:12:18,916 --> 00:12:22,298
+The test caught our mistake before it reached main.
+
+264
+00:12:22,848 --> 00:12:25,065
+Now think about who may merge this.
+
+265
+00:12:25,065 --> 00:12:25,699
+Right now,
+
+266
+00:12:25,699 --> 00:12:27,029
+nothing stops anyone.
+
+267
+00:12:27,029 --> 00:12:29,055
+The red cross is only a warning.
+
+268
+00:12:29,055 --> 00:12:29,815
+In a minute,
+
+269
+00:12:29,815 --> 00:12:33,046
+we add the rule that turns the warning into a wall.
+
+270
+00:12:33,596 --> 00:12:39,014
+First we fix the branch. Git revert, and push. The pull request updates by itself.
+
+271
+00:12:39,564 --> 00:12:41,438
+GitHub runs the checks again,
+
+272
+00:12:41,438 --> 00:12:42,600
+on the new commit,
+
+273
+00:12:42,600 --> 00:12:44,022
+on two fresh machines.
+
+274
+00:12:44,022 --> 00:12:46,993
+A pull request always shows the newest commit.
+
+275
+00:12:46,993 --> 00:12:49,512
+The older red run stays in the history,
+
+276
+00:12:49,512 --> 00:12:53,388
+but the checks that count are the ones on the latest commit.
+
+277
+00:13:35,438 --> 00:13:40,900
+Green. Both checks passed. This is the answer a team wants to see, before anyone merges.
+
+278
+00:14:03,850 --> 00:14:05,659
+That is the whole pipeline.
+
+279
+00:14:05,659 --> 00:14:06,128
+Cached,
+
+280
+00:14:06,128 --> 00:14:07,670
+tested on two versions,
+
+281
+00:14:07,670 --> 00:14:09,614
+built from one reusable file,
+
+282
+00:14:09,614 --> 00:14:11,892
+and checked on every pull request.
+
+283
+00:14:13,442 --> 00:14:19,181
+The last piece is the rule. The repository owner sets it once, in the repository settings.
+
+284
+00:14:19,731 --> 00:14:24,040
+Settings, then Branches, then add a branch protection rule, for the branch main.
+
+285
+00:14:24,590 --> 00:14:29,710
+Tick: require a pull request before merging. Nobody pushes straight to main any more.
+
+286
+00:14:30,260 --> 00:14:32,608
+Tick: require status checks to pass.
+
+287
+00:14:32,608 --> 00:14:35,544
+Then pick the checks by name: test seventeen,
+
+288
+00:14:35,544 --> 00:14:36,326
+slash build,
+
+289
+00:14:36,326 --> 00:14:37,631
+and test twenty one,
+
+290
+00:14:37,631 --> 00:14:38,414
+slash build.
+
+291
+00:14:38,414 --> 00:14:40,436
+This is why we noted the names.
+
+292
+00:14:40,986 --> 00:14:44,066
+Now a red pull request has a grey merge button,
+
+293
+00:14:44,066 --> 00:14:47,080
+with the message: required statuses must pass.
+
+294
+00:14:47,080 --> 00:14:48,849
+When the checks turn green,
+
+295
+00:14:48,849 --> 00:14:50,159
+the button turns on.
+
+296
+00:14:50,709 --> 00:14:52,267
+A ruleset does the same,
+
+297
+00:14:52,267 --> 00:14:53,435
+with more options,
+
+298
+00:14:53,435 --> 00:14:54,538
+for larger teams.
+
+299
+00:14:54,538 --> 00:14:56,810
+Set this up in your own repository,
+
+300
+00:14:56,810 --> 00:14:58,432
+as part of your practice.
+
+301
+00:14:59,982 --> 00:15:02,158
+Beginner mistakes, and how to spot them.
+
+302
+00:15:02,708 --> 00:15:07,549
+The cache is never restored: look for the cache hit line in the setup step.
+
+303
+00:15:07,549 --> 00:15:08,776
+If the pom changed,
+
+304
+00:15:08,776 --> 00:15:09,873
+a miss is normal,
+
+305
+00:15:09,873 --> 00:15:10,196
+once.
+
+306
+00:15:10,746 --> 00:15:14,037
+The artifact upload fails: the path matches no file.
+
+307
+00:15:14,037 --> 00:15:14,796
+Build first,
+
+308
+00:15:14,796 --> 00:15:16,442
+and check the folder name.
+
+309
+00:15:16,992 --> 00:15:21,500
+A matrix job fails to upload: two jobs use the same artifact name.
+
+310
+00:15:21,500 --> 00:15:23,755
+Put the matrix value in the name.
+
+311
+00:15:24,305 --> 00:15:29,595
+The reusable workflow is not found: check the path, and that its event is workflow call.
+
+312
+00:15:30,145 --> 00:15:34,105
+And a required check never appears: the name must match exactly,
+
+313
+00:15:34,105 --> 00:15:36,332
+and the workflow must have run once.
+
+314
+00:15:37,882 --> 00:15:40,677
+Where to find the lab. Pause here, and write it down.
+
+315
+00:15:41,227 --> 00:15:49,461
+One: the repository, github.com/it-waves/devops-ai, in the folder academy/lab.
+
+316
+00:15:50,011 --> 00:15:55,430
+Two: the files, build dot Y M L, CI dot Y M L, and the matrix version.
+
+317
+00:15:55,980 --> 00:16:00,652
+Three: in your own free repository, add them one by one, and watch each run.
+
+318
+00:16:01,202 --> 00:16:05,405
+Four: protect the main branch with a rule, in your repository settings.
+
+319
+00:16:05,955 --> 00:16:09,283
+Five: when you finish, delete the practice repository.
+
+320
+00:16:09,833 --> 00:16:11,475
+The link is in the description.
+
+321
+00:16:13,025 --> 00:16:15,265
+Your turn, in your own repository.
+
+322
+00:16:15,815 --> 00:16:20,316
+One: add the cache line, push twice, and find the cache hit in the second log.
+
+323
+00:16:20,866 --> 00:16:24,877
+Two: upload the jar as an artifact, and find it on the run page.
+
+324
+00:16:25,427 --> 00:16:28,072
+Three: add a matrix with two Java versions.
+
+325
+00:16:28,622 --> 00:16:32,164
+Four: move the build into a reusable workflow, and call it.
+
+326
+00:16:32,714 --> 00:16:36,895
+Five: open a pull request with a failing test, and add the branch rule.
+
+327
+00:16:37,445 --> 00:16:39,173
+Pause the video, and do it now.
+
+328
+00:16:54,723 --> 00:16:55,598
+Quick check.
+
+329
+00:16:56,148 --> 00:16:58,345
+What does a cache save a later run from doing?
+
+330
+00:16:58,895 --> 00:17:00,879
+Why does a jar need an artifact?
+
+331
+00:17:01,429 --> 00:17:04,266
+How many jobs does a matrix of two versions start?
+
+332
+00:17:04,816 --> 00:17:06,502
+What does a required check stop?
+
+333
+00:17:07,052 --> 00:17:09,345
+Objectives covered: M C twenty,
+
+334
+00:17:09,345 --> 00:17:10,528
+objective three,
+
+335
+00:17:10,528 --> 00:17:11,120
+caching,
+
+336
+00:17:11,120 --> 00:17:11,860
+artifacts,
+
+337
+00:17:11,860 --> 00:17:12,526
+matrices,
+
+338
+00:17:12,526 --> 00:17:14,227
+and reusable workflows.
+
+339
+00:17:14,227 --> 00:17:15,633
+And objective four,
+
+340
+00:17:15,633 --> 00:17:18,444
+branch protection and required checks.
+
+341
+00:17:18,994 --> 00:17:21,063
+Pause the video, and answer out loud.
+
+342
+00:17:31,613 --> 00:17:35,922
+Next: shipping without secrets. Tokens, environments, and approvals.
+
+343
+00:17:36,472 --> 00:17:39,800
+If this helped, like, share and subscribe, so you do not miss it.

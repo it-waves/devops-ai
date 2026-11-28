@@ -1,0 +1,30 @@
+Lesson 181 of the DevOps Engineering Bootcamp, the second lesson of the GitHub Actions domain. We take the Cloud Cart pipeline from lesson 180 and make it faster and safer, live on GitHub. You cache the Maven repository and read the cold run against the warm run in the log, keep the built jar as an artifact, test on Java 17 and Java 21 with a build matrix, and move the build into a reusable workflow that one small file calls. Then a pull request with a deliberately broken test shows a failing required check, and a revert turns it green.
+
+Six words to know: cache, artifact, matrix, reusable workflow, required check, pull request.
+
+Chapters
+0:00 Works. But better?
+0:27 What to expect
+1:01 Six more words
+1:58 Live: cache, artifact, matrix, reusable workflow, a red pull request, the fix
+14:13 The branch rule
+14:59 Beginner mistakes
+15:37 Where to find the lab
+16:12 Your turn
+16:54 Quick check
+
+Objectives covered: MC20-O03 and MC20-O04 (faster and safer pipelines).
+
+Lab files: github.com/it-waves/devops-ai, folder academy/lab/lab181 (base-ci.yml, ci-matrix.yml, build.yml, ci-reuse.yml). Use a throwaway repository of your own, and delete it when you are done.
+
+Honest notes: the GitHub pages and terminal are a real recording of a public throwaway repository and real GitHub-hosted runners. GitHub asks you to sign in to view raw logs, so the logs shown in the terminal are read with the gh command line tool. The pull request was opened with a small helper that calls the GitHub API, because the recording environment cannot use the web form. The branch rule screen is a labelled illustration of the settings page, not a capture, because branch protection could not be applied from the recording environment. In the first part of the live recording, a small area of the repository page is covered by a white box. The narration is synthetic speech. The hook, plan, vocabulary, mistakes, your-turn and recap screens are labelled illustrations, not captures.
+
+Previous lesson: GitHub Actions for Beginners: Your First Pipeline, Real Build, Break It, Fix It, Live | Lesson 180 https://youtu.be/lbY9G-f8hAg
+Next: secrets, environments, permissions and approvals, so you can ship without storing long-lived keys.
+
+If this helped, like, share and subscribe to DevOps Simplified so you do not miss the next lesson.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#devops #githubactions #cicd #maven #devopsbootcamp

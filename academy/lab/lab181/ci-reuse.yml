@@ -1,0 +1,14 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ['17', '21']
+    uses: ./.github/workflows/build.yml
+    with:
+      java-version: ${{ matrix.java }}
