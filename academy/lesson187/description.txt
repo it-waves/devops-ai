@@ -1,0 +1,28 @@
+Lesson 187 of the DevOps Engineering Bootcamp, the last lesson of the Docker domain and its mastery lab. You break Cloud Cart four ways on purpose (a build error, a container that exits, a wrong port mapping, and a volume a non-root user cannot write), find each cause with evidence from Docker itself, fix it, and prove it with a lab check that goes from 0 of 4 to 4 of 4. Then you save the evidence and clean up. A real Docker engine, from start to finish.
+
+Chapters
+0:00 Break it. Find it. Fix it.
+0:27 What to expect
+0:58 The Docker domain
+1:25 The troubleshooting method
+2:22 Live: break four things, fix them
+6:29 Where to find the lab
+7:11 Beginner mistakes
+7:43 Mastery summary
+
+Objectives covered: MC22-O08 (diagnose image, startup, networking and storage failures) and the Docker domain mastery evidence.
+
+Commands used: docker build, docker run -d --name -p, docker ps -a, docker logs, docker exec, docker port, docker volume create, docker run --user -v, docker rm -f, docker volume rm, docker rmi, sed, curl.
+
+Lab files: github.com/it-waves/devops-ai, folder academy/lab/lab187 (cloudcart.war, Dockerfile.broken, check.sh, down.sh, README.md). You only need Docker.
+
+Honest notes: the terminal part is a real recording of a real Docker engine. The narration is synthetic speech.
+
+Next: Docker Compose, running Cloud Cart and a database together from one file.
+
+If this helped, like, share and subscribe to DevOps Simplified so you do not miss the next lesson.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#devops #docker #troubleshooting #devopsbootcamp #containers
