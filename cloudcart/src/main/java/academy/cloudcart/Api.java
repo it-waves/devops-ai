@@ -22,7 +22,7 @@ public class Api {
     private final Gson gson = new Gson();
     private final Catalog catalog = new Catalog();
     private final Users users = new Users();
-    private final OrderService orders = new OrderService(catalog);
+    private final OrderService orders = new OrderService(catalog, Db.fromEnv());
     private final Instant started = Instant.now();
     private final Properties build = loadBuild();
 
@@ -49,16 +49,22 @@ public class Api {
             return error(400, "that request body is not valid JSON");
         } catch (IllegalArgumentException e) {
             return error(400, e.getMessage());
+        } catch (IllegalStateException e) {
+            return error(503, e.getMessage());
         }
     }
 
     // ---------- health and admin ----------
     public Response health() {
         Map<String, Object> m = new LinkedHashMap<>();
-        m.put("status", "UP");
+        Db db = orders.db();
+        String database = db == null ? "disabled" : db.ping() ? "UP" : "DOWN";
+        boolean down = database.equals("DOWN");
+        m.put("status", down ? "DOWN" : "UP");
         m.put("version", build.getProperty("version", "dev"));
         m.put("shop", "CloudCart");
-        return ok(m);
+        m.put("database", database);
+        return new Response(down ? 503 : 200, gson.toJson(m));
     }
 
     private Response stats() {
@@ -76,7 +82,8 @@ public class Api {
         m.put("products", catalog.all().size());
         m.put("outOfStock", catalog.all().stream().filter(p -> p.stock() == 0).count());
         m.put("users", users.count());
-        m.put("orders", orders.count());
+        try { m.put("orders", orders.count()); m.put("database", orders.db() == null ? "disabled" : "UP"); }
+        catch (IllegalStateException e) { m.put("orders", 0); m.put("database", "DOWN"); }
         return ok(m);
     }
 

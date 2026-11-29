@@ -4,7 +4,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>academy.cloudcart</groupId>
   <artifactId>cloudcart</artifactId>
-  <version>0.2.0</version>
+  <version>2.0.0</version>
   <packaging>war</packaging>
   <name>CloudCart</name>
   <properties>
@@ -19,6 +19,9 @@
     </dependency>
     <dependency>
       <groupId>com.google.code.gson</groupId><artifactId>gson</artifactId><version>2.10.1</version>
+    </dependency>
+    <dependency>
+      <groupId>org.postgresql</groupId><artifactId>postgresql</artifactId><version>42.7.4</version>
     </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId>

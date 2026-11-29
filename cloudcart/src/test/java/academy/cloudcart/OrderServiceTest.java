@@ -30,4 +30,16 @@ class OrderServiceTest {
         assertEquals("CC-1002", svc.forUser("a@b.co").get(0).id());
         assertTrue(svc.forUser("other@b.co").isEmpty());
     }
+    @Test void withoutDatabaseSettingsTheStoreRunsInMemory() {
+        assertNull(Db.fromEnv());
+        assertEquals("disabled", new Api().health().body().contains("\"database\":\"disabled\"") ? "disabled" : "other");
+    }
+    @Test void anUnreachableDatabaseFailsTheOrderAndKeepsTheStock() {
+        var dead = new Db("jdbc:postgresql://127.0.0.1:1/none", "u", "p");
+        assertFalse(dead.ping());
+        var broken = new OrderService(catalog, dead);
+        int before = catalog.find(10).get().stock();
+        assertThrows(IllegalStateException.class, () -> broken.place("a@b.co", cart(10, 1), "A", "1 St", "T", "12345"));
+        assertEquals(before, catalog.find(10).get().stock());
+    }
 }

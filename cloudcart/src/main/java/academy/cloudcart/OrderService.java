@@ -18,13 +18,18 @@ public class OrderService {
     private final Catalog catalog;
     private final AtomicInteger next = new AtomicInteger(1001);
     private final Map<String, List<Order>> byUser = new ConcurrentHashMap<>();
+    private final Db db;
 
-    public OrderService(Catalog catalog) { this.catalog = catalog; }
+    public OrderService(Catalog catalog) { this(catalog, null); }
+    public OrderService(Catalog catalog, Db db) { this.catalog = catalog; this.db = db; }
 
-    public int count() { return byUser.values().stream().mapToInt(List::size).sum(); }
+    public Db db() { return db; }
+
+    public int count() { return db != null ? db.count() : byUser.values().stream().mapToInt(List::size).sum(); }
 
     /** Newest first. */
     public List<Order> forUser(String email) {
+        if (db != null) return db.forUser(email);
         List<Order> list = new ArrayList<>(byUser.getOrDefault(email, List.of()));
         Collections.reverse(list);
         return list;
@@ -44,10 +49,12 @@ public class OrderService {
             lines.add(new Line(p.id(), p.name(), p.priceCents(), e.getValue()));
             subtotal += p.priceCents() * e.getValue();
         }
-        for (Line l : lines) catalog.find(l.productId()).get().takeStock(l.quantity());
-        Order o = new Order("CC-" + next.getAndIncrement(), Instant.now().toString(), name, address, city, zip,
+        int number = db != null ? db.nextNumber() : next.getAndIncrement();
+        Order o = new Order("CC-" + number, Instant.now().toString(), name, address, city, zip,
             lines, subtotal, Pricing.shipping(subtotal), Pricing.tax(subtotal), Pricing.total(subtotal));
-        byUser.computeIfAbsent(email, k -> new CopyOnWriteArrayList<>()).add(o);
+        if (db != null) db.save(email, o); // before taking stock: if the database is down, nothing changes
+        for (Line l : lines) catalog.find(l.productId()).get().takeStock(l.quantity());
+        if (db == null) byUser.computeIfAbsent(email, k -> new CopyOnWriteArrayList<>()).add(o);
         return o;
     }
 }
