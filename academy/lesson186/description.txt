@@ -1,0 +1,28 @@
+Lesson 186 of the DevOps Engineering Bootcamp, the third lesson of the Docker domain. You make the Cloud Cart image smaller with a multi-stage build, stop it running as root, see how a secret leaks into image layers and how to fix it with a build secret, and scan the Dockerfile with Trivy. A real Docker engine and a real scanner prove each step.
+
+Chapters
+0:00 Smaller, safer, scanned
+0:27 What to expect
+0:50 The Docker domain
+1:17 Multi-stage builds
+2:03 Non-root and secrets
+3:01 Scanning with Trivy
+3:46 Live: build, shrink, secure, scan
+6:47 Beginner mistakes
+7:16 Your turn
+7:59 Quick check
+
+Objectives covered: MC22-O06 (multi-stage builds and non-root images) and MC22-O07 (handle secrets and scan images and Dockerfiles).
+
+Commands used: docker build -t, docker build --target, docker images, docker run -d --name -p, docker exec id, docker history, docker build --secret, docker rm, trivy config.
+
+Honest notes: the terminal part is a real recording of a real Docker engine and a real Trivy scan of the Dockerfiles. Trivy runs from its own container image, wrapped as a short trivy command. The Maven dependencies are pre-cached in the build image because our lab network has no direct Maven Central access; the build itself really runs inside Docker. The vulnerability scan (packages against a database) is a labelled illustration, not a live run, because the database host is blocked in our lab. The AWS keys shown are the well-known fake example keys. The narration is synthetic speech.
+
+Next: troubleshooting Docker, and the mastery lab where we break four things and fix them (Lesson 187).
+
+If this helped, like, share and subscribe to DevOps Simplified so you do not miss the next lesson.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#devops #docker #trivy #devopsbootcamp #containersecurity

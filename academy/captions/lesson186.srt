@@ -1,0 +1,811 @@
+1
+00:00:00,500 --> 00:00:02,164
+Our Cloud Cart image works.
+
+2
+00:00:02,164 --> 00:00:04,199
+But it is nearly half a gigabyte,
+
+3
+00:00:04,199 --> 00:00:05,185
+it runs as root,
+
+4
+00:00:05,185 --> 00:00:09,439
+and one careless line could leak a password to everyone who pulls it.
+
+5
+00:00:09,989 --> 00:00:11,482
+Today you fix all three.
+
+6
+00:00:12,032 --> 00:00:14,485
+Multi stage builds make images smaller.
+
+7
+00:00:14,485 --> 00:00:16,561
+A non root user makes them safer.
+
+8
+00:00:16,561 --> 00:00:19,392
+Handling secrets properly keeps them private.
+
+9
+00:00:19,392 --> 00:00:21,845
+And a scanner checks all of it for you.
+
+10
+00:00:22,395 --> 00:00:26,022
+Everything live, with a real Docker engine, and a real scanner.
+
+11
+00:00:27,572 --> 00:00:29,001
+Here is what to expect.
+
+12
+00:00:29,551 --> 00:00:32,837
+One: multi stage builds, and why they shrink an image.
+
+13
+00:00:33,387 --> 00:00:36,672
+Two: a non root user, and secrets that stay secret.
+
+14
+00:00:37,222 --> 00:00:38,950
+Three: scanning, with Trivy.
+
+15
+00:00:39,500 --> 00:00:40,784
+Four: a live demo.
+
+16
+00:00:40,784 --> 00:00:42,210
+Build in two stages,
+
+17
+00:00:42,210 --> 00:00:43,209
+compare sizes,
+
+18
+00:00:43,209 --> 00:00:43,922
+drop root,
+
+19
+00:00:43,922 --> 00:00:45,705
+leak a secret on purpose,
+
+20
+00:00:45,705 --> 00:00:46,561
+then fix it.
+
+21
+00:00:47,111 --> 00:00:49,138
+Then the beginner mistakes, and your turn.
+
+22
+00:00:50,688 --> 00:00:52,480
+The Docker domain. Where we are.
+
+23
+00:00:53,030 --> 00:00:57,659
+Lesson 184: images, containers, layers, and isolation.
+
+24
+00:00:58,209 --> 00:01:02,839
+Lesson 185: the Dockerfile, build, push, and container settings.
+
+25
+00:01:03,389 --> 00:01:03,890
+Today,
+
+26
+00:01:03,890 --> 00:01:06,478
+lesson 186: objectives 6 and 7.
+
+27
+00:01:06,478 --> 00:01:08,065
+Multi stage builds,
+
+28
+00:01:08,065 --> 00:01:09,401
+a non root user,
+
+29
+00:01:09,401 --> 00:01:10,069
+secrets,
+
+30
+00:01:10,069 --> 00:01:11,154
+and scanning.
+
+31
+00:01:11,704 --> 00:01:15,587
+Next, lesson 187: troubleshooting, and the mastery lab.
+
+32
+00:01:17,137 --> 00:01:17,943
+The problem.
+
+33
+00:01:17,943 --> 00:01:22,440
+To build Cloud Cart you need Maven and a full Java development kit.
+
+34
+00:01:22,440 --> 00:01:24,924
+That is close to a gigabyte of tools.
+
+35
+00:01:25,474 --> 00:01:30,274
+But to run it, you only need Tomcat and the war file. The build tools are dead weight.
+
+36
+00:01:30,824 --> 00:01:33,668
+A multi stage build uses two FROM lines.
+
+37
+00:01:33,668 --> 00:01:34,806
+The first stage,
+
+38
+00:01:34,806 --> 00:01:35,659
+named build,
+
+39
+00:01:35,659 --> 00:01:36,370
+has Maven.
+
+40
+00:01:36,370 --> 00:01:39,357
+It compiles the code and produces the war.
+
+41
+00:01:39,907 --> 00:01:41,876
+The second stage starts again,
+
+42
+00:01:41,876 --> 00:01:43,583
+from a clean Tomcat image.
+
+43
+00:01:43,583 --> 00:01:43,911
+COPY,
+
+44
+00:01:43,911 --> 00:01:45,815
+with the dash dash from flag,
+
+45
+00:01:45,815 --> 00:01:48,440
+takes only the war from the first stage.
+
+46
+00:01:48,990 --> 00:01:51,973
+Everything else in stage one is thrown away.
+
+47
+00:01:51,973 --> 00:01:53,058
+A smaller image,
+
+48
+00:01:53,058 --> 00:01:54,075
+fewer packages,
+
+49
+00:01:54,075 --> 00:01:55,092
+less to attack.
+
+50
+00:01:55,642 --> 00:01:58,034
+And the build is the same everywhere,
+
+51
+00:01:58,034 --> 00:02:00,167
+because Maven runs inside Docker,
+
+52
+00:02:00,167 --> 00:02:01,978
+not on each person's laptop.
+
+53
+00:02:03,528 --> 00:02:05,256
+Now safety. Two rules.
+
+54
+00:02:05,806 --> 00:02:07,736
+Rule one: do not run as root.
+
+55
+00:02:07,736 --> 00:02:08,468
+By default,
+
+56
+00:02:08,468 --> 00:02:11,463
+the process in a container is root inside it.
+
+57
+00:02:11,463 --> 00:02:14,457
+If an attacker breaks out of the application,
+
+58
+00:02:14,457 --> 00:02:16,387
+root is a bad place to start.
+
+59
+00:02:16,937 --> 00:02:18,941
+The fix: create a normal user,
+
+60
+00:02:18,941 --> 00:02:20,878
+give it the folders it needs,
+
+61
+00:02:20,878 --> 00:02:23,749
+and switch to it with the USER instruction.
+
+62
+00:02:23,749 --> 00:02:26,153
+We use user ID ten thousand and one.
+
+63
+00:02:26,703 --> 00:02:29,541
+Rule two: never put secrets in an image.
+
+64
+00:02:29,541 --> 00:02:30,393
+An ENV line,
+
+65
+00:02:30,393 --> 00:02:31,954
+a copied dot env file,
+
+66
+00:02:31,954 --> 00:02:33,160
+a build argument.
+
+67
+00:02:33,160 --> 00:02:35,785
+All of them stay in the image layers,
+
+68
+00:02:35,785 --> 00:02:39,546
+and docker history shows them to anyone who pulls it.
+
+69
+00:02:40,096 --> 00:02:44,448
+Deleting the file in a later line does not help. The earlier layer still has it.
+
+70
+00:02:44,998 --> 00:02:45,514
+Instead,
+
+71
+00:02:45,514 --> 00:02:49,258
+pass secrets when you run the container: with the -e flag,
+
+72
+00:02:49,258 --> 00:02:50,226
+a mounted file,
+
+73
+00:02:50,226 --> 00:02:52,292
+or your platform's secret store.
+
+74
+00:02:52,292 --> 00:02:54,810
+And if the build itself needs a secret,
+
+75
+00:02:54,810 --> 00:02:56,423
+use a build secret mount.
+
+76
+00:02:56,423 --> 00:02:58,747
+It exists only during that one step,
+
+77
+00:02:58,747 --> 00:03:00,038
+and leaves no trace.
+
+78
+00:03:01,588 --> 00:03:03,665
+Rule three: scan before you ship.
+
+79
+00:03:03,665 --> 00:03:06,624
+A scanner reads your image and your Dockerfile,
+
+80
+00:03:06,624 --> 00:03:07,946
+and reports problems,
+
+81
+00:03:07,946 --> 00:03:09,268
+from low to critical.
+
+82
+00:03:09,818 --> 00:03:10,210
+Trivy,
+
+83
+00:03:10,210 --> 00:03:11,712
+an open source scanner,
+
+84
+00:03:11,712 --> 00:03:12,757
+does three jobs.
+
+85
+00:03:12,757 --> 00:03:15,499
+It checks the Dockerfile for bad practice,
+
+86
+00:03:15,499 --> 00:03:16,806
+like a missing USER.
+
+87
+00:03:16,806 --> 00:03:19,810
+It finds secrets inside the files of an image.
+
+88
+00:03:19,810 --> 00:03:24,773
+And it compares installed packages with a database of known vulnerabilities.
+
+89
+00:03:25,323 --> 00:03:27,861
+The first two we run live in a moment.
+
+90
+00:03:27,861 --> 00:03:28,529
+The third,
+
+91
+00:03:28,529 --> 00:03:30,065
+the vulnerability scan,
+
+92
+00:03:30,065 --> 00:03:33,672
+needs a database download that our lab network blocks.
+
+93
+00:03:33,672 --> 00:03:34,541
+So on screen,
+
+94
+00:03:34,541 --> 00:03:36,545
+it is a labelled illustration,
+
+95
+00:03:36,545 --> 00:03:37,547
+not a live run.
+
+96
+00:03:38,097 --> 00:03:39,153
+In your pipeline,
+
+97
+00:03:39,153 --> 00:03:40,209
+a scan is a gate.
+
+98
+00:03:40,209 --> 00:03:42,011
+If it finds a critical issue,
+
+99
+00:03:42,011 --> 00:03:43,005
+the build fails,
+
+100
+00:03:43,005 --> 00:03:45,179
+before anything reaches production.
+
+101
+00:03:48,729 --> 00:03:50,251
+Everything now is real.
+
+102
+00:03:50,251 --> 00:03:51,244
+In this folder,
+
+103
+00:03:51,244 --> 00:03:54,156
+the Cloud Cart source code: the pom dot xml,
+
+104
+00:03:54,156 --> 00:03:55,613
+and the source folder.
+
+105
+00:03:55,613 --> 00:03:56,473
+We list them.
+
+106
+00:03:57,023 --> 00:04:01,652
+Now the Dockerfile. We copy a prepared one in, and show it, with line numbers.
+
+107
+00:04:02,202 --> 00:04:03,312
+Two FROM lines,
+
+108
+00:04:03,312 --> 00:04:04,348
+so two stages.
+
+109
+00:04:04,348 --> 00:04:05,755
+Stage one is Maven,
+
+110
+00:04:05,755 --> 00:04:07,309
+and we name it build.
+
+111
+00:04:07,309 --> 00:04:08,863
+It copies the source,
+
+112
+00:04:08,863 --> 00:04:10,565
+and runs maven package.
+
+113
+00:04:10,565 --> 00:04:12,045
+Stage two is Tomcat.
+
+114
+00:04:12,045 --> 00:04:13,747
+It copies only the war,
+
+115
+00:04:13,747 --> 00:04:15,301
+from the build stage.
+
+116
+00:04:15,851 --> 00:04:16,720
+Now we build.
+
+117
+00:04:16,720 --> 00:04:19,127
+Maven really runs inside this build,
+
+118
+00:04:19,127 --> 00:04:22,336
+and then Docker assembles the small final image.
+
+119
+00:04:22,886 --> 00:04:28,860
+Look at the steps. Stage one: Maven compiled our code. Stage two: one copy, from build.
+
+120
+00:04:29,410 --> 00:04:30,524
+To compare sizes,
+
+121
+00:04:30,524 --> 00:04:32,490
+we build only the first stage,
+
+122
+00:04:32,490 --> 00:04:33,866
+with the target flag,
+
+123
+00:04:33,866 --> 00:04:36,029
+and tag it cloudcart colon build.
+
+124
+00:04:36,029 --> 00:04:37,602
+Then we list our images.
+
+125
+00:04:39,152 --> 00:04:40,146
+The build stage,
+
+126
+00:04:40,146 --> 00:04:41,389
+nearly one gigabyte.
+
+127
+00:04:41,389 --> 00:04:42,384
+The final image,
+
+128
+00:04:42,384 --> 00:04:43,565
+about half of that.
+
+129
+00:04:43,565 --> 00:04:44,622
+Same application,
+
+130
+00:04:44,622 --> 00:04:46,362
+and none of the build tools.
+
+131
+00:04:46,912 --> 00:04:50,134
+Now we run the final image, on port 8081.
+
+132
+00:04:50,684 --> 00:04:56,508
+Tomcat needs a few seconds. Then we ask Cloud Cart for its health. Status up. It works.
+
+133
+00:04:57,058 --> 00:04:59,260
+Now the first safety question.
+
+134
+00:04:59,260 --> 00:05:00,875
+Who is running inside?
+
+135
+00:05:00,875 --> 00:05:02,857
+We ask with the id command.
+
+136
+00:05:02,857 --> 00:05:03,591
+User ID 0.
+
+137
+00:05:03,591 --> 00:05:04,546
+That is root.
+
+138
+00:05:05,096 --> 00:05:06,167
+Now the scanner.
+
+139
+00:05:06,167 --> 00:05:08,377
+We run Trivy against this folder,
+
+140
+00:05:08,377 --> 00:05:10,185
+and keep only the findings.
+
+141
+00:05:10,185 --> 00:05:12,127
+The first one: high severity.
+
+142
+00:05:12,127 --> 00:05:13,131
+Specify a USER.
+
+143
+00:05:13,131 --> 00:05:14,738
+The tool agrees with us.
+
+144
+00:05:15,288 --> 00:05:15,841
+The fix.
+
+145
+00:05:15,841 --> 00:05:18,327
+A second Dockerfile: after the copy,
+
+146
+00:05:18,327 --> 00:05:22,263
+a run line creates a user and gives it the Tomcat folder.
+
+147
+00:05:22,263 --> 00:05:23,989
+Then USER switches to it.
+
+148
+00:05:23,989 --> 00:05:24,956
+We copy it in,
+
+149
+00:05:24,956 --> 00:05:25,784
+and show it.
+
+150
+00:05:27,434 --> 00:05:32,320
+We build again. Notice: the Maven stage is cached, so only the new lines run.
+
+151
+00:05:32,870 --> 00:05:36,219
+We remove the old container, and start one from the new image.
+
+152
+00:05:38,369 --> 00:05:39,601
+We ask again: id.
+
+153
+00:05:39,601 --> 00:05:41,702
+User ID ten thousand and one,
+
+154
+00:05:41,702 --> 00:05:42,427
+named app.
+
+155
+00:05:42,427 --> 00:05:43,079
+Not root.
+
+156
+00:05:43,079 --> 00:05:46,412
+And the health check still answers: status up.
+
+157
+00:05:46,962 --> 00:05:47,962
+Trivy once more.
+
+158
+00:05:47,962 --> 00:05:49,524
+The high finding is gone.
+
+159
+00:05:49,524 --> 00:05:50,961
+Only a low one is left,
+
+160
+00:05:50,961 --> 00:05:53,148
+a missing health check instruction.
+
+161
+00:05:53,698 --> 00:05:54,263
+Secrets.
+
+162
+00:05:54,263 --> 00:05:59,840
+We copy in a deliberately bad example: a Dockerfile that stores two cloud keys,
+
+163
+00:05:59,840 --> 00:06:00,476
+with ENV.
+
+164
+00:06:00,476 --> 00:06:03,512
+These are the well known fake example keys.
+
+165
+00:06:04,062 --> 00:06:09,438
+We build it. And now: the history of the image. Anyone who pulls it can read both keys.
+
+166
+00:06:09,988 --> 00:06:15,086
+And Trivy flags it too. Critical: possible exposure of a secret, in ENV.
+
+167
+00:06:15,636 --> 00:06:16,468
+The safe way.
+
+168
+00:06:16,468 --> 00:06:17,428
+A build secret.
+
+169
+00:06:17,428 --> 00:06:20,372
+The Dockerfile mounts the secret for one step,
+
+170
+00:06:20,372 --> 00:06:21,204
+and reads it.
+
+171
+00:06:21,204 --> 00:06:22,292
+We show the file.
+
+172
+00:06:22,842 --> 00:06:26,384
+We build, passing the secret from a file, with the secret flag.
+
+173
+00:06:27,934 --> 00:06:30,522
+And the history now: the run line is there,
+
+174
+00:06:30,522 --> 00:06:32,207
+but the secret value is not.
+
+175
+00:06:32,207 --> 00:06:34,675
+The secret was never stored in the image.
+
+176
+00:06:35,225 --> 00:06:37,636
+Last, cleanup. We remove the container.
+
+177
+00:06:38,186 --> 00:06:40,175
+We built a multi stage image,
+
+178
+00:06:40,175 --> 00:06:41,546
+ran it without root,
+
+179
+00:06:41,546 --> 00:06:42,781
+saw a secret leak,
+
+180
+00:06:42,781 --> 00:06:43,673
+and fixed it.
+
+181
+00:06:43,673 --> 00:06:45,524
+That is objectives 6 and 7.
+
+182
+00:06:47,074 --> 00:06:49,442
+Five mistakes you will meet in your first week.
+
+183
+00:06:49,992 --> 00:06:55,197
+Shipping the build tools. Forgetting the second stage, so Maven ends up in production.
+
+184
+00:06:55,747 --> 00:06:58,585
+Running as root, because nobody wrote a USER line.
+
+185
+00:06:59,135 --> 00:07:04,297
+Secrets in ENV, in build arguments, or in a copied dot env file.
+
+186
+00:07:04,847 --> 00:07:08,858
+Using latest, so the base image changes under you. Pin a version.
+
+187
+00:07:09,408 --> 00:07:14,635
+Scanning once, at the end. Scan in the pipeline, every build, and act on the results.
+
+188
+00:07:16,185 --> 00:07:17,956
+Your turn, on your own machine.
+
+189
+00:07:18,506 --> 00:07:22,815
+One: turn your Dockerfile into two stages. Compare the image sizes.
+
+190
+00:07:23,365 --> 00:07:26,693
+Two: add a user, and USER. Check with the id command.
+
+191
+00:07:27,243 --> 00:07:32,747
+Three: write an ENV secret on purpose. Find it with docker history, then remove it.
+
+192
+00:07:33,297 --> 00:07:37,158
+Four: pass a secret with a build secret mount, and check the history.
+
+193
+00:07:37,708 --> 00:07:41,698
+Five: scan your Dockerfile with Trivy. Fix every high finding.
+
+194
+00:07:42,248 --> 00:07:43,976
+Pause the video, and do it now.
+
+195
+00:07:59,526 --> 00:08:00,401
+Quick check.
+
+196
+00:08:00,951 --> 00:08:03,980
+Why does a multi stage build give a smaller image?
+
+197
+00:08:04,530 --> 00:08:07,410
+Which instruction stops a container running as root?
+
+198
+00:08:07,960 --> 00:08:11,672
+Why does deleting a secret file in a later line not remove it?
+
+199
+00:08:12,222 --> 00:08:15,401
+What can Trivy check without a vulnerability database?
+
+200
+00:08:15,951 --> 00:08:20,217
+Objectives covered: MC22, objectives 6 and 7.
+
+201
+00:08:20,767 --> 00:08:22,837
+Pause the video, and answer out loud.
+
+202
+00:08:33,387 --> 00:08:38,357
+Next: troubleshooting Docker, and the mastery lab. We break four things, and fix them.
+
+203
+00:08:38,907 --> 00:08:42,235
+If this helped, like, share and subscribe, so you do not miss it.
