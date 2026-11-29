@@ -31,7 +31,14 @@ public class Db {
 
     private static String env(String key) { String v = System.getenv(key); return v != null ? v : System.getProperty(key); }
 
-    private Connection open() throws SQLException { return DriverManager.getConnection(url, user, password); }
+    private Connection open() throws SQLException {
+        java.util.Properties p = new java.util.Properties();
+        if (user != null) p.setProperty("user", user);
+        if (password != null) p.setProperty("password", password);
+        p.setProperty("connectTimeout", "3");   // seconds: fail fast when the database is down
+        p.setProperty("socketTimeout", "5");
+        return DriverManager.getConnection(url, p);
+    }
 
     /** True when the database answers. Creates the orders table on first success. */
     public boolean ping() {
