@@ -1,0 +1,1 @@
+Docker Compose Health Checks, depends_on and .env Files: Fix a Wrong Password | Lesson 189

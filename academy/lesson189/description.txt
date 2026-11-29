@@ -1,0 +1,25 @@
+Lesson 189 of the DevOps Engineering Bootcamp, the second of four lessons on Docker Compose. Cloud Cart should not start before PostgreSQL is ready, and a password should be written once, not three times. You add a health check to the database, make the web service wait with depends_on and condition: service_healthy, and move settings into a .env file. Then you break it on purpose with a classic mistake (a shell variable that overrides the .env file, and a database volume that keeps its old password), find the cause from the logs and the container environment, and fix it. A real Docker engine, from start to finish.
+
+Chapters
+0:00 Ready is not started
+0:32 What to expect
+0:59 The Compose domain
+1:23 Order, health, settings
+2:23 Live: health checks and a classic failure
+5:36 Beginner mistakes
+6:12 Summary
+
+Objectives covered: MC23-O03 (start CloudCart and PostgreSQL with appropriate dependencies) and MC23-O04 (use health checks and environment configuration).
+
+Commands used: ls -a, cat, diff, cp, docker compose up -d, docker compose ps, docker compose logs, docker compose exec, docker compose down --volumes, curl, grep.
+
+Honest notes: the terminal part is a real recording of a real Docker engine. The narration is synthetic speech. The passwords are demo values.
+
+Next: keeping the data, reading logs, and fixing connection problems.
+
+If this helped, like, share and subscribe to DevOps Simplified so you do not miss the next lesson.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#devops #docker #dockercompose #devopsbootcamp #postgresql

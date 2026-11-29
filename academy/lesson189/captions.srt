@@ -1,0 +1,675 @@
+1
+00:00:00,500 --> 00:00:03,958
+Two things go wrong in almost every first Compose file.
+
+2
+00:00:03,958 --> 00:00:07,228
+The application starts before the database is ready.
+
+3
+00:00:07,228 --> 00:00:10,057
+And the password is copied into three places.
+
+4
+00:00:10,607 --> 00:00:11,840
+Today we fix both.
+
+5
+00:00:11,840 --> 00:00:12,868
+A health check,
+
+6
+00:00:12,868 --> 00:00:16,361
+so Compose knows when the database is really ready.
+
+7
+00:00:16,361 --> 00:00:17,525
+A dot E N V file,
+
+8
+00:00:17,525 --> 00:00:19,717
+so each setting is written once.
+
+9
+00:00:20,267 --> 00:00:25,152
+And then we break it on purpose, with a classic mistake, and find the cause from the logs.
+
+10
+00:00:25,702 --> 00:00:30,737
+Live, with a real Docker engine. Cloud Cart and Postgres, in the right order.
+
+11
+00:00:32,287 --> 00:00:36,404
+Here is what to expect. This is lesson two of four on Docker Compose.
+
+12
+00:00:36,954 --> 00:00:40,325
+One: start order, and the difference between started and ready.
+
+13
+00:00:40,875 --> 00:00:43,883
+Two: health checks, and the condition service healthy.
+
+14
+00:00:44,433 --> 00:00:49,532
+Three: settings. The environment key, the dot E N V file, and which value wins.
+
+15
+00:00:50,082 --> 00:00:53,986
+Four: a live demo, with a failure, a diagnosis, and a fix.
+
+16
+00:00:54,536 --> 00:00:57,736
+This covers objectives three and four of the Compose domain.
+
+17
+00:00:59,286 --> 00:01:01,249
+The Compose domain. Where we are.
+
+18
+00:01:01,799 --> 00:01:06,236
+Lesson 188: services, ports, networks, and volumes. Done.
+
+19
+00:01:06,786 --> 00:01:11,607
+Today, lesson 189: start order, health checks, and environment settings.
+
+20
+00:01:12,157 --> 00:01:16,872
+Lesson 190: keep the data, read logs, and fix connection problems.
+
+21
+00:01:17,422 --> 00:01:21,795
+Lesson 191: validate the file, clean up, and the mastery lab.
+
+22
+00:01:23,345 --> 00:01:24,100
+Start order.
+
+23
+00:01:24,100 --> 00:01:28,695
+The key depends on tells Compose to start the database before Cloud Cart.
+
+24
+00:01:28,695 --> 00:01:31,024
+But started is not the same as ready.
+
+25
+00:01:31,024 --> 00:01:34,737
+Postgres needs a few seconds before it accepts connections.
+
+26
+00:01:35,287 --> 00:01:39,510
+A health check is a command that Compose runs inside the container,
+
+27
+00:01:39,510 --> 00:01:40,519
+again and again.
+
+28
+00:01:40,519 --> 00:01:42,031
+If the command succeeds,
+
+29
+00:01:42,031 --> 00:01:43,607
+the container is healthy.
+
+30
+00:01:44,157 --> 00:01:44,938
+Combine them.
+
+31
+00:01:44,938 --> 00:01:45,598
+Depends on,
+
+32
+00:01:45,598 --> 00:01:47,700
+with the condition service healthy,
+
+33
+00:01:47,700 --> 00:01:49,561
+makes Compose wait for healthy,
+
+34
+00:01:49,561 --> 00:01:51,602
+before it starts the next service.
+
+35
+00:01:52,152 --> 00:01:52,999
+Now settings.
+
+36
+00:01:52,999 --> 00:01:56,648
+The environment key sets variables inside the container.
+
+37
+00:01:56,648 --> 00:02:00,101
+Cloud Cart reads three of them: the database address,
+
+38
+00:02:00,101 --> 00:02:00,687
+the user,
+
+39
+00:02:00,687 --> 00:02:01,795
+and the password.
+
+40
+00:02:02,345 --> 00:02:03,832
+Do not repeat values.
+
+41
+00:02:03,832 --> 00:02:06,381
+Put them in a file called dot E N V,
+
+42
+00:02:06,381 --> 00:02:07,726
+in the same folder.
+
+43
+00:02:07,726 --> 00:02:09,637
+Compose reads it by itself,
+
+44
+00:02:09,637 --> 00:02:11,053
+and replaces dollar,
+
+45
+00:02:11,053 --> 00:02:11,903
+curly brace,
+
+46
+00:02:11,903 --> 00:02:12,257
+name,
+
+47
+00:02:12,257 --> 00:02:13,673
+in the compose file.
+
+48
+00:02:14,223 --> 00:02:19,219
+One rule of priority: a variable in your shell wins over the dot E N V file.
+
+49
+00:02:19,219 --> 00:02:20,139
+Remember that.
+
+50
+00:02:20,139 --> 00:02:22,308
+The lab will show why it matters.
+
+51
+00:02:25,858 --> 00:02:28,325
+We are in the lab folder from last time.
+
+52
+00:02:28,325 --> 00:02:30,175
+This time we list with dash a,
+
+53
+00:02:30,175 --> 00:02:32,580
+because the new file starts with a dot,
+
+54
+00:02:32,580 --> 00:02:33,751
+and a dot hides it.
+
+55
+00:02:34,301 --> 00:02:35,113
+There it is.
+
+56
+00:02:35,113 --> 00:02:35,858
+We read it.
+
+57
+00:02:35,858 --> 00:02:37,482
+Two lines: the password,
+
+58
+00:02:37,482 --> 00:02:38,699
+and the host port.
+
+59
+00:02:38,699 --> 00:02:40,999
+Compose reads this file by itself.
+
+60
+00:02:41,550 --> 00:02:43,778
+Compose file three has the changes.
+
+61
+00:02:43,778 --> 00:02:45,625
+Instead of reading all of it,
+
+62
+00:02:45,625 --> 00:02:47,662
+we ask diff for the differences.
+
+63
+00:02:47,662 --> 00:02:51,037
+A line with a greater than sign is new in file three.
+
+64
+00:02:51,037 --> 00:02:53,838
+A line with a less than sign is the old one.
+
+65
+00:02:54,388 --> 00:02:55,764
+First: the password.
+
+66
+00:02:55,764 --> 00:02:57,758
+Not the word secret any more.
+
+67
+00:02:57,758 --> 00:02:58,240
+Dollar,
+
+68
+00:02:58,240 --> 00:02:59,065
+curly brace,
+
+69
+00:02:59,065 --> 00:02:59,959
+D B password.
+
+70
+00:02:59,959 --> 00:03:02,780
+It is written once in the dot E N V file,
+
+71
+00:03:02,780 --> 00:03:03,811
+and used twice,
+
+72
+00:03:03,811 --> 00:03:05,737
+here and in the web service.
+
+73
+00:03:06,287 --> 00:03:08,022
+Second: the health check,
+
+74
+00:03:08,022 --> 00:03:09,133
+on the database.
+
+75
+00:03:09,133 --> 00:03:11,006
+The test runs P G is ready,
+
+76
+00:03:11,006 --> 00:03:15,031
+a small tool that asks Postgres if it accepts connections.
+
+77
+00:03:15,031 --> 00:03:16,419
+Every three seconds,
+
+78
+00:03:16,419 --> 00:03:17,807
+and up to ten tries.
+
+79
+00:03:18,357 --> 00:03:22,283
+Third: the host port. It comes from the dot E N V file too.
+
+80
+00:03:22,833 --> 00:03:24,095
+Fourth: depends on,
+
+81
+00:03:24,095 --> 00:03:26,420
+with the condition service healthy.
+
+82
+00:03:26,420 --> 00:03:28,745
+Start web only when D B is healthy.
+
+83
+00:03:28,745 --> 00:03:29,875
+Not just started.
+
+84
+00:03:29,875 --> 00:03:30,406
+Healthy.
+
+85
+00:03:30,956 --> 00:03:33,324
+We take file three as our compose file.
+
+86
+00:03:33,874 --> 00:03:34,755
+Now we start,
+
+87
+00:03:34,755 --> 00:03:36,314
+and we watch the order.
+
+88
+00:03:36,314 --> 00:03:37,398
+Postgres starts.
+
+89
+00:03:37,398 --> 00:03:38,280
+Then Waiting.
+
+90
+00:03:38,280 --> 00:03:39,161
+Then Healthy.
+
+91
+00:03:39,161 --> 00:03:40,110
+And only then,
+
+92
+00:03:40,110 --> 00:03:40,381
+web.
+
+93
+00:03:40,931 --> 00:03:41,973
+Both are running.
+
+94
+00:03:41,973 --> 00:03:42,954
+Look at D B: Up,
+
+95
+00:03:42,954 --> 00:03:43,935
+and in brackets,
+
+96
+00:03:43,935 --> 00:03:44,425
+healthy.
+
+97
+00:03:44,425 --> 00:03:46,755
+That word comes from our health check.
+
+98
+00:03:47,305 --> 00:03:49,846
+Cloud Cart takes a few seconds to start.
+
+99
+00:03:49,846 --> 00:03:51,815
+Then we ask the health address.
+
+100
+00:03:51,815 --> 00:03:52,006
+Up,
+
+101
+00:03:52,006 --> 00:03:53,022
+and database up.
+
+102
+00:03:53,572 --> 00:03:55,026
+Now a classic mistake.
+
+103
+00:03:55,026 --> 00:03:57,736
+Someone sets the password in their shell,
+
+104
+00:03:57,736 --> 00:03:58,794
+for one command.
+
+105
+00:03:58,794 --> 00:04:02,297
+A variable in the shell wins over the dot E N V file.
+
+106
+00:04:02,847 --> 00:04:05,051
+Compose recreates the containers.
+
+107
+00:04:05,051 --> 00:04:06,520
+Postgres says healthy,
+
+108
+00:04:06,520 --> 00:04:07,522
+so all is well?
+
+109
+00:04:07,522 --> 00:04:08,991
+We wait a few seconds.
+
+110
+00:04:17,641 --> 00:04:19,135
+Now we ask Cloud Cart.
+
+111
+00:04:21,185 --> 00:04:21,530
+Down.
+
+112
+00:04:21,530 --> 00:04:22,358
+Status down,
+
+113
+00:04:22,358 --> 00:04:23,325
+database down,
+
+114
+00:04:23,325 --> 00:04:25,534
+and Cloud Cart does not say why.
+
+115
+00:04:25,534 --> 00:04:28,779
+Postgres sets its password only the first time,
+
+116
+00:04:28,779 --> 00:04:30,505
+when the volume is empty.
+
+117
+00:04:30,505 --> 00:04:32,508
+This volume already has data,
+
+118
+00:04:32,508 --> 00:04:34,510
+so it keeps the old password.
+
+119
+00:04:34,510 --> 00:04:36,374
+The new one does not match.
+
+120
+00:04:36,924 --> 00:04:38,532
+The proof is in the logs.
+
+121
+00:04:38,532 --> 00:04:41,105
+We search the web logs for check failed.
+
+122
+00:04:41,105 --> 00:04:44,257
+Password authentication failed for user Postgres.
+
+123
+00:04:44,257 --> 00:04:45,479
+There is the cause.
+
+124
+00:04:46,029 --> 00:04:47,863
+Inside the web container,
+
+125
+00:04:47,863 --> 00:04:51,311
+the environment shows what Cloud Cart received.
+
+126
+00:04:51,311 --> 00:04:52,778
+Docker compose exec,
+
+127
+00:04:52,778 --> 00:04:53,071
+web,
+
+128
+00:04:53,071 --> 00:04:53,512
+E N V,
+
+129
+00:04:53,512 --> 00:04:54,759
+and grep for D B.
+
+130
+00:04:54,759 --> 00:04:56,226
+The password: wrong.
+
+131
+00:04:56,776 --> 00:04:58,601
+The fix: stop overriding.
+
+132
+00:04:58,601 --> 00:04:59,769
+We run up again,
+
+133
+00:04:59,769 --> 00:05:01,667
+with no variable in front.
+
+134
+00:05:01,667 --> 00:05:04,515
+Compose reads the dot E N V file again,
+
+135
+00:05:04,515 --> 00:05:06,632
+and recreates the containers.
+
+136
+00:05:07,182 --> 00:05:08,675
+We wait a few seconds again.
+
+137
+00:05:18,225 --> 00:05:23,132
+And we ask again. Up, and database up. Fixed, with one command, and the evidence.
+
+138
+00:05:23,682 --> 00:05:25,815
+Cleanup. Down, with the volumes flag.
+
+139
+00:05:27,465 --> 00:05:29,398
+Four things changed: variables,
+
+140
+00:05:29,398 --> 00:05:30,333
+a health check,
+
+141
+00:05:30,333 --> 00:05:31,080
+a condition,
+
+142
+00:05:31,080 --> 00:05:32,514
+and a safe start order.
+
+143
+00:05:32,514 --> 00:05:34,633
+That is objectives three and four.
+
+144
+00:05:36,183 --> 00:05:38,551
+Five mistakes you will meet in your first week.
+
+145
+00:05:39,101 --> 00:05:41,147
+Depends on without a health check.
+
+146
+00:05:41,147 --> 00:05:42,410
+Started is not ready,
+
+147
+00:05:42,410 --> 00:05:44,456
+and the application fails at boot.
+
+148
+00:05:45,006 --> 00:05:47,069
+A health check that never succeeds.
+
+149
+00:05:47,069 --> 00:05:48,896
+The next service waits forever.
+
+150
+00:05:48,896 --> 00:05:50,723
+Test the command by hand first.
+
+151
+00:05:51,273 --> 00:05:53,427
+Committing the dot E N V file,
+
+152
+00:05:53,427 --> 00:05:54,864
+with real passwords,
+
+153
+00:05:54,864 --> 00:05:55,366
+to Git.
+
+154
+00:05:55,366 --> 00:05:56,085
+Ignore it,
+
+155
+00:05:56,085 --> 00:05:58,526
+and share a dot E N V dot example.
+
+156
+00:05:59,076 --> 00:06:04,431
+Changing the database password after the volume exists. The database keeps the old one.
+
+157
+00:06:04,981 --> 00:06:08,667
+Forgetting that a shell variable beats the dot E N V file.
+
+158
+00:06:08,667 --> 00:06:11,082
+Then wondering why the value is wrong.
+
+159
+00:06:12,632 --> 00:06:13,161
+Summary.
+
+160
+00:06:13,161 --> 00:06:16,732
+Depends on and a health check give a safe start order.
+
+161
+00:06:16,732 --> 00:06:19,907
+The dot E N V file gives one place for settings.
+
+162
+00:06:20,457 --> 00:06:21,331
+Quick check.
+
+163
+00:06:21,881 --> 00:06:24,313
+What does the condition service healthy wait for?
+
+164
+00:06:24,863 --> 00:06:27,637
+Where does Compose read the dot E N V file from?
+
+165
+00:06:28,187 --> 00:06:30,661
+Why did the database reject the new password?
+
+166
+00:06:31,211 --> 00:06:35,307
+Objectives covered: MC23, objectives three and four.
+
+167
+00:06:35,857 --> 00:06:37,927
+Pause the video, and answer out loud.
+
+168
+00:06:48,477 --> 00:06:52,274
+Next: keep the data, read the logs, and fix connection problems.
+
+169
+00:06:52,824 --> 00:06:56,152
+If this helped, like, share and subscribe, so you do not miss it.
