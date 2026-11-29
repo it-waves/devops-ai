@@ -1,0 +1,667 @@
+1
+00:00:00,500 --> 00:00:02,773
+To run Cloud Cart with a database,
+
+2
+00:00:02,773 --> 00:00:05,314
+you need two long docker run commands,
+
+3
+00:00:05,314 --> 00:00:05,983
+a network,
+
+4
+00:00:05,983 --> 00:00:06,585
+a volume,
+
+5
+00:00:06,585 --> 00:00:07,922
+and the right order.
+
+6
+00:00:07,922 --> 00:00:10,463
+Now imagine typing that every morning.
+
+7
+00:00:11,013 --> 00:00:13,801
+Docker Compose turns all of it into one file.
+
+8
+00:00:13,801 --> 00:00:15,598
+One file that says what runs,
+
+9
+00:00:15,598 --> 00:00:16,589
+how it connects,
+
+10
+00:00:16,589 --> 00:00:18,138
+and where the data lives.
+
+11
+00:00:18,688 --> 00:00:22,165
+And one command starts everything, and one command removes it.
+
+12
+00:00:22,715 --> 00:00:24,414
+Today we write that file,
+
+13
+00:00:24,414 --> 00:00:24,754
+live,
+
+14
+00:00:24,754 --> 00:00:26,521
+with a real Docker engine.
+
+15
+00:00:26,521 --> 00:00:28,152
+Cloud Cart and Postgres,
+
+16
+00:00:28,152 --> 00:00:29,307
+running together.
+
+17
+00:00:30,857 --> 00:00:35,465
+Here is what to expect. This is the first of four lessons on Docker Compose.
+
+18
+00:00:36,015 --> 00:00:39,258
+One: what Compose is, and the parts of a Compose file.
+
+19
+00:00:39,808 --> 00:00:45,056
+Two: a live demo. We start with one service, the database. Then we add Cloud Cart.
+
+20
+00:00:45,606 --> 00:00:50,747
+Three: services, ports, networks, and named volumes, all seen in a real terminal.
+
+21
+00:00:51,297 --> 00:00:53,772
+Four: the beginner mistakes, and a short check.
+
+22
+00:00:54,322 --> 00:00:57,500
+This covers objectives one and two of the Compose domain.
+
+23
+00:00:59,050 --> 00:01:01,226
+The Compose domain. Four lessons.
+
+24
+00:01:01,776 --> 00:01:07,600
+Today, lesson 188: define the services, and configure ports, networks, and volumes.
+
+25
+00:01:08,150 --> 00:01:12,417
+Lesson 189: start order, health checks, and environment settings.
+
+26
+00:01:12,967 --> 00:01:17,681
+Lesson 190: keep the data, read logs, and fix connection problems.
+
+27
+00:01:18,231 --> 00:01:22,605
+Lesson 191: validate the file, clean up, and the mastery lab.
+
+28
+00:01:24,155 --> 00:01:25,783
+So what is Docker Compose?
+
+29
+00:01:25,783 --> 00:01:27,348
+A tool that reads a file,
+
+30
+00:01:27,348 --> 00:01:30,854
+and runs a whole application made of several containers.
+
+31
+00:01:31,404 --> 00:01:33,681
+The file is written in Y A M L.
+
+32
+00:01:33,681 --> 00:01:35,297
+Y A M L is plain text,
+
+33
+00:01:35,297 --> 00:01:37,501
+where the indentation matters.
+
+34
+00:01:37,501 --> 00:01:39,044
+Two spaces per level.
+
+35
+00:01:39,044 --> 00:01:39,852
+Never tabs.
+
+36
+00:01:40,402 --> 00:01:42,554
+The file has three main blocks.
+
+37
+00:01:42,554 --> 00:01:45,608
+Services: each container of the application.
+
+38
+00:01:45,608 --> 00:01:47,204
+Volumes: named storage.
+
+39
+00:01:47,204 --> 00:01:49,426
+Networks: how the services talk.
+
+40
+00:01:49,976 --> 00:01:52,221
+Each service needs an image to run,
+
+41
+00:01:52,221 --> 00:01:54,466
+or a build instruction to make one.
+
+42
+00:01:54,466 --> 00:01:55,171
+Then ports,
+
+43
+00:01:55,171 --> 00:01:57,545
+to open the service to your computer.
+
+44
+00:01:57,545 --> 00:01:58,571
+And environment,
+
+45
+00:01:58,571 --> 00:01:59,405
+for settings.
+
+46
+00:01:59,955 --> 00:02:02,534
+You do not have to write the networks block.
+
+47
+00:02:02,534 --> 00:02:05,114
+Compose creates one network for the project,
+
+48
+00:02:05,114 --> 00:02:06,696
+and every service joins it.
+
+49
+00:02:07,246 --> 00:02:08,294
+On that network,
+
+50
+00:02:08,294 --> 00:02:10,782
+each service is reachable by its name.
+
+51
+00:02:10,782 --> 00:02:14,383
+So Cloud Cart will find the database by calling it D B.
+
+52
+00:02:14,383 --> 00:02:15,300
+Remember that.
+
+53
+00:02:15,300 --> 00:02:17,657
+It is the most important idea today.
+
+54
+00:02:21,207 --> 00:02:22,753
+Everything now is real.
+
+55
+00:02:22,753 --> 00:02:25,980
+This is the lab folder: the Cloud Cart war file,
+
+56
+00:02:25,980 --> 00:02:26,854
+a Dockerfile,
+
+57
+00:02:26,854 --> 00:02:28,333
+and two Compose files.
+
+58
+00:02:28,333 --> 00:02:29,207
+We list them.
+
+59
+00:02:29,757 --> 00:02:34,578
+Compose file one is small. Only the database. We show it, with line numbers.
+
+60
+00:02:35,128 --> 00:02:36,218
+Line one: name,
+
+61
+00:02:36,218 --> 00:02:36,944
+cloudcart.
+
+62
+00:02:36,944 --> 00:02:38,178
+The project name.
+
+63
+00:02:38,178 --> 00:02:41,809
+Compose puts it in front of everything it creates.
+
+64
+00:02:41,809 --> 00:02:43,189
+Line two: services.
+
+65
+00:02:43,189 --> 00:02:44,932
+Line three: one service,
+
+66
+00:02:44,932 --> 00:02:45,731
+called D B.
+
+67
+00:02:46,281 --> 00:02:48,784
+The image is Postgres sixteen alpine,
+
+68
+00:02:48,784 --> 00:02:49,866
+from Docker Hub.
+
+69
+00:02:49,866 --> 00:02:52,031
+The environment sets a password,
+
+70
+00:02:52,031 --> 00:02:53,992
+and the name of the database.
+
+71
+00:02:53,992 --> 00:02:56,766
+The volumes line connects a named volume,
+
+72
+00:02:56,766 --> 00:02:57,239
+pgdata,
+
+73
+00:02:57,239 --> 00:03:00,215
+to the folder where Postgres keeps its data.
+
+74
+00:03:00,215 --> 00:03:02,921
+And the last block declares that volume.
+
+75
+00:03:03,471 --> 00:03:08,399
+Now we start it. Docker compose up, with dash d, for detached: in the background.
+
+76
+00:03:08,949 --> 00:03:10,738
+Compose created a network,
+
+77
+00:03:10,738 --> 00:03:11,357
+a volume,
+
+78
+00:03:11,357 --> 00:03:12,458
+and a container.
+
+79
+00:03:12,458 --> 00:03:14,454
+Now the project's containers.
+
+80
+00:03:14,454 --> 00:03:15,761
+Docker compose P S,
+
+81
+00:03:15,761 --> 00:03:16,999
+and a format flag,
+
+82
+00:03:16,999 --> 00:03:18,720
+to keep the table narrow.
+
+83
+00:03:19,270 --> 00:03:19,662
+One service,
+
+84
+00:03:19,662 --> 00:03:19,793
+D B,
+
+85
+00:03:19,793 --> 00:03:20,054
+running.
+
+86
+00:03:20,054 --> 00:03:20,348
+Its port,
+
+87
+00:03:20,348 --> 00:03:21,002
+five four three two,
+
+88
+00:03:21,002 --> 00:03:22,048
+is open only inside the project.
+
+89
+00:03:22,048 --> 00:03:22,832
+Not a single docker run.
+
+90
+00:03:23,382 --> 00:03:24,833
+Now we add Cloud Cart.
+
+91
+00:03:24,833 --> 00:03:27,469
+Compose file two has the second service.
+
+92
+00:03:27,469 --> 00:03:29,183
+We copy it over the first,
+
+93
+00:03:29,183 --> 00:03:29,974
+and show it.
+
+94
+00:03:31,424 --> 00:03:33,522
+The new part is the web service.
+
+95
+00:03:33,522 --> 00:03:33,915
+Build,
+
+96
+00:03:33,915 --> 00:03:37,521
+dot: make the image from the Dockerfile in this folder.
+
+97
+00:03:37,521 --> 00:03:40,209
+Ports: eighty eighty one on our computer,
+
+98
+00:03:40,209 --> 00:03:42,438
+to eighty eighty in the container.
+
+99
+00:03:42,438 --> 00:03:43,552
+Quotes around it,
+
+100
+00:03:43,552 --> 00:03:44,011
+always.
+
+101
+00:03:44,561 --> 00:03:47,595
+And environment: the address of the database.
+
+102
+00:03:47,595 --> 00:03:48,876
+Read the host name.
+
+103
+00:03:48,876 --> 00:03:49,146
+D B.
+
+104
+00:03:49,146 --> 00:03:50,090
+Not localhost.
+
+105
+00:03:50,090 --> 00:03:51,708
+The name of the service.
+
+106
+00:03:52,258 --> 00:03:53,523
+Same command again,
+
+107
+00:03:53,523 --> 00:03:54,921
+with dash dash build.
+
+108
+00:03:54,921 --> 00:03:58,050
+Compose compares the file with what is running.
+
+109
+00:03:58,050 --> 00:03:59,980
+The database has not changed,
+
+110
+00:03:59,980 --> 00:04:01,312
+so it is left alone.
+
+111
+00:04:01,312 --> 00:04:03,109
+Only web is new: it builds,
+
+112
+00:04:03,109 --> 00:04:03,842
+and starts.
+
+113
+00:04:04,392 --> 00:04:05,022
+Both services,
+
+114
+00:04:05,022 --> 00:04:05,382
+running.
+
+115
+00:04:05,382 --> 00:04:07,768
+Web publishes port eighty eighty one to our computer.
+
+116
+00:04:07,768 --> 00:04:09,479
+D B keeps its port inside the network.
+
+117
+00:04:09,479 --> 00:04:11,325
+Only Cloud Cart needs to be opened to us.
+
+118
+00:04:11,875 --> 00:04:14,670
+Does it work? We ask the health address of Cloud Cart.
+
+119
+00:04:15,220 --> 00:04:20,062
+Status up, and database up. Cloud Cart reached Postgres, by the name D B.
+
+120
+00:04:20,612 --> 00:04:20,869
+How?
+
+121
+00:04:20,869 --> 00:04:23,374
+Compose made a network for the project.
+
+122
+00:04:23,374 --> 00:04:24,723
+We list the networks.
+
+123
+00:04:24,723 --> 00:04:26,650
+Cloud cart underscore default.
+
+124
+00:04:27,200 --> 00:04:29,141
+And inside the web container,
+
+125
+00:04:29,141 --> 00:04:30,413
+we ask: who is D B?
+
+126
+00:04:30,413 --> 00:04:31,350
+Get ent hosts.
+
+127
+00:04:31,350 --> 00:04:34,229
+It answers with an address on that network.
+
+128
+00:04:34,229 --> 00:04:36,371
+The service name is a real name,
+
+129
+00:04:36,371 --> 00:04:37,376
+handled for us.
+
+130
+00:04:37,926 --> 00:04:38,815
+Now storage.
+
+131
+00:04:38,815 --> 00:04:40,001
+The volume list.
+
+132
+00:04:40,001 --> 00:04:42,150
+Cloud cart underscore pgdata.
+
+133
+00:04:42,150 --> 00:04:44,966
+Compose put the project name in front.
+
+134
+00:04:45,516 --> 00:04:46,772
+Docker compose down.
+
+135
+00:04:46,772 --> 00:04:50,040
+It stops and removes the containers and the network.
+
+136
+00:04:50,040 --> 00:04:51,297
+What about our data?
+
+137
+00:04:51,847 --> 00:04:56,156
+The volume is still there. Down never removes volumes, unless you ask.
+
+138
+00:04:56,706 --> 00:05:01,421
+To remove it too, we add dash dash volumes. We do it last, when we are sure.
+
+139
+00:05:01,971 --> 00:05:04,915
+And the volume list is empty. The lab is down.
+
+140
+00:05:05,465 --> 00:05:10,884
+Two services, one network, one volume, from one file. That is objectives one and two.
+
+141
+00:05:12,434 --> 00:05:14,802
+Five mistakes you will meet in your first week.
+
+142
+00:05:15,352 --> 00:05:21,752
+Tabs, or the wrong indentation. Y A M L allows spaces only. Check the level of every line.
+
+143
+00:05:22,302 --> 00:05:24,644
+Using localhost for the database.
+
+144
+00:05:24,644 --> 00:05:25,993
+Inside a container,
+
+145
+00:05:25,993 --> 00:05:28,406
+localhost is the container itself.
+
+146
+00:05:28,406 --> 00:05:29,897
+Use the service name.
+
+147
+00:05:30,447 --> 00:05:35,204
+A port that is already taken on your computer. Change the left number, the host side.
+
+148
+00:05:35,754 --> 00:05:39,402
+Forgetting the quotes around a port mapping. Always write it as text.
+
+149
+00:05:39,952 --> 00:05:45,477
+Typing docker dash compose, with a dash, the old tool. Today it is docker space compose.
+
+150
+00:05:47,027 --> 00:05:47,582
+Summary.
+
+151
+00:05:47,582 --> 00:05:49,941
+One Compose file defines services,
+
+152
+00:05:49,941 --> 00:05:50,357
+ports,
+
+153
+00:05:50,357 --> 00:05:50,981
+networks,
+
+154
+00:05:50,981 --> 00:05:52,230
+and named volumes.
+
+155
+00:05:52,230 --> 00:05:54,242
+One command starts all of it,
+
+156
+00:05:54,242 --> 00:05:55,560
+and one removes it.
+
+157
+00:05:56,110 --> 00:05:56,985
+Quick check.
+
+158
+00:05:57,535 --> 00:06:01,311
+How does Cloud Cart find the database inside the project network?
+
+159
+00:06:01,861 --> 00:06:04,208
+What does docker compose down leave behind?
+
+160
+00:06:04,758 --> 00:06:06,934
+Why must a port mapping be written in quotes?
+
+161
+00:06:07,484 --> 00:06:11,516
+Objectives covered: MC23, objectives one and two.
+
+162
+00:06:12,066 --> 00:06:14,135
+Pause the video, and answer out loud.
+
+163
+00:06:24,685 --> 00:06:25,812
+Next: start order,
+
+164
+00:06:25,812 --> 00:06:26,689
+health checks,
+
+165
+00:06:26,689 --> 00:06:28,255
+and environment settings,
+
+166
+00:06:28,255 --> 00:06:30,573
+so Cloud Cart waits for the database.
+
+167
+00:06:31,123 --> 00:06:34,451
+If this helped, like, share and subscribe, so you do not miss it.

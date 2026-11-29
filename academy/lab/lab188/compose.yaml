@@ -1,0 +1,11 @@
+name: cloudcart
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: cloudcart
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

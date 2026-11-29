@@ -1,0 +1,25 @@
+Lesson 188 of the DevOps Engineering Bootcamp, the first of four lessons on Docker Compose. You write one compose.yaml that runs Cloud Cart and a PostgreSQL database together: first one service (the database), then the second (Cloud Cart built from its Dockerfile). You see services, image versus build, ports, the project network where services find each other by name, and a named volume that survives docker compose down. A real Docker engine, from start to finish.
+
+Chapters
+0:00 One file. One command.
+0:30 What to expect
+0:58 The Compose domain
+1:24 What Compose is
+2:19 Live: Cloud Cart and Postgres in one file
+5:12 Beginner mistakes
+5:47 Summary
+
+Objectives covered: MC23-O01 (define multi-service applications in Compose YAML) and MC23-O02 (configure services, ports, networks and named volumes).
+
+Commands used: docker compose up -d, docker compose up -d --build, docker compose ps, docker compose exec, docker compose down, docker compose down --volumes, docker network ls, docker volume ls, curl, cat -n, cp.
+
+Honest notes: the terminal part is a real recording of a real Docker engine. The narration is synthetic speech. The password in the file is a demo value; the next lesson shows how to keep settings out of the file.
+
+Next: start order, health checks and environment settings, so Cloud Cart waits for the database.
+
+If this helped, like, share and subscribe to DevOps Simplified so you do not miss the next lesson.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#devops #docker #dockercompose #devopsbootcamp #postgresql
