@@ -1,0 +1,911 @@
+1
+00:00:00,500 --> 00:00:05,833
+Friday, five in the afternoon. A developer pushes a fix, and the pipeline does nothing.
+
+2
+00:00:06,383 --> 00:00:10,287
+Another day, a job waits for a machine, and the machine never comes.
+
+3
+00:00:10,837 --> 00:00:15,872
+And another day, a step stops with a message: 403. Resource not accessible.
+
+4
+00:00:16,422 --> 00:00:17,945
+Three different symptoms.
+
+5
+00:00:17,945 --> 00:00:19,407
+One skill: do not guess.
+
+6
+00:00:19,407 --> 00:00:21,662
+Ask the questions in the right order,
+
+7
+00:00:21,662 --> 00:00:23,185
+and read the first error.
+
+8
+00:00:23,735 --> 00:00:27,209
+Today we break a real GitHub Actions workflow three ways,
+
+9
+00:00:27,209 --> 00:00:28,428
+and we fix each one.
+
+10
+00:00:28,428 --> 00:00:30,988
+And then a script proves the whole domain.
+
+11
+00:00:32,538 --> 00:00:33,967
+Here is what to expect.
+
+12
+00:00:34,517 --> 00:00:38,464
+One: the domain on one page. Eight objectives, four lessons.
+
+13
+00:00:39,014 --> 00:00:42,513
+Two: a ladder of five questions, for any failed workflow.
+
+14
+00:00:43,063 --> 00:00:46,092
+Three: the scenario, and the seven checks that prove it.
+
+15
+00:00:46,642 --> 00:00:47,870
+Four: a live demo,
+
+16
+00:00:47,870 --> 00:00:50,258
+in real GitHub and a real terminal.
+
+17
+00:00:50,258 --> 00:00:51,077
+We break it,
+
+18
+00:00:51,077 --> 00:00:52,100
+we diagnose it,
+
+19
+00:00:52,100 --> 00:00:52,782
+we fix it,
+
+20
+00:00:52,782 --> 00:00:53,874
+and we prove it.
+
+21
+00:00:54,424 --> 00:00:57,539
+Then the beginner mistakes, where to find the lab, and your turn.
+
+22
+00:00:59,089 --> 00:01:02,780
+The GitHub Actions domain, on one page. Eight objectives.
+
+23
+00:01:03,330 --> 00:01:05,289
+Lesson one eighty: workflows,
+
+24
+00:01:05,289 --> 00:01:05,762
+events,
+
+25
+00:01:05,762 --> 00:01:06,099
+jobs,
+
+26
+00:01:06,099 --> 00:01:06,505
+steps,
+
+27
+00:01:06,505 --> 00:01:07,856
+actions and runners.
+
+28
+00:01:07,856 --> 00:01:09,207
+Your first pipeline,
+
+29
+00:01:09,207 --> 00:01:11,436
+that builds and tests Cloud Cart.
+
+30
+00:01:11,986 --> 00:01:13,931
+Lesson one eighty one: cache,
+
+31
+00:01:13,931 --> 00:01:14,601
+artifacts,
+
+32
+00:01:14,601 --> 00:01:16,613
+matrix and reusable workflows,
+
+33
+00:01:16,613 --> 00:01:19,496
+and branch protection with required checks.
+
+34
+00:01:20,046 --> 00:01:22,287
+Lesson one eighty two: secrets,
+
+35
+00:01:22,287 --> 00:01:23,227
+environments,
+
+36
+00:01:23,227 --> 00:01:24,094
+permissions,
+
+37
+00:01:24,094 --> 00:01:24,456
+OIDC,
+
+38
+00:01:24,456 --> 00:01:26,552
+and approvals with promotion.
+
+39
+00:01:27,102 --> 00:01:28,551
+Today: objective eight.
+
+40
+00:01:28,551 --> 00:01:30,188
+Diagnose failed workflows,
+
+41
+00:01:30,188 --> 00:01:31,070
+runner issues,
+
+42
+00:01:31,070 --> 00:01:32,455
+and permission errors.
+
+43
+00:01:32,455 --> 00:01:33,652
+And then the proof.
+
+44
+00:01:35,202 --> 00:01:38,637
+Here is the ladder. Five questions, always in this order.
+
+45
+00:01:39,187 --> 00:01:43,773
+One: did it start? No run at all means the event, or the branch, did not match.
+
+46
+00:01:44,323 --> 00:01:49,145
+Two: did it get a machine? A job that waits forever means the runner label is wrong.
+
+47
+00:01:49,695 --> 00:01:54,879
+Three: which step failed first? Open the log, and read the first error. Not the last one.
+
+48
+00:01:55,429 --> 00:02:00,293
+Four: did the token have the permission? A 403 means the token may not do that.
+
+49
+00:02:00,843 --> 00:02:05,109
+Five: did the fix hold? Run it again, and let a script check the facts.
+
+50
+00:02:05,659 --> 00:02:08,774
+Most failures end at one of the first four questions.
+
+51
+00:02:10,324 --> 00:02:15,977
+The scenario. The Cloud Cart workflow, shipped and proven. Seven checks, run by a script.
+
+52
+00:02:16,527 --> 00:02:21,306
+One: the workflow file is committed. Two: the latest run on main is green.
+
+53
+00:02:21,856 --> 00:02:27,253
+Three: the build job ran the tests. Four: the jar was uploaded, as an artifact.
+
+54
+00:02:27,803 --> 00:02:33,478
+Five: the token is read only by default. Six: no run is stuck, waiting for a runner.
+
+55
+00:02:34,028 --> 00:02:36,564
+Seven: no secret is written in a workflow.
+
+56
+00:02:36,564 --> 00:02:38,013
+That last one is a trap,
+
+57
+00:02:38,013 --> 00:02:40,065
+and we will fall in it on purpose.
+
+58
+00:02:40,615 --> 00:02:45,501
+Besides the checks, the script measures the runs: the success rate, and the average time.
+
+59
+00:02:46,051 --> 00:02:49,955
+The script checks facts, not your word. Seven of seven is mastery.
+
+60
+00:02:53,505 --> 00:02:54,764
+The same repository,
+
+61
+00:02:54,764 --> 00:02:56,276
+and the same Cloud Cart.
+
+62
+00:02:56,276 --> 00:02:57,976
+Today we build nothing new.
+
+63
+00:02:57,976 --> 00:03:00,054
+We break the workflow three ways,
+
+64
+00:03:00,054 --> 00:03:01,313
+and we fix each one.
+
+65
+00:03:01,863 --> 00:03:07,239
+First, the lab. In the terminal, lab up tells us the repository, and the workflow file.
+
+66
+00:03:10,789 --> 00:03:15,589
+Failure one. Dana writes the workflow, and pushes. And waits. Nothing happens.
+
+67
+00:03:16,139 --> 00:03:17,391
+We copy the file in.
+
+68
+00:03:17,391 --> 00:03:18,331
+Then we add it,
+
+69
+00:03:18,331 --> 00:03:19,207
+and we commit,
+
+70
+00:03:19,207 --> 00:03:20,522
+with a short message.
+
+71
+00:03:20,522 --> 00:03:21,587
+And then we push,
+
+72
+00:03:21,587 --> 00:03:22,902
+so GitHub can see it.
+
+73
+00:03:29,852 --> 00:03:30,506
+In Chrome,
+
+74
+00:03:30,506 --> 00:03:31,553
+the Actions tab.
+
+75
+00:03:31,553 --> 00:03:33,190
+Look at the list of runs.
+
+76
+00:03:33,190 --> 00:03:34,171
+There are none.
+
+77
+00:03:34,171 --> 00:03:34,695
+Not red,
+
+78
+00:03:34,695 --> 00:03:35,611
+and not green.
+
+79
+00:03:35,611 --> 00:03:36,593
+Nothing at all.
+
+80
+00:03:43,543 --> 00:03:44,545
+When nothing runs,
+
+81
+00:03:44,545 --> 00:03:46,937
+the first question is: did the event match?
+
+82
+00:03:46,937 --> 00:03:47,827
+In the terminal,
+
+83
+00:03:47,827 --> 00:03:48,940
+we read the trigger.
+
+84
+00:03:50,690 --> 00:03:53,407
+The workflow listens for a push to master.
+
+85
+00:03:53,407 --> 00:03:56,253
+But this repository's branch is called main.
+
+86
+00:03:56,253 --> 00:03:58,128
+A push to main never matches,
+
+87
+00:03:58,128 --> 00:03:59,745
+so GitHub starts nothing,
+
+88
+00:03:59,745 --> 00:04:00,845
+and says nothing.
+
+89
+00:04:01,395 --> 00:04:05,640
+The fix is one word. We change master to main, and look at the difference.
+
+90
+00:04:07,090 --> 00:04:11,208
+We commit, with a short message. And then we push, so GitHub can see it.
+
+91
+00:04:16,558 --> 00:04:20,270
+GitHub starts a run, on a fresh machine, and builds Cloud Cart.
+
+92
+00:04:56,820 --> 00:04:58,036
+Now a run appears.
+
+93
+00:04:58,036 --> 00:04:58,442
+Green.
+
+94
+00:04:58,442 --> 00:05:01,078
+Failure one: the trigger did not match.
+
+95
+00:05:01,078 --> 00:05:02,632
+Always check the event,
+
+96
+00:05:02,632 --> 00:05:03,646
+and the branch,
+
+97
+00:05:03,646 --> 00:05:04,052
+first.
+
+98
+00:05:04,602 --> 00:05:05,366
+Failure two.
+
+99
+00:05:05,366 --> 00:05:06,641
+We add a second job,
+
+100
+00:05:06,641 --> 00:05:08,681
+that reports back on the commit.
+
+101
+00:05:08,681 --> 00:05:11,357
+A teammate types the machine name by hand.
+
+102
+00:05:11,357 --> 00:05:12,632
+We copy the file in,
+
+103
+00:05:12,632 --> 00:05:14,799
+and look at the two runs on lines.
+
+104
+00:05:16,749 --> 00:05:21,421
+Spot the difference. Ubuntu latest, and ubuntu lastest. One letter.
+
+105
+00:05:21,971 --> 00:05:26,088
+We commit, with a short message. And then we push, so GitHub can see it.
+
+106
+00:05:31,438 --> 00:05:34,489
+GitHub starts the run. The build job goes first.
+
+107
+00:06:05,039 --> 00:06:05,687
+In Chrome,
+
+108
+00:06:05,687 --> 00:06:06,205
+the run.
+
+109
+00:06:06,205 --> 00:06:07,176
+Build is green.
+
+110
+00:06:07,176 --> 00:06:08,277
+Report is yellow,
+
+111
+00:06:08,277 --> 00:06:09,573
+and it stays yellow.
+
+112
+00:06:09,573 --> 00:06:12,228
+It is waiting for a runner to pick it up.
+
+113
+00:06:12,778 --> 00:06:13,864
+Why does it wait?
+
+114
+00:06:13,864 --> 00:06:17,056
+GitHub looks for a machine with the label lastest.
+
+115
+00:06:17,056 --> 00:06:18,205
+No machine has it,
+
+116
+00:06:18,205 --> 00:06:19,418
+and none ever will.
+
+117
+00:06:19,418 --> 00:06:20,695
+The job is not slow.
+
+118
+00:06:20,695 --> 00:06:21,397
+It is lost.
+
+119
+00:06:21,947 --> 00:06:26,107
+The terminal says the same. Build is done, and report is still waiting.
+
+120
+00:06:30,657 --> 00:06:32,854
+Do not wait for it. We cancel the run.
+
+121
+00:06:34,804 --> 00:06:38,047
+Then we fix the name, with one command, and look at the difference.
+
+122
+00:06:39,697 --> 00:06:43,814
+We commit, with a short message. And then we push, so GitHub can see it.
+
+123
+00:06:49,264 --> 00:06:52,358
+A new run. This time, both jobs find a machine.
+
+124
+00:07:28,908 --> 00:07:29,788
+Failure three.
+
+125
+00:07:29,788 --> 00:07:31,171
+The machine was found,
+
+126
+00:07:31,171 --> 00:07:31,988
+the step ran,
+
+127
+00:07:31,988 --> 00:07:33,245
+and the step failed.
+
+128
+00:07:33,245 --> 00:07:33,874
+In Chrome,
+
+129
+00:07:33,874 --> 00:07:34,817
+the run is red.
+
+130
+00:07:45,667 --> 00:07:50,147
+In the terminal, we filter the log for the token permissions, and for 403.
+
+131
+00:07:55,697 --> 00:07:56,669
+Four oh three.
+
+132
+00:07:56,669 --> 00:07:59,375
+Resource not accessible by integration.
+
+133
+00:07:59,375 --> 00:08:00,625
+The token is real,
+
+134
+00:08:00,625 --> 00:08:02,499
+but this job may not write.
+
+135
+00:08:02,499 --> 00:08:03,401
+And above it,
+
+136
+00:08:03,401 --> 00:08:05,761
+the log lists the token: contents,
+
+137
+00:08:05,761 --> 00:08:06,108
+read.
+
+138
+00:08:06,658 --> 00:08:08,979
+A commit comment needs contents write.
+
+139
+00:08:08,979 --> 00:08:10,628
+We give it to this one job,
+
+140
+00:08:10,628 --> 00:08:11,849
+and to nothing else.
+
+141
+00:08:11,849 --> 00:08:13,071
+We copy the file in,
+
+142
+00:08:13,071 --> 00:08:14,231
+and show the lines.
+
+143
+00:08:16,181 --> 00:08:19,872
+The workflow stays read only. Only the report job may write.
+
+144
+00:08:20,422 --> 00:08:24,539
+We commit, with a short message. And then we push, so GitHub can see it.
+
+145
+00:08:30,489 --> 00:08:32,601
+A fresh run. Both jobs start.
+
+146
+00:09:18,151 --> 00:09:23,868
+Green. Failure three: one job, one permission. The rest of the workflow stays read only.
+
+147
+00:09:24,418 --> 00:09:25,318
+Now the proof.
+
+148
+00:09:25,318 --> 00:09:26,345
+In the terminal,
+
+149
+00:09:26,345 --> 00:09:26,988
+lab check.
+
+150
+00:09:26,988 --> 00:09:29,492
+The script asks GitHub about each fact,
+
+151
+00:09:29,492 --> 00:09:30,392
+one at a time.
+
+152
+00:09:32,942 --> 00:09:33,536
+Six pass.
+
+153
+00:09:33,536 --> 00:09:36,838
+One fails: a secret is written in a workflow file.
+
+154
+00:09:36,838 --> 00:09:39,150
+A script sees what our eyes missed.
+
+155
+00:09:39,700 --> 00:09:40,448
+Which line?
+
+156
+00:09:40,448 --> 00:09:41,265
+We ask grep,
+
+157
+00:09:41,265 --> 00:09:42,355
+and it names it.
+
+158
+00:09:42,355 --> 00:09:43,376
+A notify token,
+
+159
+00:09:43,376 --> 00:09:45,350
+with its value in plain text.
+
+160
+00:09:45,350 --> 00:09:47,188
+A colleague left it behind.
+
+161
+00:09:47,738 --> 00:09:48,987
+Treat it as leaked.
+
+162
+00:09:48,987 --> 00:09:50,171
+Git keeps history,
+
+163
+00:09:50,171 --> 00:09:52,144
+and this repository is public.
+
+164
+00:09:52,144 --> 00:09:52,539
+First,
+
+165
+00:09:52,539 --> 00:09:53,788
+we remove the line.
+
+166
+00:09:53,788 --> 00:09:54,775
+Then we commit,
+
+167
+00:09:54,775 --> 00:09:56,156
+with a clear message.
+
+168
+00:09:56,156 --> 00:09:57,274
+And then we push.
+
+169
+00:10:01,824 --> 00:10:05,334
+Then the real fix: revoke that token where it was issued.
+
+170
+00:10:05,334 --> 00:10:07,797
+Deleting it from the file is not enough.
+
+171
+00:10:08,347 --> 00:10:11,504
+GitHub runs the workflow once more, without the token.
+
+172
+00:10:42,054 --> 00:10:42,734
+Lab check,
+
+173
+00:10:42,734 --> 00:10:43,686
+one more time.
+
+174
+00:10:43,686 --> 00:10:45,658
+The script asks GitHub again,
+
+175
+00:10:45,658 --> 00:10:46,950
+one fact at a time.
+
+176
+00:10:46,950 --> 00:10:48,582
+And now: seven of seven.
+
+177
+00:10:52,132 --> 00:10:53,974
+Lab stats measures the runs.
+
+178
+00:10:53,974 --> 00:10:55,224
+Five finished runs.
+
+179
+00:10:55,224 --> 00:10:56,013
+Three green,
+
+180
+00:10:56,013 --> 00:10:58,184
+and two that we broke on purpose.
+
+181
+00:10:58,184 --> 00:11:00,026
+The numbers say it honestly.
+
+182
+00:11:03,576 --> 00:11:07,288
+The results are saved in a file. Print it. This is your evidence.
+
+183
+00:11:08,838 --> 00:11:09,172
+Last,
+
+184
+00:11:09,172 --> 00:11:09,974
+the cleanup.
+
+185
+00:11:09,974 --> 00:11:12,515
+Lab down keeps a copy of the evidence,
+
+186
+00:11:12,515 --> 00:11:14,455
+and removes the working file.
+
+187
+00:11:14,455 --> 00:11:16,795
+Your repository and your runs stay.
+
+188
+00:11:17,345 --> 00:11:22,337
+Broken, diagnosed, fixed, proved, written down, and cleaned up. That is mastery.
+
+189
+00:11:23,887 --> 00:11:26,831
+When a workflow fails, the symptom tells you where to look.
+
+190
+00:11:27,381 --> 00:11:32,437
+Nothing runs: the branch name, or a path filter, does not match. Check the on block.
+
+191
+00:11:32,987 --> 00:11:38,918
+A job waits forever: the runs on label has a typo, or a self hosted machine is offline.
+
+192
+00:11:39,468 --> 00:11:44,097
+Red with 403: the token lacks a permission. Add it to that one job.
+
+193
+00:11:44,647 --> 00:11:47,966
+Red with an empty value: a secret is missing,
+
+194
+00:11:47,966 --> 00:11:48,556
+expired,
+
+195
+00:11:48,556 --> 00:11:50,104
+or hidden from forks.
+
+196
+00:11:50,104 --> 00:11:51,063
+Add it again,
+
+197
+00:11:51,063 --> 00:11:52,464
+or stop needing it,
+
+198
+00:11:52,464 --> 00:11:53,202
+with OIDC.
+
+199
+00:11:53,752 --> 00:11:55,976
+Red at a step: read the first error,
+
+200
+00:11:55,976 --> 00:11:56,780
+not the last.
+
+201
+00:11:56,780 --> 00:11:58,881
+And a secret in a file: remove it,
+
+202
+00:11:58,881 --> 00:11:59,746
+and revoke it.
+
+203
+00:12:01,296 --> 00:12:04,091
+Where to find the lab. Pause here, and write it down.
+
+204
+00:12:04,641 --> 00:12:12,875
+One: the repository, github.com/it-waves/devops-ai, in the folder academy/lab.
+
+205
+00:12:13,425 --> 00:12:22,087
+Two: the files, lab183.sh, shortcuts183.sh, and the six workflow files, ship-1 to ship-6.
+
+206
+00:12:22,637 --> 00:12:27,970
+Three: load the short names with source shortcuts183.sh. Then lab up.
+
+207
+00:12:28,520 --> 00:12:34,387
+Four: lab check runs the seven checks. Lab stats measures the runs. Lab down cleans up.
+
+208
+00:12:34,937 --> 00:12:41,017
+Five: you need a practice repository with Cloud Cart, G H signed in, and J Q installed.
+
+209
+00:12:41,567 --> 00:12:43,209
+The link is in the description.
+
+210
+00:12:44,759 --> 00:12:47,063
+Your turn, on your own repository.
+
+211
+00:12:47,613 --> 00:12:52,370
+One: push a workflow that listens to the wrong branch. See nothing run, then fix it.
+
+212
+00:12:52,920 --> 00:12:57,614
+Two: misspell the runs on label. Watch the job wait, cancel it, and fix it.
+
+213
+00:12:58,164 --> 00:13:03,924
+Three: add a step that needs a permission. Read the 403, and give one job one permission.
+
+214
+00:13:04,474 --> 00:13:08,954
+Four: plant a fake secret in a workflow. Lab check will find it. Remove it.
+
+215
+00:13:09,504 --> 00:13:13,344
+Five: lab check, until you see seven of seven. Then lab down.
+
+216
+00:13:13,894 --> 00:13:15,622
+Pause the video, and do it now.
+
+217
+00:13:31,172 --> 00:13:32,047
+Quick check.
+
+218
+00:13:32,597 --> 00:13:35,114
+Nothing ran at all. What do you check first?
+
+219
+00:13:35,664 --> 00:13:37,883
+A job waits forever. What is wrong?
+
+220
+00:13:38,433 --> 00:13:42,785
+Four oh three: do you add the permission to the whole workflow, or to one job?
+
+221
+00:13:43,335 --> 00:13:46,919
+A secret was committed once, then removed. Is it safe now?
+
+222
+00:13:47,469 --> 00:13:49,607
+Objectives covered: M C twenty,
+
+223
+00:13:49,607 --> 00:13:50,711
+objective eight,
+
+224
+00:13:50,711 --> 00:13:53,194
+and the whole GitHub Actions domain,
+
+225
+00:13:53,194 --> 00:13:53,677
+proved.
+
+226
+00:13:54,227 --> 00:13:56,296
+Pause the video, and answer out loud.
+
+227
+00:14:06,846 --> 00:14:10,750
+Next: a new domain. Docker, where your app gets its own box.
+
+228
+00:14:11,300 --> 00:14:14,628
+If this helped, like, share and subscribe, so you do not miss it.

@@ -1,0 +1,31 @@
+Lesson 183 of the DevOps Engineering Bootcamp, the last lesson of the GitHub Actions domain, and its mastery lab. We break a real Cloud Cart workflow three ways and diagnose each one live: a push that starts no run at all, a job that waits forever for a runner, and a step that stops with a 403. Then a script of seven checks proves the whole domain, finds a fake secret we left in the workflow, and measures the success rate of our runs.
+
+Five questions for any failed workflow: did it start, did it get a machine, which step failed first, did the token have the permission, did the fix hold.
+
+Chapters
+0:00 When the workflow fails
+0:32 What to expect
+0:58 The GitHub Actions domain
+1:34 Five questions for any failure
+2:09 The scenario
+2:51 Live: break, diagnose, fix, prove
+11:23 Beginner mistakes
+12:00 Where to find the lab
+12:44 Your turn
+13:30 Quick check
+
+Objectives covered: MC20-O08 (diagnose failed workflows, runner issues and permission errors) and the GitHub Actions mastery evidence.
+
+Lab files: github.com/it-waves/devops-ai, folder academy/lab/lab183 (lab183.sh, shortcuts183.sh and ship-1.yml to ship-6.yml). Load the short names with source shortcuts183.sh, then lab up, lab check, lab stats and lab down. You need gh signed in and jq. Use a throwaway repository of your own, and delete it when you are done.
+
+Honest notes: the GitHub pages and terminal are a real recording of a public throwaway repository and real GitHub-hosted runners. GitHub asks you to sign in to view raw logs, so the logs shown in the terminal are read with the gh command line tool. The notify token in the workflow is a made-up value for the exercise, not a real secret. In the first part of the live recording, a small area of the repository page is covered by a white box. The narration is synthetic speech. The hook, plan, domain, ladder, scenario, mistakes, your-turn and recap screens are labelled illustrations, not captures.
+
+Previous lesson: GitHub Actions Security: Least-Privilege Tokens, OIDC, Environments, Approvals, Live | Lesson 182 https://youtu.be/WQsQszMVc9U
+Next: a new domain, Docker, where your app gets its own box.
+
+If this helped, like, share and subscribe to DevOps Simplified so you do not miss the next lesson.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#devops #githubactions #cicd #troubleshooting #devopsbootcamp
