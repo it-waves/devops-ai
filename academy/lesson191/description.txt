@@ -1,0 +1,28 @@
+Lesson 191 of the DevOps Engineering Bootcamp, the mastery lab that closes the Docker Compose domain. You get a stack with three hidden faults: a typo in a key, a health check that can never succeed, and a password in the wrong place. A lab check scores it 0 of 4. You validate the file with docker compose config --quiet, read the final values, fix each fault, place a real order, collect your evidence, and tear everything down with a proof that nothing is left. Real Docker engine, start to finish.
+
+Chapters
+0:00 The Compose mastery lab
+0:30 What to expect
+1:01 The Compose domain
+1:26 The method: validate, up, check, clean
+2:29 Live: three faults, 0 of 4 to 4 of 4
+6:43 Where to find the lab
+7:32 Beginner mistakes
+8:03 Summary
+
+Objectives covered: MC23-O07 (validate, tear down and clean up a Compose stack) and the Docker Compose mastery evidence.
+
+Lab files: github.com/it-waves/devops-ai, folder academy/lab/lab191 (cloudcart.war, Dockerfile, .env, compose.broken.yaml, order.sh, check.sh, down.sh, README.md).
+
+Commands used: docker compose config --quiet, docker compose up -d --wait, docker compose ps, docker compose logs, grep, sed, docker compose exec, psql, curl, sh check.sh, docker compose down --volumes --remove-orphans.
+
+Honest notes: the terminal part is a real recording of a real Docker engine. The narration is synthetic speech. The passwords and the customer are demo values.
+
+Next: Container registries and the software supply chain.
+
+If this helped, like, share and subscribe to DevOps Simplified so you do not miss the next lesson.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#devops #docker #dockercompose #devopsbootcamp #masterylab

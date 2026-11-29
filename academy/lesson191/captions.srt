@@ -1,0 +1,831 @@
+1
+00:00:00,500 --> 00:00:01,289
+Four lessons,
+
+2
+00:00:01,289 --> 00:00:01,896
+one stack.
+
+3
+00:00:01,896 --> 00:00:04,020
+Today we prove that you can run it,
+
+4
+00:00:04,020 --> 00:00:04,566
+break it,
+
+5
+00:00:04,566 --> 00:00:04,990
+fix it,
+
+6
+00:00:04,990 --> 00:00:05,961
+and clean it up.
+
+7
+00:00:06,511 --> 00:00:09,472
+This is the mastery lab for the Compose domain.
+
+8
+00:00:09,472 --> 00:00:12,747
+A Cloud Cart stack with three hidden faults: a typo,
+
+9
+00:00:12,747 --> 00:00:14,951
+a health check that never succeeds,
+
+10
+00:00:14,951 --> 00:00:17,093
+and a password in the wrong place.
+
+11
+00:00:17,643 --> 00:00:19,544
+You find each one with evidence,
+
+12
+00:00:19,544 --> 00:00:20,436
+and you fix it.
+
+13
+00:00:20,436 --> 00:00:22,516
+A lab check goes from zero of four,
+
+14
+00:00:22,516 --> 00:00:23,467
+to four of four.
+
+15
+00:00:24,017 --> 00:00:29,350
+Everything live, on a real Docker engine. And at the end, a clean teardown, with proof.
+
+16
+00:00:30,900 --> 00:00:35,551
+Here is what to expect. This is the mastery lab for the whole Compose domain.
+
+17
+00:00:36,101 --> 00:00:40,837
+One: validate before you run, with docker compose config, and a clean teardown.
+
+18
+00:00:41,387 --> 00:00:46,187
+Two: a live lab. Three faults, each one diagnosed with evidence, and fixed.
+
+19
+00:00:46,737 --> 00:00:51,558
+Three: a lab check, from zero of four to four of four, and a file of evidence.
+
+20
+00:00:52,108 --> 00:00:55,671
+Four: cleanup, because a lab is not finished until it is gone.
+
+21
+00:00:56,221 --> 00:01:00,295
+And you will see exactly where to find the lab files, to repeat it yourself.
+
+22
+00:01:01,845 --> 00:01:03,808
+The Compose domain. Where we are.
+
+23
+00:01:04,358 --> 00:01:08,347
+Lesson 188: services, ports, networks, and volumes.
+
+24
+00:01:08,897 --> 00:01:12,438
+Lesson 189: start order, health checks, and settings.
+
+25
+00:01:12,988 --> 00:01:17,874
+Lesson 190: keep the data, read the logs, and fix connection problems.
+
+26
+00:01:18,424 --> 00:01:18,830
+Today,
+
+27
+00:01:18,830 --> 00:01:20,862
+lesson 191: validate the file,
+
+28
+00:01:20,862 --> 00:01:21,878
+clean teardown,
+
+29
+00:01:21,878 --> 00:01:24,994
+and the mastery evidence for the whole domain.
+
+30
+00:01:26,544 --> 00:01:30,789
+First, two ideas. Validate before you run. And tear down cleanly.
+
+31
+00:01:31,339 --> 00:01:34,336
+Docker compose config reads your compose file,
+
+32
+00:01:34,336 --> 00:01:34,988
+checks it,
+
+33
+00:01:34,988 --> 00:01:36,551
+replaces every variable,
+
+34
+00:01:36,551 --> 00:01:38,376
+and prints the final result.
+
+35
+00:01:38,376 --> 00:01:39,613
+Nothing is started.
+
+36
+00:01:39,613 --> 00:01:40,981
+If the file is wrong,
+
+37
+00:01:40,981 --> 00:01:42,219
+it tells you where.
+
+38
+00:01:42,769 --> 00:01:44,042
+Add --quiet,
+
+39
+00:01:44,042 --> 00:01:45,442
+and it prints nothing.
+
+40
+00:01:45,442 --> 00:01:46,969
+It only returns success,
+
+41
+00:01:46,969 --> 00:01:47,669
+or failure.
+
+42
+00:01:47,669 --> 00:01:50,151
+That is what scripts and pipelines use.
+
+43
+00:01:50,701 --> 00:01:53,536
+Config also shows what Compose will really use.
+
+44
+00:01:53,536 --> 00:01:57,155
+If the web password and the database password are different,
+
+45
+00:01:57,155 --> 00:01:58,120
+you see it here,
+
+46
+00:01:58,120 --> 00:01:59,447
+before anything fails.
+
+47
+00:01:59,997 --> 00:02:01,371
+Teardown has levels.
+
+48
+00:02:01,371 --> 00:02:03,225
+Stop pauses the containers.
+
+49
+00:02:03,225 --> 00:02:05,972
+Down removes containers and the network.
+
+50
+00:02:05,972 --> 00:02:09,612
+Down with --volumes removes the data as well.
+
+51
+00:02:09,612 --> 00:02:15,037
+And --remove orphans removes containers that are no longer in the file.
+
+52
+00:02:15,587 --> 00:02:20,594
+A stack is reproducible when anyone with the folder gets the same result.
+
+53
+00:02:20,594 --> 00:02:21,829
+Pinned image tags.
+
+54
+00:02:21,829 --> 00:02:22,995
+A .env file,
+
+55
+00:02:22,995 --> 00:02:25,464
+with no secrets in the compose file.
+
+56
+00:02:25,464 --> 00:02:28,345
+And a teardown that leaves nothing behind.
+
+57
+00:02:31,895 --> 00:02:33,468
+Everything now is real.
+
+58
+00:02:33,468 --> 00:02:36,409
+This is the lab folder: the Cloud Cart war,
+
+59
+00:02:36,409 --> 00:02:37,367
+a Docker file,
+
+60
+00:02:37,367 --> 00:02:38,529
+a .env file,
+
+61
+00:02:38,529 --> 00:02:40,171
+the broken compose file,
+
+62
+00:02:40,171 --> 00:02:41,812
+and three small scripts.
+
+63
+00:02:41,812 --> 00:02:43,522
+We list them with -a,
+
+64
+00:02:43,522 --> 00:02:45,506
+because a dot file is hidden.
+
+65
+00:02:46,056 --> 00:02:51,069
+We copy the broken compose file to compose dot yaml, so we have a file to work on.
+
+66
+00:02:51,619 --> 00:02:52,012
+First,
+
+67
+00:02:52,012 --> 00:02:52,927
+the lab check,
+
+68
+00:02:52,927 --> 00:02:54,563
+before we touch anything.
+
+69
+00:02:54,563 --> 00:02:55,479
+Check dot sh.
+
+70
+00:02:55,479 --> 00:02:56,787
+Zero of four passed.
+
+71
+00:02:56,787 --> 00:02:58,488
+That is our starting line.
+
+72
+00:02:59,038 --> 00:02:59,696
+Fault one.
+
+73
+00:02:59,696 --> 00:03:01,077
+We validate the file.
+
+74
+00:03:01,077 --> 00:03:02,523
+Docker compose config,
+
+75
+00:03:02,523 --> 00:03:03,575
+--quiet.
+
+76
+00:03:03,575 --> 00:03:05,350
+Quiet means: print nothing,
+
+77
+00:03:05,350 --> 00:03:07,060
+unless something is wrong.
+
+78
+00:03:07,610 --> 00:03:08,278
+An error.
+
+79
+00:03:08,278 --> 00:03:09,616
+Read it: services,
+
+80
+00:03:09,616 --> 00:03:09,913
+web,
+
+81
+00:03:09,913 --> 00:03:10,879
+depends on N.
+
+82
+00:03:10,879 --> 00:03:13,628
+The word depends on N does not exist.
+
+83
+00:03:13,628 --> 00:03:14,817
+A typo in a key.
+
+84
+00:03:14,817 --> 00:03:16,154
+Compose is strict,
+
+85
+00:03:16,154 --> 00:03:18,383
+and it tells us exactly where.
+
+86
+00:03:18,933 --> 00:03:20,543
+The fix is one letter.
+
+87
+00:03:20,543 --> 00:03:21,348
+We use sed,
+
+88
+00:03:21,348 --> 00:03:22,227
+with -i,
+
+89
+00:03:22,227 --> 00:03:24,130
+to edit the file in place.
+
+90
+00:03:24,130 --> 00:03:25,813
+Then we validate again.
+
+91
+00:03:25,813 --> 00:03:27,424
+No output means valid.
+
+92
+00:03:27,974 --> 00:03:30,811
+Fault two. We start the stack, and wait for healthy.
+
+93
+00:03:45,261 --> 00:03:45,878
+It fails.
+
+94
+00:03:45,878 --> 00:03:49,582
+Dependency failed to start: the database is unhealthy.
+
+95
+00:03:49,582 --> 00:03:50,816
+Web never started,
+
+96
+00:03:50,816 --> 00:03:53,560
+because it waits for a healthy database.
+
+97
+00:03:54,110 --> 00:03:55,573
+Evidence: the status.
+
+98
+00:03:55,573 --> 00:03:56,897
+Docker compose ps.
+
+99
+00:03:56,897 --> 00:03:57,593
+db is up,
+
+100
+00:03:57,593 --> 00:04:00,659
+but look at the word in brackets: unhealthy.
+
+101
+00:04:01,209 --> 00:04:05,518
+Which command does the health check run? We search the file for pg_isready.
+
+102
+00:04:06,068 --> 00:04:07,981
+Port five four three three.
+
+103
+00:04:07,981 --> 00:04:11,098
+But Postgres listens on 5432.
+
+104
+00:04:11,098 --> 00:04:13,081
+We test the command by hand,
+
+105
+00:04:13,081 --> 00:04:14,498
+inside the database.
+
+106
+00:04:14,498 --> 00:04:15,348
+No response.
+
+107
+00:04:15,898 --> 00:04:16,797
+The same tool,
+
+108
+00:04:16,797 --> 00:04:18,338
+without the port option.
+
+109
+00:04:18,338 --> 00:04:19,751
+Accepting connections.
+
+110
+00:04:19,751 --> 00:04:21,292
+So the database is fine.
+
+111
+00:04:21,292 --> 00:04:22,512
+The check is wrong.
+
+112
+00:04:23,062 --> 00:04:25,856
+The fix: change the port in the file, and start again.
+
+113
+00:04:34,906 --> 00:04:37,786
+Healthy. Both services started, in the right order.
+
+114
+00:04:38,336 --> 00:04:42,496
+Fault three. Cloud Cart should be up. We wait a few seconds for Tomcat.
+
+115
+00:04:48,946 --> 00:04:50,482
+Then we ask the health address.
+
+116
+00:04:52,432 --> 00:04:52,781
+Down.
+
+117
+00:04:52,781 --> 00:04:54,244
+The database is down.
+
+118
+00:04:54,244 --> 00:04:55,637
+Cloud Cart is alive,
+
+119
+00:04:55,637 --> 00:04:57,797
+but it cannot use the database.
+
+120
+00:04:57,797 --> 00:04:58,982
+The logs say why.
+
+121
+00:05:01,632 --> 00:05:06,112
+Password authentication failed for user Postgres. A password problem.
+
+122
+00:05:06,662 --> 00:05:07,521
+Two services,
+
+123
+00:05:07,521 --> 00:05:08,447
+two passwords.
+
+124
+00:05:08,447 --> 00:05:11,422
+Docker compose config shows the final values,
+
+125
+00:05:11,422 --> 00:05:13,339
+so we search it for password.
+
+126
+00:05:13,889 --> 00:05:14,687
+There it is.
+
+127
+00:05:14,687 --> 00:05:16,550
+The database has learn pass,
+
+128
+00:05:16,550 --> 00:05:18,147
+from the .env file.
+
+129
+00:05:18,147 --> 00:05:19,743
+Web has the word secret,
+
+130
+00:05:19,743 --> 00:05:21,806
+written straight into the file.
+
+131
+00:05:21,806 --> 00:05:22,870
+They must match.
+
+132
+00:05:23,420 --> 00:05:24,966
+The fix: write it once.
+
+133
+00:05:24,966 --> 00:05:27,990
+We replace the word secret with the variable,
+
+134
+00:05:27,990 --> 00:05:30,140
+so both read the .env file.
+
+135
+00:05:30,690 --> 00:05:34,338
+We check the result with config again. Now both are learn pass.
+
+136
+00:05:34,888 --> 00:05:40,115
+Up again. Only web changed, so only web is recreated. We wait for Tomcat.
+
+137
+00:05:48,165 --> 00:05:51,130
+And we ask the health address. Up, and database up.
+
+138
+00:05:51,680 --> 00:05:54,411
+Now an order, so that there is data to verify.
+
+139
+00:05:54,961 --> 00:05:56,561
+And now the lab check again.
+
+140
+00:05:58,111 --> 00:05:58,972
+Four of four.
+
+141
+00:05:58,972 --> 00:06:02,086
+A mastery lab must be independently verifiable,
+
+142
+00:06:02,086 --> 00:06:04,207
+so we save the result to a file,
+
+143
+00:06:04,207 --> 00:06:05,002
+and show it.
+
+144
+00:06:05,552 --> 00:06:10,138
+Cleanup. Our own script, down dot sh. First, what does it do? We read it.
+
+145
+00:06:10,688 --> 00:06:11,999
+Docker compose down,
+
+146
+00:06:11,999 --> 00:06:14,099
+with volumes and remove orphans.
+
+147
+00:06:14,099 --> 00:06:16,656
+Then it looks for anything left behind,
+
+148
+00:06:16,656 --> 00:06:17,771
+and prints clean.
+
+149
+00:06:18,321 --> 00:06:19,153
+We run it.
+
+150
+00:06:27,003 --> 00:06:27,755
+Containers,
+
+151
+00:06:27,755 --> 00:06:29,942
+network and volume: all removed.
+
+152
+00:06:29,942 --> 00:06:31,651
+And the last line: clean.
+
+153
+00:06:31,651 --> 00:06:33,702
+Nothing from this lab is left.
+
+154
+00:06:34,252 --> 00:06:35,075
+Three faults,
+
+155
+00:06:35,075 --> 00:06:36,658
+each found with evidence,
+
+156
+00:06:36,658 --> 00:06:37,038
+fixed,
+
+157
+00:06:37,038 --> 00:06:37,735
+and proved.
+
+158
+00:06:37,735 --> 00:06:39,255
+That is objective seven,
+
+159
+00:06:39,255 --> 00:06:42,294
+and the mastery evidence for the Compose domain.
+
+160
+00:06:43,844 --> 00:06:46,191
+Where to find the lab, to repeat it yourself.
+
+161
+00:06:46,741 --> 00:06:50,461
+It lives in the course repository: github dot com,
+
+162
+00:06:50,461 --> 00:06:51,503
+it dash waves,
+
+163
+00:06:51,503 --> 00:06:52,693
+devops -a I.
+
+164
+00:06:52,693 --> 00:06:54,330
+In the folder academy,
+
+165
+00:06:54,330 --> 00:06:54,628
+lab,
+
+166
+00:06:54,628 --> 00:06:55,893
+lab one nine one.
+
+167
+00:06:56,443 --> 00:06:57,465
+Eight files.
+
+168
+00:06:57,465 --> 00:06:59,084
+The Cloud Cart war.
+
+169
+00:06:59,084 --> 00:07:00,447
+The Docker file.
+
+170
+00:07:00,447 --> 00:07:02,066
+The .env file.
+
+171
+00:07:02,066 --> 00:07:04,451
+Compose dot broken dot yaml.
+
+172
+00:07:04,451 --> 00:07:05,644
+Order dot sh.
+
+173
+00:07:05,644 --> 00:07:06,836
+Check dot sh.
+
+174
+00:07:06,836 --> 00:07:07,944
+Down dot sh.
+
+175
+00:07:07,944 --> 00:07:09,563
+And a short readme.
+
+176
+00:07:10,113 --> 00:07:12,030
+To start: copy the folder,
+
+177
+00:07:12,030 --> 00:07:15,939
+copy compose dot broken dot yaml to compose dot yaml,
+
+178
+00:07:15,939 --> 00:07:17,562
+and run check dot sh.
+
+179
+00:07:17,562 --> 00:07:19,627
+You should see zero of four.
+
+180
+00:07:20,177 --> 00:07:21,841
+Then fix the three faults,
+
+181
+00:07:21,841 --> 00:07:24,465
+run the check until it says four of four,
+
+182
+00:07:24,465 --> 00:07:25,617
+save the evidence,
+
+183
+00:07:25,617 --> 00:07:26,961
+and run down dot sh.
+
+184
+00:07:27,511 --> 00:07:31,565
+You only need Docker with Compose. The images come from Docker Hub.
+
+185
+00:07:33,115 --> 00:07:35,483
+Five mistakes you will meet in your first week.
+
+186
+00:07:36,033 --> 00:07:40,470
+Running up before config. A typo then costs you minutes, instead of seconds.
+
+187
+00:07:41,020 --> 00:07:46,098
+Believing that no error means correct. Config shows the real values, so read them.
+
+188
+00:07:46,648 --> 00:07:51,618
+Never testing the health check by hand. Run its command inside the container first.
+
+189
+00:07:52,168 --> 00:07:56,307
+A password written twice. Write it once, in the .env file.
+
+190
+00:07:56,857 --> 00:08:02,233
+Typing down with --volumes by habit. Use it only when you want the data gone.
+
+191
+00:08:03,783 --> 00:08:04,843
+Mastery summary.
+
+192
+00:08:04,843 --> 00:08:07,228
+You can now describe a Compose file,
+
+193
+00:08:07,228 --> 00:08:10,475
+start Cloud Cart and Postgres in the right order,
+
+194
+00:08:10,475 --> 00:08:12,198
+keep and inspect the data,
+
+195
+00:08:12,198 --> 00:08:12,860
+read logs,
+
+196
+00:08:12,860 --> 00:08:14,450
+fix connection problems,
+
+197
+00:08:14,450 --> 00:08:15,643
+validate the file,
+
+198
+00:08:15,643 --> 00:08:17,564
+and tear it all down cleanly.
+
+199
+00:08:18,114 --> 00:08:18,989
+Quick check.
+
+200
+00:08:19,539 --> 00:08:22,974
+What does docker compose config, --quiet, tell you?
+
+201
+00:08:23,524 --> 00:08:26,233
+A health check never succeeds. How do you test it?
+
+202
+00:08:26,783 --> 00:08:30,751
+What does down with --volumes remove, that plain down keeps?
+
+203
+00:08:31,301 --> 00:08:36,592
+Objectives covered: MC23, objective seven, and the mastery evidence.
+
+204
+00:08:37,142 --> 00:08:39,211
+Pause the video, and answer out loud.
+
+205
+00:08:49,761 --> 00:08:53,778
+Next domain: container registries and the software supply chain.
+
+206
+00:08:53,778 --> 00:08:54,908
+Where images live,
+
+207
+00:08:54,908 --> 00:08:56,289
+and how to trust them.
+
+208
+00:08:56,839 --> 00:09:00,167
+If this helped, like, share and subscribe, so you do not miss it.
