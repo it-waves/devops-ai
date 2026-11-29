@@ -1,0 +1,25 @@
+Lesson 190 of the DevOps Engineering Bootcamp, the third of four lessons on Docker Compose. Where does your data live, and how do you find the problem when something breaks? You place a real order in Cloud Cart, look inside PostgreSQL with docker compose exec and psql, take the whole stack down, bring it back, and the order is still there, because it lives in a named volume. Then you read logs with --tail and grep, and break the connection on purpose by stopping the database. A simple ladder of three questions (status, logs, names) finds the cause in under a minute. A real Docker engine, from start to finish.
+
+Chapters
+0:00 Where is your data?
+0:32 What to expect
+0:59 The Compose domain
+1:22 Data, exec, logs, names
+2:32 Live: persist, inspect, troubleshoot
+7:07 Beginner mistakes
+7:41 Summary
+
+Objectives covered: MC23-O05 (persist and inspect data, use exec and logs) and MC23-O06 (troubleshoot connectivity between services).
+
+Commands used: docker compose up -d --wait, sh, docker compose exec, psql, docker compose logs --tail, grep -o, docker compose down, docker volume ls, getent hosts, docker compose stop, docker compose start, docker compose ps -a, curl, docker compose down --volumes.
+
+Honest notes: the terminal part is a real recording of a real Docker engine. The narration is synthetic speech. The passwords and the customer are demo values.
+
+Next: validate the file, clean up, and the mastery lab.
+
+If this helped, like, share and subscribe to DevOps Simplified so you do not miss the next lesson.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#devops #docker #dockercompose #devopsbootcamp #postgresql

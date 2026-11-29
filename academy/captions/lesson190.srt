@@ -1,0 +1,811 @@
+1
+00:00:00,500 --> 00:00:03,698
+Last lesson we made Cloud Cart start in the right order.
+
+2
+00:00:03,698 --> 00:00:05,526
+Today the question is different.
+
+3
+00:00:05,526 --> 00:00:06,611
+Where is your data?
+
+4
+00:00:06,611 --> 00:00:08,438
+And how do you find the problem,
+
+5
+00:00:08,438 --> 00:00:09,695
+when something breaks?
+
+6
+00:00:10,245 --> 00:00:11,265
+We save an order.
+
+7
+00:00:11,265 --> 00:00:12,706
+We take everything down,
+
+8
+00:00:12,706 --> 00:00:13,546
+bring it back,
+
+9
+00:00:13,546 --> 00:00:15,287
+and the order is still there.
+
+10
+00:00:15,287 --> 00:00:17,688
+Then we break the connection on purpose,
+
+11
+00:00:17,688 --> 00:00:19,909
+and find the cause in under a minute.
+
+12
+00:00:20,459 --> 00:00:25,771
+Four tools do the job: a volume, exec, logs, and a simple ladder of questions.
+
+13
+00:00:26,321 --> 00:00:31,142
+Live, with a real Docker engine. Cloud Cart and Postgres, and real data.
+
+14
+00:00:32,692 --> 00:00:36,895
+Here is what to expect. This is lesson three of four on Docker Compose.
+
+15
+00:00:37,445 --> 00:00:40,453
+One: persistent data, and why a volume survives.
+
+16
+00:00:41,003 --> 00:00:44,992
+Two: look inside a running service, with exec and psql.
+
+17
+00:00:45,542 --> 00:00:47,953
+Three: logs, and how to read them fast.
+
+18
+00:00:48,503 --> 00:00:53,431
+Four: connection problems, and a ladder of three questions that solves most of them.
+
+19
+00:00:53,981 --> 00:00:57,501
+This covers objectives five and six of the Compose domain.
+
+20
+00:00:59,051 --> 00:01:01,014
+The Compose domain. Where we are.
+
+21
+00:01:01,564 --> 00:01:06,001
+Lesson 188: services, ports, networks, and volumes. Done.
+
+22
+00:01:06,551 --> 00:01:10,519
+Lesson 189: start order, health checks, and settings. Done.
+
+23
+00:01:11,069 --> 00:01:16,381
+Today, lesson 190: keep the data, read the logs, and fix connection problems.
+
+24
+00:01:16,931 --> 00:01:21,304
+Lesson 191: validate the file, clean up, and the mastery lab.
+
+25
+00:01:22,854 --> 00:01:23,639
+Data first.
+
+26
+00:01:23,639 --> 00:01:25,424
+A container is temporary.
+
+27
+00:01:25,424 --> 00:01:26,781
+When it is removed,
+
+28
+00:01:26,781 --> 00:01:28,709
+the files inside it go too.
+
+29
+00:01:28,709 --> 00:01:31,779
+A named volume lives outside the container.
+
+30
+00:01:31,779 --> 00:01:34,492
+Postgres keeps its data in the volume,
+
+31
+00:01:34,492 --> 00:01:36,849
+so the data survives down and up.
+
+32
+00:01:37,399 --> 00:01:38,913
+The danger is one flag.
+
+33
+00:01:38,913 --> 00:01:41,349
+Down removes containers and networks.
+
+34
+00:01:41,349 --> 00:01:45,036
+Down with --volumes removes the volumes as well,
+
+35
+00:01:45,036 --> 00:01:46,551
+and the data with them.
+
+36
+00:01:47,101 --> 00:01:48,160
+To look inside,
+
+37
+00:01:48,160 --> 00:01:49,855
+use docker compose exec.
+
+38
+00:01:49,855 --> 00:01:52,892
+It runs a command inside a running service.
+
+39
+00:01:52,892 --> 00:01:55,293
+With psql you talk to Postgres.
+
+40
+00:01:55,293 --> 00:01:57,341
+With a shell you look around.
+
+41
+00:01:57,891 --> 00:01:58,231
+Logs.
+
+42
+00:01:58,231 --> 00:02:01,565
+Docker compose logs shows what a service printed.
+
+43
+00:02:01,565 --> 00:02:03,742
+Tail limits the number of lines.
+
+44
+00:02:03,742 --> 00:02:05,307
+-f keeps listening,
+
+45
+00:02:05,307 --> 00:02:06,872
+and Ctrl+C stops it.
+
+46
+00:02:06,872 --> 00:02:09,389
+And grep finds the one line you want.
+
+47
+00:02:09,939 --> 00:02:10,831
+Connections.
+
+48
+00:02:10,831 --> 00:02:12,541
+On the Compose network,
+
+49
+00:02:12,541 --> 00:02:16,108
+every service has its service name as host name.
+
+50
+00:02:16,108 --> 00:02:18,190
+Web reaches Postgres at db,
+
+51
+00:02:18,190 --> 00:02:20,048
+port 5432.
+
+52
+00:02:20,048 --> 00:02:21,311
+Not at localhost.
+
+53
+00:02:21,311 --> 00:02:22,129
+Inside web,
+
+54
+00:02:22,129 --> 00:02:23,913
+localhost is web itself.
+
+55
+00:02:24,463 --> 00:02:26,826
+And one ladder for every problem.
+
+56
+00:02:26,826 --> 00:02:27,686
+One: status.
+
+57
+00:02:27,686 --> 00:02:28,402
+Two: logs.
+
+58
+00:02:28,402 --> 00:02:29,977
+Three: exec and names.
+
+59
+00:02:29,977 --> 00:02:31,481
+Always in this order.
+
+60
+00:02:35,031 --> 00:02:36,739
+We are in the lab folder.
+
+61
+00:02:36,739 --> 00:02:38,378
+Same files as last time,
+
+62
+00:02:38,378 --> 00:02:39,949
+plus one helper script.
+
+63
+00:02:39,949 --> 00:02:42,886
+We start everything with docker compose up,
+
+64
+00:02:42,886 --> 00:02:43,364
+-d,
+
+65
+00:02:43,364 --> 00:02:45,482
+and a new flag: --wait.
+
+66
+00:02:45,482 --> 00:02:48,214
+It waits until every service is healthy,
+
+67
+00:02:48,214 --> 00:02:49,922
+and only then it returns.
+
+68
+00:02:54,272 --> 00:02:55,164
+Both healthy.
+
+69
+00:02:55,164 --> 00:02:57,084
+Now we place one real order.
+
+70
+00:02:57,084 --> 00:02:57,359
+sh,
+
+71
+00:02:57,359 --> 00:02:58,319
+order.sh,
+
+72
+00:02:58,319 --> 00:03:00,034
+is a small helper script.
+
+73
+00:03:00,034 --> 00:03:02,298
+It first asks the health address,
+
+74
+00:03:02,298 --> 00:03:04,837
+which also prepares the orders table.
+
+75
+00:03:04,837 --> 00:03:06,826
+Then it registers a customer,
+
+76
+00:03:06,826 --> 00:03:08,678
+adds a product to the cart,
+
+77
+00:03:08,678 --> 00:03:09,707
+and checks out,
+
+78
+00:03:09,707 --> 00:03:10,805
+through the API.
+
+79
+00:03:11,355 --> 00:03:12,087
+Order C C,
+
+80
+00:03:12,087 --> 00:03:13,625
+one thousand and one.
+
+81
+00:03:13,625 --> 00:03:16,260
+Is it really stored in the database?
+
+82
+00:03:16,260 --> 00:03:17,944
+We ask Postgres itself.
+
+83
+00:03:17,944 --> 00:03:22,337
+Docker compose exec runs a command inside a running service.
+
+84
+00:03:22,337 --> 00:03:23,728
+The service is db.
+
+85
+00:03:23,728 --> 00:03:25,411
+The command is psql,
+
+86
+00:03:25,411 --> 00:03:26,876
+the Postgres client.
+
+87
+00:03:26,876 --> 00:03:28,267
+-U is the user.
+
+88
+00:03:28,267 --> 00:03:29,950
+Then the database name.
+
+89
+00:03:29,950 --> 00:03:33,538
+And -c is one command to run: select the id,
+
+90
+00:03:33,538 --> 00:03:34,416
+from orders.
+
+91
+00:03:34,966 --> 00:03:39,510
+One row. The order is stored in Postgres, not inside the web container.
+
+92
+00:03:40,060 --> 00:03:41,052
+Now the logs.
+
+93
+00:03:41,052 --> 00:03:42,501
+First the database.
+
+94
+00:03:42,501 --> 00:03:44,027
+Docker compose logs,
+
+95
+00:03:44,027 --> 00:03:44,714
+tail one,
+
+96
+00:03:44,714 --> 00:03:45,019
+db.
+
+97
+00:03:45,019 --> 00:03:47,612
+Tail one means only the last line.
+
+98
+00:03:48,162 --> 00:03:51,012
+Postgres says it is ready to accept connections.
+
+99
+00:03:51,012 --> 00:03:53,624
+That is the line you look for after a start.
+
+100
+00:03:54,174 --> 00:03:55,465
+Now the web service.
+
+101
+00:03:55,465 --> 00:03:58,370
+Cloud Cart prints one line for every request.
+
+102
+00:03:58,370 --> 00:03:59,855
+We want the order only,
+
+103
+00:03:59,855 --> 00:04:01,340
+so we search with grep.
+
+104
+00:04:01,340 --> 00:04:03,987
+-o prints only the part that matches.
+
+105
+00:04:04,537 --> 00:04:04,881
+Post,
+
+106
+00:04:04,881 --> 00:04:05,362
+orders,
+
+107
+00:04:05,362 --> 00:04:07,492
+then an arrow and two zero one.
+
+108
+00:04:07,492 --> 00:04:09,347
+Two zero one means created.
+
+109
+00:04:09,347 --> 00:04:11,065
+The order we just placed.
+
+110
+00:04:11,615 --> 00:04:13,641
+Now the question of this lesson.
+
+111
+00:04:13,641 --> 00:04:17,059
+What happens to the data when we take everything down?
+
+112
+00:04:17,059 --> 00:04:18,768
+We run docker compose down.
+
+113
+00:04:18,768 --> 00:04:19,338
+No flags.
+
+114
+00:04:25,788 --> 00:04:27,072
+Containers removed,
+
+115
+00:04:27,072 --> 00:04:28,154
+and the network.
+
+116
+00:04:28,154 --> 00:04:30,453
+But the volume is not in the list.
+
+117
+00:04:30,453 --> 00:04:31,535
+Docker keeps it.
+
+118
+00:04:31,535 --> 00:04:33,361
+We check: docker volume ls.
+
+119
+00:04:33,911 --> 00:04:34,714
+There it is.
+
+120
+00:04:34,714 --> 00:04:35,852
+The project name,
+
+121
+00:04:35,852 --> 00:04:36,588
+cloud cart,
+
+122
+00:04:36,588 --> 00:04:37,994
+then the volume name,
+
+123
+00:04:37,994 --> 00:04:38,597
+pgdata.
+
+124
+00:04:38,597 --> 00:04:39,734
+It is still here,
+
+125
+00:04:39,734 --> 00:04:41,207
+with our order inside.
+
+126
+00:04:41,757 --> 00:04:45,277
+Now we start everything again. The same command as before.
+
+127
+00:04:57,527 --> 00:05:00,343
+And we ask the database again, with the same query.
+
+128
+00:05:02,693 --> 00:05:08,048
+The same order. After down, and up. The data lives in the volume, not in the container.
+
+129
+00:05:08,598 --> 00:05:10,197
+Now connection problems.
+
+130
+00:05:10,197 --> 00:05:11,263
+Three questions,
+
+131
+00:05:11,263 --> 00:05:12,662
+always in this order.
+
+132
+00:05:12,662 --> 00:05:14,528
+One: is the service running?
+
+133
+00:05:14,528 --> 00:05:16,261
+Two: what do the logs say?
+
+134
+00:05:16,261 --> 00:05:19,926
+Three: can the web container find the database by name?
+
+135
+00:05:20,476 --> 00:05:21,520
+Question three,
+
+136
+00:05:21,520 --> 00:05:22,634
+from inside web.
+
+137
+00:05:22,634 --> 00:05:23,887
+getent hosts db.
+
+138
+00:05:23,887 --> 00:05:25,557
+getent looks up a name.
+
+139
+00:05:25,557 --> 00:05:28,412
+It answers with an address: the database,
+
+140
+00:05:28,412 --> 00:05:30,013
+on the Compose network.
+
+141
+00:05:30,013 --> 00:05:32,380
+The service name is the host name.
+
+142
+00:05:32,930 --> 00:05:35,998
+A name that does not exist gives nothing back.
+
+143
+00:05:35,998 --> 00:05:36,399
+dbx.
+
+144
+00:05:36,399 --> 00:05:38,533
+An empty answer means not found.
+
+145
+00:05:38,533 --> 00:05:41,335
+That is what a wrong host name looks like.
+
+146
+00:05:41,885 --> 00:05:44,573
+Now we break it. We stop only the database.
+
+147
+00:05:50,923 --> 00:05:53,014
+We ask the health address of Cloud Cart.
+
+148
+00:05:54,964 --> 00:05:55,326
+Down.
+
+149
+00:05:55,326 --> 00:05:56,195
+Status down,
+
+150
+00:05:56,195 --> 00:05:57,210
+database down.
+
+151
+00:05:57,210 --> 00:05:58,659
+Cloud Cart is alive,
+
+152
+00:05:58,659 --> 00:06:01,049
+but it cannot reach its database.
+
+153
+00:06:01,049 --> 00:06:02,281
+The logs say why.
+
+154
+00:06:02,831 --> 00:06:05,318
+We search the web logs for check failed,
+
+155
+00:06:05,318 --> 00:06:06,748
+and keep the last line.
+
+156
+00:06:06,748 --> 00:06:08,987
+Tail -n 1 keeps the last line.
+
+157
+00:06:08,987 --> 00:06:10,852
+The connection attempt failed.
+
+158
+00:06:11,402 --> 00:06:12,354
+Question one,
+
+159
+00:06:12,354 --> 00:06:13,159
+the status.
+
+160
+00:06:13,159 --> 00:06:14,550
+Docker compose ps,
+
+161
+00:06:14,550 --> 00:06:15,062
+-a,
+
+162
+00:06:15,062 --> 00:06:17,112
+also lists stopped services.
+
+163
+00:06:17,112 --> 00:06:17,990
+db: exited.
+
+164
+00:06:17,990 --> 00:06:19,381
+There is the cause.
+
+165
+00:06:19,931 --> 00:06:22,704
+The fix is small. We start the database again.
+
+166
+00:06:28,054 --> 00:06:30,124
+We wait a few seconds, for the health check.
+
+167
+00:06:39,074 --> 00:06:40,695
+And we ask Cloud Cart again.
+
+168
+00:06:43,145 --> 00:06:43,326
+Up,
+
+169
+00:06:43,326 --> 00:06:44,289
+and database up.
+
+170
+00:06:44,289 --> 00:06:46,215
+And our order was never touched,
+
+171
+00:06:46,215 --> 00:06:49,225
+because the data was in the volume the whole time.
+
+172
+00:06:49,775 --> 00:06:54,362
+Cleanup. Down, with the volumes flag. This time we really want the data gone.
+
+173
+00:06:59,912 --> 00:07:01,523
+Two things in one lesson.
+
+174
+00:07:01,523 --> 00:07:02,426
+Keep the data,
+
+175
+00:07:02,426 --> 00:07:03,779
+and find the problem.
+
+176
+00:07:03,779 --> 00:07:05,842
+That is objectives five and six.
+
+177
+00:07:07,392 --> 00:07:09,760
+Five mistakes you will meet in your first week.
+
+178
+00:07:10,310 --> 00:07:14,329
+Typing down with --volumes just to restart a service.
+
+179
+00:07:14,329 --> 00:07:15,646
+It deletes the data.
+
+180
+00:07:15,646 --> 00:07:17,030
+Plain down is enough.
+
+181
+00:07:17,580 --> 00:07:21,744
+Using localhost as the database host inside a container.
+
+182
+00:07:21,744 --> 00:07:22,562
+Inside web,
+
+183
+00:07:22,562 --> 00:07:23,826
+localhost is web.
+
+184
+00:07:23,826 --> 00:07:25,388
+Use the service name.
+
+185
+00:07:25,938 --> 00:07:30,802
+Storing data in the container, with no volume. It disappears with the container.
+
+186
+00:07:31,352 --> 00:07:33,472
+Reading the logs of the wrong service,
+
+187
+00:07:33,472 --> 00:07:34,755
+or reading all of them.
+
+188
+00:07:34,755 --> 00:07:35,704
+Name the service,
+
+189
+00:07:35,704 --> 00:07:36,429
+and use tail.
+
+190
+00:07:36,979 --> 00:07:39,923
+Guessing. Use the ladder: status, logs, names.
+
+191
+00:07:41,473 --> 00:07:41,982
+Summary.
+
+192
+00:07:41,982 --> 00:07:43,510
+A volume keeps the data.
+
+193
+00:07:43,510 --> 00:07:45,165
+Exec lets you look inside.
+
+194
+00:07:45,165 --> 00:07:46,947
+Logs tell you what happened.
+
+195
+00:07:46,947 --> 00:07:49,238
+And names tell you where to connect.
+
+196
+00:07:49,788 --> 00:07:50,663
+Quick check.
+
+197
+00:07:51,213 --> 00:07:53,090
+Which flag removes the volumes?
+
+198
+00:07:53,640 --> 00:07:56,734
+Inside web, which host name reaches the database?
+
+199
+00:07:57,284 --> 00:08:00,548
+What do you check first, when Cloud Cart says database down?
+
+200
+00:08:01,098 --> 00:08:05,258
+Objectives covered: MC23, objectives five and six.
+
+201
+00:08:05,808 --> 00:08:07,877
+Pause the video, and answer out loud.
+
+202
+00:08:18,427 --> 00:08:21,712
+Next: validate the file, clean up, and the mastery lab.
+
+203
+00:08:22,262 --> 00:08:25,590
+If this helped, like, share and subscribe, so you do not miss it.
