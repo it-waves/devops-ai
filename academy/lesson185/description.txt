@@ -1,0 +1,28 @@
+Lesson 185 of the DevOps Engineering Bootcamp, the second lesson of the Docker domain. You write a Dockerfile for Cloud Cart, build an image, and learn what the build context, .dockerignore and the layer cache do. Then a real Docker engine proves it: we build, run and test the image, watch the cache work, set a variable with -e, tag and push to a local registry, keep data in a volume, and connect two containers by name on a user network.
+
+Chapters
+0:00 From twelve steps to one file
+0:36 What to expect
+0:57 The Docker domain
+1:26 The Dockerfile, line by line
+2:22 Build context and cache
+2:55 Ports, variables, volumes, networks
+3:36 Live: build, run, push, connect
+7:13 Beginner mistakes
+7:48 Your turn
+8:31 Quick check
+
+Objectives covered: MC22-O03 (write a Dockerfile and build an image), MC22-O04 (tag, run and push images to a registry) and MC22-O05 (ports, environment variables, volumes and networks).
+
+Commands used: docker build -t, docker images, docker run -d --name -p -e -v --network, docker tag, docker push, docker volume create, docker network create, docker exec, docker rm.
+
+Honest notes: the terminal part is a real recording of a real Docker engine building the real Cloud Cart war into a Tomcat image and pushing it to a local registry. The explanation screens are labelled illustrations, not captures. The narration is synthetic speech.
+
+Next: smaller and safer images: multi-stage builds, running as a non-root user, secrets and image scanning (Lesson 186).
+
+If this helped, like, share and subscribe to DevOps Simplified so you do not miss the next lesson.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#devops #docker #dockerfile #devopsbootcamp #containers

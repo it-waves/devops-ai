@@ -1,0 +1,955 @@
+1
+00:00:00,500 --> 00:00:01,089
+A server.
+
+2
+00:00:01,089 --> 00:00:02,595
+The right Java version.
+
+3
+00:00:02,595 --> 00:00:04,232
+The right Tomcat version.
+
+4
+00:00:04,232 --> 00:00:04,953
+A war file.
+
+5
+00:00:04,953 --> 00:00:07,113
+And a document with twelve steps.
+
+6
+00:00:07,663 --> 00:00:12,207
+Every new machine means the same twelve steps, and one more chance to get one wrong.
+
+7
+00:00:12,757 --> 00:00:15,070
+A Dockerfile writes those steps once,
+
+8
+00:00:15,070 --> 00:00:15,571
+as code.
+
+9
+00:00:15,571 --> 00:00:17,509
+Docker builds an image from it,
+
+10
+00:00:17,509 --> 00:00:19,947
+and the image runs the same everywhere.
+
+11
+00:00:20,497 --> 00:00:23,329
+Today you write a Dockerfile for Cloud Cart.
+
+12
+00:00:23,329 --> 00:00:24,166
+You build it,
+
+13
+00:00:24,166 --> 00:00:24,616
+tag it,
+
+14
+00:00:24,616 --> 00:00:25,067
+run it,
+
+15
+00:00:25,067 --> 00:00:25,839
+and push it.
+
+16
+00:00:25,839 --> 00:00:29,765
+And you learn the four settings every container needs: ports,
+
+17
+00:00:29,765 --> 00:00:30,409
+variables,
+
+18
+00:00:30,409 --> 00:00:30,924
+volumes,
+
+19
+00:00:30,924 --> 00:00:31,761
+and networks.
+
+20
+00:00:32,311 --> 00:00:34,807
+All of it live, with a real Docker engine.
+
+21
+00:00:36,357 --> 00:00:37,786
+Here is what to expect.
+
+22
+00:00:38,336 --> 00:00:40,619
+One: the Dockerfile, line by line.
+
+23
+00:00:41,169 --> 00:00:43,580
+Two: the build context, and the layer cache.
+
+24
+00:00:44,130 --> 00:00:47,116
+Three: ports, variables, volumes, and networks.
+
+25
+00:00:47,666 --> 00:00:53,106
+Four: a live demo. Build, run, tag, push, and connect two containers by name.
+
+26
+00:00:53,656 --> 00:00:55,683
+Then the beginner mistakes, and your turn.
+
+27
+00:00:57,233 --> 00:00:59,025
+The Docker domain. Where we are.
+
+28
+00:00:59,575 --> 00:01:04,951
+Last time, lesson 184: images, containers, layers, and isolation.
+
+29
+00:01:05,501 --> 00:01:05,993
+Today,
+
+30
+00:01:05,993 --> 00:01:08,045
+lesson 185: objectives 3,
+
+31
+00:01:08,045 --> 00:01:08,209
+4,
+
+32
+00:01:08,209 --> 00:01:08,701
+and 5.
+
+33
+00:01:08,701 --> 00:01:09,932
+The Dockerfile,
+
+34
+00:01:09,932 --> 00:01:10,424
+build,
+
+35
+00:01:10,424 --> 00:01:10,752
+tag,
+
+36
+00:01:10,752 --> 00:01:11,819
+run and push,
+
+37
+00:01:11,819 --> 00:01:14,034
+and the container settings.
+
+38
+00:01:14,584 --> 00:01:20,878
+Next, lesson 186: multi stage builds, a non root user, secrets, and image scanning.
+
+39
+00:01:21,428 --> 00:01:25,140
+And lesson 187: troubleshooting, and the mastery lab.
+
+40
+00:01:26,690 --> 00:01:28,475
+A Dockerfile is a text file.
+
+41
+00:01:28,475 --> 00:01:30,069
+One instruction per line,
+
+42
+00:01:30,069 --> 00:01:32,429
+and each instruction becomes a layer.
+
+43
+00:01:32,979 --> 00:01:35,099
+FROM chooses the base image.
+
+44
+00:01:35,099 --> 00:01:37,143
+Here: Tomcat ten point one,
+
+45
+00:01:37,143 --> 00:01:38,128
+with Java 17.
+
+46
+00:01:38,128 --> 00:01:39,869
+Always pin the version.
+
+47
+00:01:40,419 --> 00:01:43,543
+COPY puts files from your folder into the image.
+
+48
+00:01:43,543 --> 00:01:46,407
+Here the whole folder goes to a temp folder.
+
+49
+00:01:46,407 --> 00:01:50,768
+Then RUN copies the Cloud Cart war into the Tomcat web apps folder,
+
+50
+00:01:50,768 --> 00:01:51,744
+named ROOT.war,
+
+51
+00:01:51,744 --> 00:01:54,478
+so the app answers at the top of the site.
+
+52
+00:01:55,028 --> 00:01:58,365
+EXPOSE writes down the port the app listens on.
+
+53
+00:01:58,365 --> 00:01:59,998
+Tomcat listens on 8080.
+
+54
+00:01:59,998 --> 00:02:00,921
+It is a note,
+
+55
+00:02:00,921 --> 00:02:01,702
+not a door.
+
+56
+00:02:01,702 --> 00:02:03,406
+The door is the -p flag,
+
+57
+00:02:03,406 --> 00:02:04,329
+when you run.
+
+58
+00:02:04,879 --> 00:02:06,508
+Two more you will meet.
+
+59
+00:02:06,508 --> 00:02:07,924
+ENV sets a variable.
+
+60
+00:02:07,924 --> 00:02:11,111
+CMD is the command that starts the container.
+
+61
+00:02:11,111 --> 00:02:13,306
+Our base image already has one.
+
+62
+00:02:13,856 --> 00:02:14,723
+Order matters.
+
+63
+00:02:14,723 --> 00:02:16,332
+Docker caches every layer.
+
+64
+00:02:16,332 --> 00:02:18,499
+Put what changes rarely at the top,
+
+65
+00:02:18,499 --> 00:02:20,789
+and what changes often at the bottom.
+
+66
+00:02:22,339 --> 00:02:27,843
+The build context. When you run docker build, the dot at the end is the context: a folder.
+
+67
+00:02:28,393 --> 00:02:31,623
+Docker sends that whole folder to the engine.
+
+68
+00:02:31,623 --> 00:02:32,484
+Source code,
+
+69
+00:02:32,484 --> 00:02:32,843
+logs,
+
+70
+00:02:32,843 --> 00:02:33,561
+big files,
+
+71
+00:02:33,561 --> 00:02:34,494
+even secrets.
+
+72
+00:02:34,494 --> 00:02:36,862
+A big context means a slow build,
+
+73
+00:02:36,862 --> 00:02:37,652
+and a risk.
+
+74
+00:02:38,202 --> 00:02:41,731
+A file named dot dockerignore lists what to leave out.
+
+75
+00:02:41,731 --> 00:02:43,365
+It works like git ignore,
+
+76
+00:02:43,365 --> 00:02:44,346
+but for Docker.
+
+77
+00:02:44,896 --> 00:02:45,806
+And the cache.
+
+78
+00:02:45,806 --> 00:02:46,457
+If a line,
+
+79
+00:02:46,457 --> 00:02:47,887
+and the files it uses,
+
+80
+00:02:47,887 --> 00:02:48,863
+did not change,
+
+81
+00:02:48,863 --> 00:02:50,424
+Docker reuses the layer.
+
+82
+00:02:50,424 --> 00:02:52,570
+From the first changed line down,
+
+83
+00:02:52,570 --> 00:02:54,261
+everything is built again.
+
+84
+00:02:55,811 --> 00:03:00,483
+A container needs four settings. Ports, variables, volumes, and networks.
+
+85
+00:03:01,033 --> 00:03:01,555
+Ports.
+
+86
+00:03:01,555 --> 00:03:03,557
+The -p flag: host port,
+
+87
+00:03:03,557 --> 00:03:04,253
+a colon,
+
+88
+00:03:04,253 --> 00:03:05,559
+container port.
+
+89
+00:03:05,559 --> 00:03:13,044
+8081 to 8080 means: traffic to 8081 on this machine reaches 8080 inside the container.
+
+90
+00:03:13,594 --> 00:03:14,248
+Variables.
+
+91
+00:03:14,248 --> 00:03:16,933
+The -e flag sets an environment variable.
+
+92
+00:03:16,933 --> 00:03:17,587
+One image,
+
+93
+00:03:17,587 --> 00:03:20,206
+different settings in every environment,
+
+94
+00:03:20,206 --> 00:03:21,188
+and no rebuild.
+
+95
+00:03:21,738 --> 00:03:22,276
+Volumes.
+
+96
+00:03:22,276 --> 00:03:25,836
+A volume is storage that lives outside the container.
+
+97
+00:03:25,836 --> 00:03:27,246
+Remove the container,
+
+98
+00:03:27,246 --> 00:03:28,522
+and the data stays.
+
+99
+00:03:29,072 --> 00:03:29,648
+Networks.
+
+100
+00:03:29,648 --> 00:03:33,488
+Containers on the same user network find each other by name.
+
+101
+00:03:33,488 --> 00:03:35,024
+The name is the address.
+
+102
+00:03:38,574 --> 00:03:40,031
+Everything now is real.
+
+103
+00:03:40,031 --> 00:03:40,981
+In this folder,
+
+104
+00:03:40,981 --> 00:03:42,184
+the Cloud Cart war,
+
+105
+00:03:42,184 --> 00:03:43,515
+from our Maven build.
+
+106
+00:03:43,515 --> 00:03:44,718
+We list the folder.
+
+107
+00:03:45,268 --> 00:03:49,897
+Now the Dockerfile. We copy a prepared one in, and show it, with line numbers.
+
+108
+00:03:50,447 --> 00:03:51,611
+Line one: from,
+
+109
+00:03:51,611 --> 00:03:52,154
+Tomcat,
+
+110
+00:03:52,154 --> 00:03:53,162
+with Java 17.
+
+111
+00:03:53,162 --> 00:03:56,808
+Line two: copy this whole folder into temp app.
+
+112
+00:03:56,808 --> 00:03:58,592
+Line three: run a copy,
+
+113
+00:03:58,592 --> 00:04:01,229
+and the war lands as root dot war.
+
+114
+00:04:01,229 --> 00:04:03,013
+Line four: expose 8080.
+
+115
+00:04:03,013 --> 00:04:04,719
+Four lines are enough.
+
+116
+00:04:05,269 --> 00:04:06,218
+Now we build.
+
+117
+00:04:06,218 --> 00:04:07,167
+docker build,
+
+118
+00:04:07,167 --> 00:04:09,722
+the -t flag gives a name and a tag,
+
+119
+00:04:09,722 --> 00:04:11,182
+cloudcart colon 1.0,
+
+120
+00:04:11,182 --> 00:04:14,101
+and the dot: this folder is the context.
+
+121
+00:04:14,651 --> 00:04:16,485
+Docker reads the Dockerfile,
+
+122
+00:04:16,485 --> 00:04:17,337
+step by step.
+
+123
+00:04:17,337 --> 00:04:18,712
+Each step is a layer.
+
+124
+00:04:18,712 --> 00:04:20,743
+The base image is already here,
+
+125
+00:04:20,743 --> 00:04:22,118
+so the build is fast.
+
+126
+00:04:22,668 --> 00:04:27,041
+docker images lists it. Our image: cloudcart, tag 1.0.
+
+127
+00:04:27,591 --> 00:04:28,721
+Now we run it.
+
+128
+00:04:28,721 --> 00:04:29,689
+The -d flag,
+
+129
+00:04:29,689 --> 00:04:30,254
+a name,
+
+130
+00:04:30,254 --> 00:04:32,593
+and -p: 8081 on this machine,
+
+131
+00:04:32,593 --> 00:04:34,610
+to 8080 in the container.
+
+132
+00:04:35,160 --> 00:04:37,413
+Tomcat needs a few seconds to start.
+
+133
+00:04:37,413 --> 00:04:38,539
+We follow the log,
+
+134
+00:04:38,539 --> 00:04:41,731
+and wait for the line that says the server started.
+
+135
+00:04:42,281 --> 00:04:43,015
+Is it up?
+
+136
+00:04:43,015 --> 00:04:45,053
+We ask Cloud Cart itself,
+
+137
+00:04:45,053 --> 00:04:45,868
+with curl,
+
+138
+00:04:45,868 --> 00:04:46,928
+on localhost,
+
+139
+00:04:46,928 --> 00:04:47,744
+port 8081,
+
+140
+00:04:47,744 --> 00:04:48,804
+slash health.
+
+141
+00:04:48,804 --> 00:04:49,619
+Status up,
+
+142
+00:04:49,619 --> 00:04:50,761
+version 0.2.0.
+
+143
+00:04:50,761 --> 00:04:52,066
+Our application,
+
+144
+00:04:52,066 --> 00:04:53,289
+in a container.
+
+145
+00:04:53,839 --> 00:04:59,279
+Now the build context. We drop a big file in this folder by mistake: twenty megabytes.
+
+146
+00:05:00,729 --> 00:05:01,644
+We build again.
+
+147
+00:05:01,644 --> 00:05:04,023
+Look at the line: transferring context.
+
+148
+00:05:04,023 --> 00:05:05,060
+Twenty megabytes,
+
+149
+00:05:05,060 --> 00:05:06,219
+sent to the engine,
+
+150
+00:05:06,219 --> 00:05:07,805
+and copied into the image,
+
+151
+00:05:07,805 --> 00:05:08,537
+for nothing.
+
+152
+00:05:09,087 --> 00:05:13,972
+We create a dot dockerignore file, with that file's name. And we build once more.
+
+153
+00:05:15,322 --> 00:05:20,570
+Transferring context: almost nothing. That is the whole point of dot dockerignore.
+
+154
+00:05:21,120 --> 00:05:21,998
+Now the cache.
+
+155
+00:05:21,998 --> 00:05:23,941
+We copy in a second Dockerfile,
+
+156
+00:05:23,941 --> 00:05:25,320
+with a variable added,
+
+157
+00:05:25,320 --> 00:05:26,574
+after the copy line.
+
+158
+00:05:26,574 --> 00:05:27,264
+We show it.
+
+159
+00:05:28,614 --> 00:05:29,462
+We build it,
+
+160
+00:05:29,462 --> 00:05:30,521
+as version 1.1.
+
+161
+00:05:30,521 --> 00:05:33,982
+See the lines: the copy and run steps say cached.
+
+162
+00:05:33,982 --> 00:05:35,889
+Only the new line is built.
+
+163
+00:05:36,439 --> 00:05:37,734
+Now run settings.
+
+164
+00:05:37,734 --> 00:05:39,335
+We start version 1.1,
+
+165
+00:05:39,335 --> 00:05:40,326
+on port 8082,
+
+166
+00:05:40,326 --> 00:05:45,127
+and we override the variable with -e: a smaller memory setting,
+
+167
+00:05:45,127 --> 00:05:46,423
+one twenty eight.
+
+168
+00:05:46,973 --> 00:05:49,820
+And we ask the container which value it sees.
+
+169
+00:05:49,820 --> 00:05:50,895
+One twenty eight,
+
+170
+00:05:50,895 --> 00:05:52,287
+from the command line,
+
+171
+00:05:52,287 --> 00:05:54,375
+not two fifty six from the image.
+
+172
+00:05:54,375 --> 00:05:55,071
+Same image,
+
+173
+00:05:55,071 --> 00:05:56,210
+different setting.
+
+174
+00:05:56,760 --> 00:05:57,129
+Next,
+
+175
+00:05:57,129 --> 00:05:57,942
+a registry.
+
+176
+00:05:57,942 --> 00:06:00,083
+We start a small private one,
+
+177
+00:06:00,083 --> 00:06:02,520
+from the official registry image,
+
+178
+00:06:02,520 --> 00:06:03,480
+on port 5000.
+
+179
+00:06:04,030 --> 00:06:04,545
+To push,
+
+180
+00:06:04,545 --> 00:06:07,701
+the image name must include the registry address.
+
+181
+00:06:07,701 --> 00:06:09,633
+docker tag adds a second name,
+
+182
+00:06:09,633 --> 00:06:10,793
+to the same image.
+
+183
+00:06:12,443 --> 00:06:14,390
+docker push uploads the layers.
+
+184
+00:06:14,390 --> 00:06:18,160
+Notice: it uploads only what the registry does not have yet.
+
+185
+00:06:18,710 --> 00:06:24,769
+And we ask the registry what it holds. One repository, cloudcart, with the tag 1.1.
+
+186
+00:06:25,319 --> 00:06:28,049
+Volumes. We create one, named cart data.
+
+187
+00:06:28,599 --> 00:06:31,167
+A first container writes a file into it,
+
+188
+00:06:31,167 --> 00:06:32,129
+and is removed.
+
+189
+00:06:32,129 --> 00:06:33,349
+A second container,
+
+190
+00:06:33,349 --> 00:06:33,990
+brand new,
+
+191
+00:06:33,990 --> 00:06:35,081
+lists the volume.
+
+192
+00:06:35,081 --> 00:06:36,237
+The file survived.
+
+193
+00:06:36,787 --> 00:06:41,480
+Networks. We create a user network, named cart net, and start Cloud Cart on it.
+
+194
+00:06:43,130 --> 00:06:44,899
+Now a different container,
+
+195
+00:06:44,899 --> 00:06:46,259
+on the same network,
+
+196
+00:06:46,259 --> 00:06:48,367
+calls Cloud Cart by name: shop,
+
+197
+00:06:48,367 --> 00:06:49,660
+not an I P address.
+
+198
+00:06:49,660 --> 00:06:51,836
+Docker resolves the name for us.
+
+199
+00:06:51,836 --> 00:06:52,517
+Status up.
+
+200
+00:06:53,067 --> 00:06:57,141
+Last, the cleanup. We remove the containers, the network, and the volume.
+
+201
+00:07:00,091 --> 00:07:02,459
+The images stay, ready for the next lesson.
+
+202
+00:07:03,009 --> 00:07:04,550
+We wrote a Dockerfile,
+
+203
+00:07:04,550 --> 00:07:04,970
+built,
+
+204
+00:07:04,970 --> 00:07:06,861
+tagged and pushed an image,
+
+205
+00:07:06,861 --> 00:07:07,841
+and set ports,
+
+206
+00:07:07,841 --> 00:07:08,541
+variables,
+
+207
+00:07:08,541 --> 00:07:09,172
+a volume,
+
+208
+00:07:09,172 --> 00:07:10,152
+and a network.
+
+209
+00:07:10,152 --> 00:07:11,622
+That is objectives 3,
+
+210
+00:07:11,622 --> 00:07:11,763
+4,
+
+211
+00:07:11,763 --> 00:07:12,183
+and 5.
+
+212
+00:07:13,733 --> 00:07:16,101
+Five mistakes you will meet in your first week.
+
+213
+00:07:16,651 --> 00:07:20,768
+The dot is missing at the end of docker build. Docker needs a context.
+
+214
+00:07:21,318 --> 00:07:22,299
+A huge context,
+
+215
+00:07:22,299 --> 00:07:24,720
+because there is no dot dockerignore.
+
+216
+00:07:24,720 --> 00:07:25,897
+The build is slow,
+
+217
+00:07:25,897 --> 00:07:28,252
+and secrets can leak into the image.
+
+218
+00:07:28,802 --> 00:07:30,441
+Copying everything first,
+
+219
+00:07:30,441 --> 00:07:31,490
+then installing.
+
+220
+00:07:31,490 --> 00:07:34,112
+Every small change rebuilds every layer.
+
+221
+00:07:34,112 --> 00:07:35,948
+Put what changes often last.
+
+222
+00:07:36,498 --> 00:07:41,640
+Forgetting -p. The container runs, but nobody can reach it. EXPOSE is only a note.
+
+223
+00:07:42,190 --> 00:07:46,947
+Keeping data in the container. Use a volume, or you lose it with the container.
+
+224
+00:07:48,497 --> 00:07:50,268
+Your turn, on your own machine.
+
+225
+00:07:50,818 --> 00:07:56,023
+One: write a Dockerfile with from and copy, for any war file. Build it, and give it a tag.
+
+226
+00:07:56,573 --> 00:07:58,813
+Two: run it with -p. Check it with curl.
+
+227
+00:07:59,363 --> 00:08:04,120
+Three: add a dot dockerignore. Compare the context size before and after.
+
+228
+00:08:04,670 --> 00:08:08,105
+Four: run a local registry. Tag your image, and push it.
+
+229
+00:08:08,655 --> 00:08:13,818
+Five: create a volume and a network. Prove the data survives, and the name resolves.
+
+230
+00:08:14,368 --> 00:08:16,096
+Pause the video, and do it now.
+
+231
+00:08:31,646 --> 00:08:32,521
+Quick check.
+
+232
+00:08:33,071 --> 00:08:34,372
+What does EXPOSE do?
+
+233
+00:08:34,922 --> 00:08:38,527
+Why put the lines that change often near the bottom of a Dockerfile?
+
+234
+00:08:39,077 --> 00:08:41,445
+What does dot dockerignore protect you from?
+
+235
+00:08:41,995 --> 00:08:45,195
+How does one container reach another on a user network?
+
+236
+00:08:45,745 --> 00:08:50,353
+Objectives covered: MC22, objectives 3, 4, and 5.
+
+237
+00:08:50,903 --> 00:08:52,973
+Pause the video, and answer out loud.
+
+238
+00:09:03,523 --> 00:09:09,325
+Next: smaller and safer images. Multi stage builds, non root, secrets, and scanning.
+
+239
+00:09:09,875 --> 00:09:13,203
+If this helped, like, share and subscribe, so you do not miss it.
