@@ -1,0 +1,987 @@
+1
+00:00:00,500 --> 00:00:04,468
+It works on my machine. Four words, and every developer has said them.
+
+2
+00:00:05,018 --> 00:00:06,741
+The app ran on the laptop.
+
+3
+00:00:06,741 --> 00:00:08,332
+It failed on the server.
+
+4
+00:00:08,332 --> 00:00:09,724
+Another Java version,
+
+5
+00:00:09,724 --> 00:00:10,784
+another library,
+
+6
+00:00:10,784 --> 00:00:11,845
+another setting.
+
+7
+00:00:12,395 --> 00:00:14,054
+Docker ends that argument.
+
+8
+00:00:14,054 --> 00:00:15,139
+You pack the app,
+
+9
+00:00:15,139 --> 00:00:16,671
+and everything it needs,
+
+10
+00:00:16,671 --> 00:00:17,628
+into one image.
+
+11
+00:00:17,628 --> 00:00:19,479
+And that image runs the same,
+
+12
+00:00:19,479 --> 00:00:20,181
+everywhere.
+
+13
+00:00:20,731 --> 00:00:22,800
+Today you learn what an image is,
+
+14
+00:00:22,800 --> 00:00:24,054
+what a container is,
+
+15
+00:00:24,054 --> 00:00:26,875
+and why a container is not a virtual machine.
+
+16
+00:00:27,425 --> 00:00:31,415
+And you do it for real. A real Docker engine, and a real terminal.
+
+17
+00:00:32,965 --> 00:00:34,394
+Here is what to expect.
+
+18
+00:00:34,944 --> 00:00:39,232
+One: the Docker domain on one page. 8 objectives, 4 lessons.
+
+19
+00:00:39,782 --> 00:00:43,729
+Two: the three words that matter. Image, container, and registry.
+
+20
+00:00:44,279 --> 00:00:47,820
+Three: layers, and isolation. What a container really is.
+
+21
+00:00:48,370 --> 00:00:49,531
+Four: a live demo.
+
+22
+00:00:49,531 --> 00:00:50,627
+We pull an image,
+
+23
+00:00:50,627 --> 00:00:51,659
+run a container,
+
+24
+00:00:51,659 --> 00:00:52,626
+look inside it,
+
+25
+00:00:52,626 --> 00:00:53,335
+measure it,
+
+26
+00:00:53,335 --> 00:00:54,173
+and clean up.
+
+27
+00:00:54,723 --> 00:00:56,750
+Then the beginner mistakes, and your turn.
+
+28
+00:00:58,300 --> 00:01:02,225
+The Docker domain, on one page. 8 objectives, 4 lessons.
+
+29
+00:01:02,775 --> 00:01:03,246
+Today,
+
+30
+00:01:03,246 --> 00:01:04,738
+lesson 184: images,
+
+31
+00:01:04,738 --> 00:01:05,602
+containers,
+
+32
+00:01:05,602 --> 00:01:06,151
+layers,
+
+33
+00:01:06,151 --> 00:01:07,251
+and isolation.
+
+34
+00:01:07,251 --> 00:01:10,391
+Then how to run and inspect a container.
+
+35
+00:01:10,941 --> 00:01:14,519
+Lesson one eighty five: a Dockerfile for Cloud Cart.
+
+36
+00:01:14,519 --> 00:01:15,138
+Build it,
+
+37
+00:01:15,138 --> 00:01:15,619
+tag it,
+
+38
+00:01:15,619 --> 00:01:16,101
+run it,
+
+39
+00:01:16,101 --> 00:01:16,927
+and push it.
+
+40
+00:01:16,927 --> 00:01:17,683
+Then ports,
+
+41
+00:01:17,683 --> 00:01:18,371
+variables,
+
+42
+00:01:18,371 --> 00:01:19,816
+volumes and networks.
+
+43
+00:01:20,366 --> 00:01:23,228
+Lesson one eighty six: smaller and safer.
+
+44
+00:01:23,228 --> 00:01:24,554
+Multi stage builds,
+
+45
+00:01:24,554 --> 00:01:25,671
+a non root user,
+
+46
+00:01:25,671 --> 00:01:26,229
+secrets,
+
+47
+00:01:26,229 --> 00:01:27,555
+and image scanning.
+
+48
+00:01:28,105 --> 00:01:31,711
+Lesson one eighty seven: when things break, and the mastery lab.
+
+49
+00:01:33,261 --> 00:01:36,632
+Three words. Learn them well, and the rest of Docker is easy.
+
+50
+00:01:37,182 --> 00:01:38,657
+An image is a package.
+
+51
+00:01:38,657 --> 00:01:39,193
+The app,
+
+52
+00:01:39,193 --> 00:01:39,998
+its runtime,
+
+53
+00:01:39,998 --> 00:01:42,076
+its libraries and its settings,
+
+54
+00:01:42,076 --> 00:01:43,149
+frozen together.
+
+55
+00:01:43,149 --> 00:01:44,289
+It never changes,
+
+56
+00:01:44,289 --> 00:01:45,630
+and it does not run.
+
+57
+00:01:46,180 --> 00:01:47,692
+A container is an image,
+
+58
+00:01:47,692 --> 00:01:48,196
+running.
+
+59
+00:01:48,196 --> 00:01:49,519
+It is a live process,
+
+60
+00:01:49,519 --> 00:01:51,598
+with its own view of the machine.
+
+61
+00:01:51,598 --> 00:01:54,308
+You can start 10 containers from one image.
+
+62
+00:01:54,858 --> 00:01:56,344
+A registry is a shelf.
+
+63
+00:01:56,344 --> 00:01:57,492
+It stores images,
+
+64
+00:01:57,492 --> 00:01:59,924
+and gives each one a name and a tag.
+
+65
+00:01:59,924 --> 00:02:02,559
+Docker Hub is the biggest public shelf.
+
+66
+00:02:03,109 --> 00:02:06,313
+The name looks like this: repository,
+
+67
+00:02:06,313 --> 00:02:07,005
+a colon,
+
+68
+00:02:07,005 --> 00:02:07,871
+and a tag.
+
+69
+00:02:07,871 --> 00:02:08,391
+nginx,
+
+70
+00:02:08,391 --> 00:02:08,910
+colon,
+
+71
+00:02:08,910 --> 00:02:09,949
+1.27-alpine.
+
+72
+00:02:09,949 --> 00:02:11,941
+The tag is the version.
+
+73
+00:02:12,491 --> 00:02:17,696
+Pull an image from the registry. Run it, and you get a container. That is the whole loop.
+
+74
+00:02:19,246 --> 00:02:22,467
+Why are images small, and fast to download? Layers.
+
+75
+00:02:23,017 --> 00:02:25,114
+An image is a stack of layers.
+
+76
+00:02:25,114 --> 00:02:27,629
+Each layer is a set of file changes.
+
+77
+00:02:27,629 --> 00:02:29,796
+The bottom one is a tiny Linux.
+
+78
+00:02:29,796 --> 00:02:30,984
+Then the runtime.
+
+79
+00:02:30,984 --> 00:02:31,892
+Then the app.
+
+80
+00:02:32,442 --> 00:02:33,746
+Layers are read only,
+
+81
+00:02:33,746 --> 00:02:34,989
+and they are shared.
+
+82
+00:02:34,989 --> 00:02:38,778
+10 images that start from the same base store that base once.
+
+83
+00:02:39,328 --> 00:02:40,769
+When a container starts,
+
+84
+00:02:40,769 --> 00:02:42,810
+Docker adds one thin layer on top,
+
+85
+00:02:42,810 --> 00:02:44,130
+that you can write to.
+
+86
+00:02:44,130 --> 00:02:45,391
+Delete the container,
+
+87
+00:02:45,391 --> 00:02:47,072
+and that layer goes with it.
+
+88
+00:02:47,622 --> 00:02:50,262
+That is why a container should be disposable.
+
+89
+00:02:50,262 --> 00:02:53,019
+Anything you want to keep must live outside it.
+
+90
+00:02:53,019 --> 00:02:55,366
+We will meet volumes in the next lesson.
+
+91
+00:02:56,916 --> 00:03:01,076
+Now the big idea. Is a container a small virtual machine? No.
+
+92
+00:03:01,626 --> 00:03:04,755
+A virtual machine carries a whole operating system,
+
+93
+00:03:04,755 --> 00:03:05,982
+with its own kernel.
+
+94
+00:03:05,982 --> 00:03:06,719
+It is heavy,
+
+95
+00:03:06,719 --> 00:03:08,559
+and it takes minutes to start.
+
+96
+00:03:09,109 --> 00:03:11,688
+A container shares the kernel of the host.
+
+97
+00:03:11,688 --> 00:03:12,978
+It is just a process,
+
+98
+00:03:12,978 --> 00:03:14,820
+that the kernel puts in a box.
+
+99
+00:03:14,820 --> 00:03:16,171
+It starts in a second.
+
+100
+00:03:16,721 --> 00:03:19,018
+Two kernel features build the box.
+
+101
+00:03:19,018 --> 00:03:23,206
+Namespaces decide what the process can see: its own processes,
+
+102
+00:03:23,206 --> 00:03:24,287
+its own network,
+
+103
+00:03:24,287 --> 00:03:25,503
+its own host name,
+
+104
+00:03:25,503 --> 00:03:26,449
+its own files.
+
+105
+00:03:26,999 --> 00:03:31,009
+And cgroups decide how much it can use: memory, and CPU.
+
+106
+00:03:31,559 --> 00:03:34,789
+Hold on to this sentence: a container is a process,
+
+107
+00:03:34,789 --> 00:03:36,055
+with a limited view,
+
+108
+00:03:36,055 --> 00:03:37,448
+and limited resources.
+
+109
+00:03:37,448 --> 00:03:39,538
+We will see it with our own eyes.
+
+110
+00:03:43,088 --> 00:03:44,593
+Everything now is real.
+
+111
+00:03:44,593 --> 00:03:45,968
+A real Docker engine,
+
+112
+00:03:45,968 --> 00:03:47,277
+and a real terminal.
+
+113
+00:03:47,277 --> 00:03:51,008
+We start with the simplest question: is Docker installed,
+
+114
+00:03:51,008 --> 00:03:52,709
+and is the engine running?
+
+115
+00:03:53,259 --> 00:03:54,232
+In the terminal,
+
+116
+00:03:54,232 --> 00:03:55,266
+docker --version.
+
+117
+00:03:55,266 --> 00:03:56,422
+That is the client,
+
+118
+00:03:56,422 --> 00:03:57,943
+the program we type into.
+
+119
+00:03:57,943 --> 00:04:00,680
+Then docker info asks the server: the engine,
+
+120
+00:04:00,680 --> 00:04:01,835
+that does the work.
+
+121
+00:04:02,385 --> 00:04:04,232
+Step one: get an image.
+
+122
+00:04:04,232 --> 00:04:05,356
+We pull nginx,
+
+123
+00:04:05,356 --> 00:04:07,363
+with the tag 1.27-alpine.
+
+124
+00:04:07,363 --> 00:04:09,210
+Docker asks Docker Hub,
+
+125
+00:04:09,210 --> 00:04:11,217
+and downloads the layers.
+
+126
+00:04:11,767 --> 00:04:13,120
+Each line is one layer.
+
+127
+00:04:13,120 --> 00:04:15,002
+Some are downloaded in parallel.
+
+128
+00:04:15,002 --> 00:04:16,590
+When they are all complete,
+
+129
+00:04:16,590 --> 00:04:18,295
+the image is on this machine.
+
+130
+00:04:18,845 --> 00:04:19,154
+Now,
+
+131
+00:04:19,154 --> 00:04:20,235
+docker images.
+
+132
+00:04:20,235 --> 00:04:21,394
+The repository,
+
+133
+00:04:21,394 --> 00:04:22,011
+the tag,
+
+134
+00:04:22,011 --> 00:04:22,938
+an image ID,
+
+135
+00:04:22,938 --> 00:04:23,942
+and the size.
+
+136
+00:04:23,942 --> 00:04:26,413
+Only about 70 megabytes on disk,
+
+137
+00:04:26,413 --> 00:04:28,189
+for a whole web server.
+
+138
+00:04:28,739 --> 00:04:32,302
+And how many layers? We ask the image directly. 8 layers.
+
+139
+00:04:32,852 --> 00:04:34,682
+Step two: run a container.
+
+140
+00:04:34,682 --> 00:04:35,456
+docker run,
+
+141
+00:04:35,456 --> 00:04:36,512
+then the flags.
+
+142
+00:04:36,512 --> 00:04:38,413
+The -d flag means detached,
+
+143
+00:04:38,413 --> 00:04:39,680
+in the background.
+
+144
+00:04:39,680 --> 00:04:41,932
+The --name flag gives it a name.
+
+145
+00:04:41,932 --> 00:04:44,818
+And -p maps a port: 8080 on this machine,
+
+146
+00:04:44,818 --> 00:04:46,719
+to 80 inside the container.
+
+147
+00:04:47,269 --> 00:04:49,000
+A container ID comes back,
+
+148
+00:04:49,000 --> 00:04:50,532
+and the prompt returns.
+
+149
+00:04:50,532 --> 00:04:52,197
+The container is running.
+
+150
+00:04:52,197 --> 00:04:55,461
+docker ps lists the running containers: the name,
+
+151
+00:04:55,461 --> 00:04:56,127
+the image,
+
+152
+00:04:56,127 --> 00:04:57,326
+how long it is up,
+
+153
+00:04:57,326 --> 00:04:58,725
+and the port mapping.
+
+154
+00:04:59,275 --> 00:05:00,827
+Is it really serving?
+
+155
+00:05:00,827 --> 00:05:02,305
+We ask it with curl,
+
+156
+00:05:02,305 --> 00:05:03,266
+on localhost,
+
+157
+00:05:03,266 --> 00:05:04,005
+port 8080.
+
+158
+00:05:04,005 --> 00:05:05,557
+And there it is: 200,
+
+159
+00:05:05,557 --> 00:05:05,927
+okay.
+
+160
+00:05:05,927 --> 00:05:06,887
+A web server,
+
+161
+00:05:06,887 --> 00:05:08,661
+that we never installed.
+
+162
+00:05:09,211 --> 00:05:11,912
+docker logs shows what the container wrote.
+
+163
+00:05:11,912 --> 00:05:15,177
+The last three lines: the worker processes starting,
+
+164
+00:05:15,177 --> 00:05:16,182
+and our request,
+
+165
+00:05:16,182 --> 00:05:16,998
+with the 200.
+
+166
+00:05:17,548 --> 00:05:23,905
+Step three: look inside. docker exec runs a command inside a running container. We run ps.
+
+167
+00:05:24,455 --> 00:05:29,426
+Inside, the container sees 4 processes. The web server is process number 1.
+
+168
+00:05:29,976 --> 00:05:31,070
+Now the surprise.
+
+169
+00:05:31,070 --> 00:05:31,843
+On the host,
+
+170
+00:05:31,843 --> 00:05:33,710
+we look for the same process.
+
+171
+00:05:33,710 --> 00:05:34,418
+It is here.
+
+172
+00:05:34,418 --> 00:05:35,255
+Same program,
+
+173
+00:05:35,255 --> 00:05:36,735
+but a different number.
+
+174
+00:05:36,735 --> 00:05:39,825
+The container is just a process on this machine,
+
+175
+00:05:39,825 --> 00:05:40,984
+with its own view.
+
+176
+00:05:41,534 --> 00:05:42,907
+Its own view of files,
+
+177
+00:05:42,907 --> 00:05:43,156
+too.
+
+178
+00:05:43,156 --> 00:05:45,527
+We create a file inside the container.
+
+179
+00:05:45,527 --> 00:05:47,024
+Then we list the folder.
+
+180
+00:05:47,024 --> 00:05:48,147
+The file is there.
+
+181
+00:05:48,697 --> 00:05:50,832
+Now we start a second container,
+
+182
+00:05:50,832 --> 00:05:52,166
+from the same image,
+
+183
+00:05:52,166 --> 00:05:53,834
+and list the same folder.
+
+184
+00:05:53,834 --> 00:05:54,368
+Nothing.
+
+185
+00:05:54,368 --> 00:05:57,503
+Each container has its own thin writable layer.
+
+186
+00:05:57,503 --> 00:06:00,772
+The --rm flag removes the container when it ends.
+
+187
+00:06:01,322 --> 00:06:02,902
+Step four: measure it.
+
+188
+00:06:02,902 --> 00:06:06,709
+docker stats shows what the container uses right now.
+
+189
+00:06:06,709 --> 00:06:07,211
+Memory,
+
+190
+00:06:07,211 --> 00:06:07,499
+CPU,
+
+191
+00:06:07,499 --> 00:06:09,510
+and the number of processes.
+
+192
+00:06:09,510 --> 00:06:10,372
+3 megabytes.
+
+193
+00:06:10,372 --> 00:06:11,305
+A web server,
+
+194
+00:06:11,305 --> 00:06:12,095
+that small.
+
+195
+00:06:12,645 --> 00:06:14,793
+Limits are set when we start it.
+
+196
+00:06:14,793 --> 00:06:18,684
+This second container gets at most 64 megabytes of memory.
+
+197
+00:06:18,684 --> 00:06:20,362
+Look at the limit column,
+
+198
+00:06:20,362 --> 00:06:20,630
+now.
+
+199
+00:06:20,630 --> 00:06:21,503
+64 megabytes,
+
+200
+00:06:21,503 --> 00:06:24,187
+against the whole machine for the first.
+
+201
+00:06:24,737 --> 00:06:27,129
+And docker inspect gives the details.
+
+202
+00:06:27,129 --> 00:06:28,163
+The state first.
+
+203
+00:06:28,163 --> 00:06:29,714
+And then the IP address,
+
+204
+00:06:29,714 --> 00:06:31,137
+on the Docker network.
+
+205
+00:06:31,687 --> 00:06:32,029
+Last,
+
+206
+00:06:32,029 --> 00:06:32,850
+the cleanup.
+
+207
+00:06:32,850 --> 00:06:35,107
+docker stop stops the containers.
+
+208
+00:06:35,107 --> 00:06:36,612
+They are not gone yet.
+
+209
+00:06:36,612 --> 00:06:37,296
+docker ps,
+
+210
+00:06:37,296 --> 00:06:38,458
+with the -a flag,
+
+211
+00:06:38,458 --> 00:06:40,305
+still lists them as exited.
+
+212
+00:06:40,855 --> 00:06:42,511
+docker rm removes them.
+
+213
+00:06:42,511 --> 00:06:44,094
+Now the list is empty.
+
+214
+00:06:44,094 --> 00:06:45,246
+The image stays,
+
+215
+00:06:45,246 --> 00:06:47,405
+ready to start new containers.
+
+216
+00:06:47,955 --> 00:06:49,104
+We pulled an image.
+
+217
+00:06:49,104 --> 00:06:50,253
+We ran a container.
+
+218
+00:06:50,253 --> 00:06:51,281
+We looked inside,
+
+219
+00:06:51,281 --> 00:06:52,188
+we measured it,
+
+220
+00:06:52,188 --> 00:06:53,276
+and we cleaned up.
+
+221
+00:06:53,276 --> 00:06:55,272
+That is the first half of Docker.
+
+222
+00:06:56,822 --> 00:06:59,190
+Five mistakes you will meet in your first week.
+
+223
+00:06:59,740 --> 00:07:02,147
+Confusing the image and the container.
+
+224
+00:07:02,147 --> 00:07:03,730
+The image is the package.
+
+225
+00:07:03,730 --> 00:07:05,884
+The container is the running copy.
+
+226
+00:07:06,434 --> 00:07:12,173
+Saving data inside a container. Delete it, and the data is gone. Keep data in a volume.
+
+227
+00:07:12,723 --> 00:07:17,352
+Using the tag latest. It moves, so you do not know what you run. Pin a version.
+
+228
+00:07:17,902 --> 00:07:24,323
+Leaving old containers behind. They pile up. Use docker rm, or the --rm flag, to clean up.
+
+229
+00:07:24,873 --> 00:07:28,034
+Thinking a container is a safe virtual machine.
+
+230
+00:07:28,034 --> 00:07:29,783
+It shares the host kernel.
+
+231
+00:07:29,783 --> 00:07:31,935
+We will harden it in lesson 186.
+
+232
+00:07:33,485 --> 00:07:35,256
+Your turn, on your own machine.
+
+233
+00:07:35,806 --> 00:07:39,902
+One: pull nginx, with the tag 1.27-alpine.
+
+234
+00:07:40,452 --> 00:07:43,609
+Two: run it, with a name, and a port. Check it with curl.
+
+235
+00:07:44,159 --> 00:07:49,855
+Three: use docker exec, to run ps inside. Then find the same process on the host.
+
+236
+00:07:50,405 --> 00:07:55,482
+Four: start a second container, with a memory limit. Check the limit with docker stats.
+
+237
+00:07:56,032 --> 00:07:58,422
+Five: stop it, remove it, and clean up.
+
+238
+00:07:58,972 --> 00:08:00,700
+Pause the video, and do it now.
+
+239
+00:08:16,250 --> 00:08:17,125
+Quick check.
+
+240
+00:08:17,675 --> 00:08:20,043
+Image or container: which one is running?
+
+241
+00:08:20,593 --> 00:08:23,707
+Why do 10 images share one base layer on disk?
+
+242
+00:08:24,257 --> 00:08:26,156
+Is a container a virtual machine?
+
+243
+00:08:26,706 --> 00:08:30,610
+You wrote a file inside a container, and removed it. Where is the file?
+
+244
+00:08:31,160 --> 00:08:35,107
+Objectives covered: MC22, objectives 1 and 2.
+
+245
+00:08:35,657 --> 00:08:37,726
+Pause the video, and answer out loud.
+
+246
+00:08:48,276 --> 00:08:52,052
+Next: a Dockerfile for Cloud Cart. We build our own image.
+
+247
+00:08:52,602 --> 00:08:55,930
+If this helped, like, share and subscribe, so you do not miss it.

@@ -1,0 +1,28 @@
+Lesson 184 of the DevOps Engineering Bootcamp, the first lesson of the Docker domain. You learn what an image is, what a container is, what a registry does, why images are built from layers, and why a container is not a virtual machine. Then a real Docker engine proves each idea: we pull an image from Docker Hub, run a container, look inside it, find the same process on the host, measure it, set a memory limit, and clean up.
+
+Chapters
+0:00 It works on my machine
+0:32 What to expect
+0:57 The Docker domain
+1:32 Image, container, registry
+2:18 Layers
+2:56 Isolation: not a virtual machine
+3:40 Live: pull, run, inspect, measure
+6:56 Beginner mistakes
+7:33 Your turn
+8:15 Quick check
+
+Objectives covered: MC22-O01 (explain images, containers, registries, layers and isolation) and MC22-O02 (run and inspect containers, logs, processes and resource use).
+
+Commands used: docker pull, docker images, docker run -d --name -p, docker ps, docker logs, docker exec, docker stats, docker inspect, docker stop, docker rm.
+
+Honest notes: the terminal part is a real recording of a real Docker engine pulling a real image from Docker Hub (nginx 1.27-alpine). The explanation screens (the three words, layers, isolation) are labelled illustrations, not captures. The narration is synthetic speech.
+
+Next: Docker for Cloud Cart: write a Dockerfile, build, tag, run and push an image, then ports, variables, volumes and networks (Lesson 185).
+
+If this helped, like, share and subscribe to DevOps Simplified so you do not miss the next lesson.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#devops #docker #containers #devopsbootcamp #linux
