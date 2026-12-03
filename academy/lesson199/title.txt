@@ -1,0 +1,1 @@
+AWS Account Security and VPC Design: Root MFA, Public and Private Subnets, NAT Gateway | Lesson 199

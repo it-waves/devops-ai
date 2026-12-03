@@ -1,0 +1,24 @@
+Secure the account first, then design the network the way cloud engineers do. Learn why the root user needs MFA and should never be used daily, how to check security recommendations in the real IAM dashboard, and how to build a VPC with public and private subnets, route tables, an internet gateway, a NAT gateway (and why it is a cost risk), VPC endpoints, and security groups that chain from layer to layer. You see the real IAM dashboard, subnets, and the VPC wizard. Nothing is created.
+
+This is lesson 199 of the DevOps Engineering Bootcamp, the first lesson of the AWS Cloud Engineering domain (objectives 1 and 2).
+
+Chapters
+0:00 Who gets in, what can reach what
+0:26 What to expect
+0:54 Account security
+1:31 Live: the IAM dashboard
+2:03 Designing the network
+2:42 Live: subnets
+3:01 Live: the VPC wizard and NAT cost
+3:54 Security groups that chain
+4:20 Beginner mistakes
+4:45 Summary
+
+Real AWS pages are shown with account details hidden. Nothing is created in this lesson.
+
+Next: Lesson 200, launching and managing servers, and storage.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#aws #vpc #iam #cloudsecurity #devops #devopsbootcamp

@@ -1,0 +1,527 @@
+1
+00:00:00,500 --> 00:00:03,499
+Two things decide whether a cloud account is safe.
+
+2
+00:00:03,499 --> 00:00:04,398
+Who can get in.
+
+3
+00:00:04,398 --> 00:00:05,838
+And what can reach what,
+
+4
+00:00:05,838 --> 00:00:06,857
+once they are in.
+
+5
+00:00:07,407 --> 00:00:09,782
+A stolen password with no second step.
+
+6
+00:00:09,782 --> 00:00:13,781
+A database sitting on a network that the whole internet can see.
+
+7
+00:00:13,781 --> 00:00:14,781
+Both are common,
+
+8
+00:00:14,781 --> 00:00:16,218
+and both are avoidable.
+
+9
+00:00:16,768 --> 00:00:20,691
+This is the first lesson of the AWS cloud engineering domain.
+
+10
+00:00:20,691 --> 00:00:22,106
+We secure the account,
+
+11
+00:00:22,106 --> 00:00:25,451
+and then we design the network the way engineers do.
+
+12
+00:00:27,001 --> 00:00:30,798
+Here is what to expect. Objectives one and two of the domain.
+
+13
+00:00:31,348 --> 00:00:32,885
+One: account security.
+
+14
+00:00:32,885 --> 00:00:33,863
+The root user,
+
+15
+00:00:33,863 --> 00:00:34,282
+MFA,
+
+16
+00:00:34,282 --> 00:00:37,077
+an admin role instead of daily root use,
+
+17
+00:00:37,077 --> 00:00:38,474
+and cost safeguards.
+
+18
+00:00:39,024 --> 00:00:40,748
+Two: the engineered network.
+
+19
+00:00:40,748 --> 00:00:42,410
+Public and private subnets,
+
+20
+00:00:42,410 --> 00:00:43,210
+route tables,
+
+21
+00:00:43,210 --> 00:00:44,503
+the internet gateway,
+
+22
+00:00:44,503 --> 00:00:45,488
+the NAT gateway,
+
+23
+00:00:45,488 --> 00:00:48,197
+and security groups that talk to each other.
+
+24
+00:00:48,747 --> 00:00:53,824
+We use the real console. We only look, so nothing is created, and nothing costs money.
+
+25
+00:00:55,374 --> 00:00:57,280
+Start with the account itself.
+
+26
+00:00:57,280 --> 00:00:58,805
+The very first identity,
+
+27
+00:00:58,805 --> 00:00:59,695
+the root user,
+
+28
+00:00:59,695 --> 00:01:00,839
+can do everything,
+
+29
+00:01:00,839 --> 00:01:02,745
+including closing the account.
+
+30
+00:01:02,745 --> 00:01:04,270
+So the rules are strict.
+
+31
+00:01:04,820 --> 00:01:09,577
+Rule one. Turn on MFA for the root user. A password alone is not enough.
+
+32
+00:01:10,127 --> 00:01:10,710
+Rule two.
+
+33
+00:01:10,710 --> 00:01:12,651
+Never use root for daily work.
+
+34
+00:01:12,651 --> 00:01:15,110
+Create an admin identity for yourself,
+
+35
+00:01:15,110 --> 00:01:15,951
+and use that.
+
+36
+00:01:16,501 --> 00:01:17,240
+Rule three.
+
+37
+00:01:17,240 --> 00:01:20,397
+No long-term access keys if you can avoid them.
+
+38
+00:01:20,397 --> 00:01:24,629
+Roles and temporary credentials cannot sit forgotten in a file.
+
+39
+00:01:25,179 --> 00:01:30,214
+Rule four. Cost safeguards. A budget, and a habit of cleanup, from the last lesson.
+
+40
+00:01:31,764 --> 00:01:35,177
+Here is the IAM dashboard, the place to check all of this.
+
+41
+00:01:35,727 --> 00:01:40,847
+At the top, security recommendations. Root user has MFA. Green, good.
+
+42
+00:01:41,397 --> 00:01:44,128
+Next, this user has MFA too. Green.
+
+43
+00:01:44,678 --> 00:01:45,811
+And one warning.
+
+44
+00:01:45,811 --> 00:01:48,643
+Access keys unused for more than a year.
+
+45
+00:01:48,643 --> 00:01:51,264
+Unused keys are risk with no benefit.
+
+46
+00:01:51,264 --> 00:01:53,105
+Deactivate or delete them.
+
+47
+00:01:53,655 --> 00:01:54,078
+Below,
+
+48
+00:01:54,078 --> 00:01:55,911
+a count of your resources.
+
+49
+00:01:55,911 --> 00:01:56,334
+Users,
+
+50
+00:01:56,334 --> 00:01:56,757
+roles,
+
+51
+00:01:56,757 --> 00:01:57,391
+policies.
+
+52
+00:01:57,391 --> 00:02:00,141
+Fewer users with long-term credentials,
+
+53
+00:02:00,141 --> 00:02:00,916
+more roles,
+
+54
+00:02:00,916 --> 00:02:02,679
+is the direction to move.
+
+55
+00:02:04,229 --> 00:02:09,690
+Now the network. In the last lesson we saw what a VPC is. Today we design one.
+
+56
+00:02:10,240 --> 00:02:11,490
+The idea is layers.
+
+57
+00:02:11,490 --> 00:02:15,109
+A public subnet holds only what must face the internet,
+
+58
+00:02:15,109 --> 00:02:16,491
+like a load balancer.
+
+59
+00:02:17,041 --> 00:02:19,270
+A private subnet holds what must not,
+
+60
+00:02:19,270 --> 00:02:21,921
+like your application servers and databases.
+
+61
+00:02:21,921 --> 00:02:24,572
+There is no route from the internet to them.
+
+62
+00:02:25,122 --> 00:02:26,952
+Two things make the difference.
+
+63
+00:02:26,952 --> 00:02:27,897
+The route table.
+
+64
+00:02:27,897 --> 00:02:30,968
+A public subnet has a route to the internet gateway.
+
+65
+00:02:30,968 --> 00:02:32,503
+A private subnet does not.
+
+66
+00:02:33,053 --> 00:02:34,243
+And the NAT gateway.
+
+67
+00:02:34,243 --> 00:02:35,850
+It sits in a public subnet,
+
+68
+00:02:35,850 --> 00:02:37,933
+and lets private servers reach out,
+
+69
+00:02:37,933 --> 00:02:39,361
+for updates for example,
+
+70
+00:02:39,361 --> 00:02:40,968
+while nothing can reach in.
+
+71
+00:02:42,518 --> 00:02:45,889
+Let us look at a real account. This is the subnets page.
+
+72
+00:02:46,439 --> 00:02:47,234
+Six subnets,
+
+73
+00:02:47,234 --> 00:02:48,890
+all in the default VPC.
+
+74
+00:02:48,890 --> 00:02:52,999
+The default network gives every subnet a path to the internet.
+
+75
+00:02:52,999 --> 00:02:55,185
+That is convenient to learn with.
+
+76
+00:02:55,735 --> 00:03:00,130
+But for a real application, you build your own, with public and private layers.
+
+77
+00:03:01,680 --> 00:03:07,909
+And here is how. In the VPC console, press Create VPC, and choose VPC and more.
+
+78
+00:03:08,459 --> 00:03:11,023
+The preview draws the design for you.
+
+79
+00:03:11,023 --> 00:03:11,578
+A VPC,
+
+80
+00:03:11,578 --> 00:03:12,894
+two public subnets,
+
+81
+00:03:12,894 --> 00:03:14,280
+two private subnets,
+
+82
+00:03:14,280 --> 00:03:16,706
+spread over two availability zones,
+
+83
+00:03:16,706 --> 00:03:18,507
+and route tables to match.
+
+84
+00:03:19,057 --> 00:03:19,923
+Scroll down.
+
+85
+00:03:19,923 --> 00:03:22,160
+Here is the NAT gateway choice.
+
+86
+00:03:22,160 --> 00:03:22,521
+None,
+
+87
+00:03:22,521 --> 00:03:23,171
+regional,
+
+88
+00:03:23,171 --> 00:03:23,820
+or zonal.
+
+89
+00:03:23,820 --> 00:03:27,356
+And it says it plainly: additional charges apply.
+
+90
+00:03:27,906 --> 00:03:30,786
+A NAT gateway is billed for every hour it exists,
+
+91
+00:03:30,786 --> 00:03:32,961
+plus the data that passes through it.
+
+92
+00:03:32,961 --> 00:03:35,723
+It is the classic surprise on a learner's bill.
+
+93
+00:03:35,723 --> 00:03:37,780
+So create it only when you need it,
+
+94
+00:03:37,780 --> 00:03:39,661
+and delete it when you are done.
+
+95
+00:03:40,211 --> 00:03:40,944
+Just below,
+
+96
+00:03:40,944 --> 00:03:42,010
+VPC endpoints.
+
+97
+00:03:42,010 --> 00:03:45,741
+An endpoint lets private servers reach S3 directly,
+
+98
+00:03:45,741 --> 00:03:47,340
+without the NAT gateway,
+
+99
+00:03:47,340 --> 00:03:50,271
+so it can cut cost and keep traffic private.
+
+100
+00:03:50,271 --> 00:03:52,337
+We do not create anything here.
+
+101
+00:03:52,337 --> 00:03:53,203
+We only look.
+
+102
+00:03:54,753 --> 00:03:59,254
+One more piece. Security groups. In a real design they refer to each other.
+
+103
+00:03:59,804 --> 00:04:03,303
+The load balancer group accepts web traffic from the internet.
+
+104
+00:04:03,853 --> 00:04:08,151
+The application group accepts traffic only from the load balancer group.
+
+105
+00:04:08,151 --> 00:04:09,464
+Not from the internet.
+
+106
+00:04:10,014 --> 00:04:14,249
+And the database group accepts traffic only from the application group.
+
+107
+00:04:14,249 --> 00:04:16,755
+Each layer trusts only the layer above it.
+
+108
+00:04:17,305 --> 00:04:19,652
+That is how a breach in one place stays small.
+
+109
+00:04:21,202 --> 00:04:23,271
+Five beginner mistakes, in this lesson.
+
+110
+00:04:23,821 --> 00:04:28,664
+Using the root user for daily work. Use an admin identity, with MFA.
+
+111
+00:04:29,214 --> 00:04:32,286
+Leaving old access keys. Delete what is unused.
+
+112
+00:04:32,836 --> 00:04:36,079
+Putting a database in a public subnet. Keep it private.
+
+113
+00:04:36,629 --> 00:04:39,679
+Leaving a NAT gateway running. It bills by the hour.
+
+114
+00:04:40,229 --> 00:04:44,624
+Opening a security group to everyone. Allow the layer above, nothing more.
+
+115
+00:04:46,174 --> 00:04:46,722
+Summary.
+
+116
+00:04:46,722 --> 00:04:48,366
+Protect root with MFA,
+
+117
+00:04:48,366 --> 00:04:50,010
+and do not use it daily.
+
+118
+00:04:50,010 --> 00:04:52,202
+Use roles and an admin identity,
+
+119
+00:04:52,202 --> 00:04:53,778
+and delete unused keys.
+
+120
+00:04:53,778 --> 00:04:56,038
+Build public and private subnets.
+
+121
+00:04:56,038 --> 00:04:58,642
+Route tables decide public or private.
+
+122
+00:04:58,642 --> 00:05:01,930
+The NAT gateway gives private servers a way out,
+
+123
+00:05:01,930 --> 00:05:02,820
+and it costs.
+
+124
+00:05:02,820 --> 00:05:05,971
+And security groups chain from layer to layer.
+
+125
+00:05:06,521 --> 00:05:07,396
+Quick check.
+
+126
+00:05:07,946 --> 00:05:10,079
+Why not use the root user for daily work?
+
+127
+00:05:10,629 --> 00:05:12,144
+What makes a subnet private?
+
+128
+00:05:12,694 --> 00:05:14,699
+Why is a NAT gateway a cost risk?
+
+129
+00:05:15,249 --> 00:05:19,324
+Objectives covered: MC26, objectives one and two.
+
+130
+00:05:19,874 --> 00:05:21,943
+Pause the video, and answer out loud.
+
+131
+00:05:32,493 --> 00:05:36,845
+Next: lesson 200. Launching and managing servers, and storage.
+
+132
+00:05:37,395 --> 00:05:40,766
+If this helped, like, share, and subscribe, so you do not miss it.
