@@ -1,0 +1,4 @@
+FROM tomcat@sha256:c6c2358e5c94d163923d3e69df5b8f4605cd2a714fc50c36b6206c6994b41820
+RUN rm -rf /usr/local/tomcat/webapps/* && chown 1000:1000 /usr/local/tomcat/webapps
+COPY --chown=1000:1000 cloudcart.war /usr/local/tomcat/webapps/ROOT.war
+USER 1000

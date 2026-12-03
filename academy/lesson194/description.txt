@@ -1,0 +1,18 @@
+Lesson 194 of the DevOps Engineering Bootcamp: stop unsafe images before they ship, promote the exact image that passed, and clean up your registry. You build a real CI gate (deny list, no root, pinned base), watch it block an image, fix it, promote it from dev to release by digest without rebuilding, then delete old images and garbage-collect the layers.
+
+Chapters
+0:00 Gate, promote, clean up
+0:19 What to expect
+0:50 The three-check gate
+1:35 Promote by digest
+2:17 Retention and access
+3:07 Live: gate, promote, clean up
+8:07 Beginner mistakes
+8:34 Summary
+
+Covers MC24 objectives 6 and 7. The access-control section is an illustration; everything in the live part is a real registry and a real Docker engine.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#docker #devops #devopsbootcamp #containersecurity

@@ -1,0 +1,667 @@
+1
+00:00:00,500 --> 00:00:03,551
+Your pipeline builds an image. Is it safe to ship?
+
+2
+00:00:04,101 --> 00:00:07,045
+Today you build a gate that decides, automatically.
+
+3
+00:00:07,595 --> 00:00:12,309
+Then you promote the exact same image from dev to release, without building it again.
+
+4
+00:00:12,859 --> 00:00:16,294
+And you clean up the registry, so old images do not pile up.
+
+5
+00:00:16,844 --> 00:00:18,337
+Gate. Promote. Clean up.
+
+6
+00:00:19,887 --> 00:00:21,337
+Here is what to expect.
+
+7
+00:00:21,337 --> 00:00:25,562
+This lesson covers objectives six and seven of the registry domain.
+
+8
+00:00:26,112 --> 00:00:31,125
+Six: the gate. Three checks that stop an unsafe image before it reaches a release.
+
+9
+00:00:31,675 --> 00:00:32,834
+Seven: promotion,
+
+10
+00:00:32,834 --> 00:00:33,515
+retention,
+
+11
+00:00:33,515 --> 00:00:34,265
+and access.
+
+12
+00:00:34,265 --> 00:00:36,173
+Move an image by its digest,
+
+13
+00:00:36,173 --> 00:00:38,285
+delete what you no longer need,
+
+14
+00:00:38,285 --> 00:00:41,488
+and give each person only the access they need.
+
+15
+00:00:42,038 --> 00:00:42,699
+Then live.
+
+16
+00:00:42,699 --> 00:00:45,340
+You run a gate that blocks a real image,
+
+17
+00:00:45,340 --> 00:00:45,802
+fix it,
+
+18
+00:00:45,802 --> 00:00:46,528
+promote it,
+
+19
+00:00:46,528 --> 00:00:48,113
+run it as a normal user,
+
+20
+00:00:48,113 --> 00:00:48,972
+and clean up.
+
+21
+00:00:50,522 --> 00:00:54,503
+A gate is a rule that runs in the pipeline and says yes or no.
+
+22
+00:00:54,503 --> 00:00:55,787
+If the answer is no,
+
+23
+00:00:55,787 --> 00:00:57,199
+nothing moves forward.
+
+24
+00:00:57,749 --> 00:00:59,264
+Our gate makes three checks.
+
+25
+00:00:59,814 --> 00:01:01,064
+One: the deny list.
+
+26
+00:01:01,064 --> 00:01:03,565
+The SBOM lists every package inside.
+
+27
+00:01:03,565 --> 00:01:06,987
+If any of them is on our list of packages we refuse,
+
+28
+00:01:06,987 --> 00:01:08,369
+the image is blocked.
+
+29
+00:01:08,919 --> 00:01:09,790
+Two: no root.
+
+30
+00:01:09,790 --> 00:01:14,683
+A container that runs as root is a bigger problem if an attacker gets in.
+
+31
+00:01:14,683 --> 00:01:16,961
+The image must name a normal user.
+
+32
+00:01:17,511 --> 00:01:18,914
+Three: a pinned base.
+
+33
+00:01:18,914 --> 00:01:22,321
+The Dockerfile must name its base image by digest,
+
+34
+00:01:22,321 --> 00:01:24,125
+not by a tag that can move.
+
+35
+00:01:24,675 --> 00:01:28,920
+Any failed check blocks the image. All three pass, and it is allowed through.
+
+36
+00:01:29,470 --> 00:01:34,483
+The gate is a script, so it runs the same way on every build, and nobody can forget it.
+
+37
+00:01:36,033 --> 00:01:37,001
+Now promotion.
+
+38
+00:01:37,001 --> 00:01:40,182
+Most teams have more than one repository: dev,
+
+39
+00:01:40,182 --> 00:01:41,357
+for fresh builds,
+
+40
+00:01:41,357 --> 00:01:42,187
+and release,
+
+41
+00:01:42,187 --> 00:01:43,777
+for images that passed.
+
+42
+00:01:44,327 --> 00:01:46,959
+The wrong way is to build again for release.
+
+43
+00:01:46,959 --> 00:01:48,575
+A new build is a new image,
+
+44
+00:01:48,575 --> 00:01:49,831
+and nobody tested it.
+
+45
+00:01:50,381 --> 00:01:52,115
+The right way is to promote.
+
+46
+00:01:52,115 --> 00:01:54,035
+You copy the image that passed,
+
+47
+00:01:54,035 --> 00:01:54,902
+by its digest,
+
+48
+00:01:54,902 --> 00:01:56,141
+from dev to release.
+
+49
+00:01:56,691 --> 00:01:58,721
+The copy keeps the same digest,
+
+50
+00:01:58,721 --> 00:01:59,769
+the same S bomb,
+
+51
+00:01:59,769 --> 00:02:01,472
+and the same build record.
+
+52
+00:02:01,472 --> 00:02:03,175
+It is the very same image,
+
+53
+00:02:03,175 --> 00:02:04,158
+in a new place.
+
+54
+00:02:04,708 --> 00:02:07,307
+That makes a release reference immutable.
+
+55
+00:02:07,307 --> 00:02:08,766
+A digest never changes,
+
+56
+00:02:08,766 --> 00:02:11,556
+so what you tested is exactly what you ship.
+
+57
+00:02:12,106 --> 00:02:16,308
+Servers pull the release image by digest. Nothing can move under them.
+
+58
+00:02:17,858 --> 00:02:21,890
+Registries grow. Every build adds layers, and disk is not free.
+
+59
+00:02:22,440 --> 00:02:24,181
+So you set a retention rule.
+
+60
+00:02:24,181 --> 00:02:26,855
+For example: keep the last five dev images,
+
+61
+00:02:26,855 --> 00:02:28,285
+and keep every release.
+
+62
+00:02:28,835 --> 00:02:30,386
+Deleting has two steps.
+
+63
+00:02:30,386 --> 00:02:30,791
+First,
+
+64
+00:02:30,791 --> 00:02:32,949
+delete the tag and its manifest.
+
+65
+00:02:32,949 --> 00:02:33,421
+Second,
+
+66
+00:02:33,421 --> 00:02:34,972
+run garbage collection,
+
+67
+00:02:34,972 --> 00:02:38,478
+which removes the layers that nothing uses any more.
+
+68
+00:02:39,028 --> 00:02:44,724
+Layers are shared. A layer used by an image you keep stays. Only the unused ones go.
+
+69
+00:02:45,274 --> 00:02:45,594
+Last,
+
+70
+00:02:45,594 --> 00:02:46,042
+access.
+
+71
+00:02:46,042 --> 00:02:49,370
+People and machines should have only what they need.
+
+72
+00:02:49,370 --> 00:02:51,226
+The pipeline may push to dev.
+
+73
+00:02:51,226 --> 00:02:53,530
+A promotion job may push to release.
+
+74
+00:02:53,530 --> 00:02:55,770
+Servers may only pull from release.
+
+75
+00:02:56,320 --> 00:02:59,264
+Real registries enforce this with tokens,
+
+76
+00:02:59,264 --> 00:03:02,209
+limited to one repository and one action.
+
+77
+00:03:02,209 --> 00:03:04,363
+Our lab registry has one user,
+
+78
+00:03:04,363 --> 00:03:06,517
+so here we only show the idea.
+
+79
+00:03:10,067 --> 00:03:10,869
+Now the lab.
+
+80
+00:03:10,869 --> 00:03:12,539
+New files: a gate script,
+
+81
+00:03:12,539 --> 00:03:13,341
+a deny list,
+
+82
+00:03:13,341 --> 00:03:14,678
+a fixed Dockerfile,
+
+83
+00:03:14,678 --> 00:03:15,747
+a delete script,
+
+84
+00:03:15,747 --> 00:03:17,885
+and a garbage collection script.
+
+85
+00:03:17,885 --> 00:03:19,155
+We list the folder.
+
+86
+00:03:19,705 --> 00:03:22,329
+We start the registry, with deleting switched on.
+
+87
+00:03:30,179 --> 00:03:31,096
+And log in.
+
+88
+00:03:38,646 --> 00:03:43,276
+Two variables. D is the registry and the shop folder. And quiet progress.
+
+89
+00:03:43,826 --> 00:03:46,260
+We build version 1.0.0,
+
+90
+00:03:46,260 --> 00:03:48,445
+with the SBOM and the provenance,
+
+91
+00:03:48,445 --> 00:03:50,567
+and push it to the dev repository.
+
+92
+00:04:21,817 --> 00:04:27,534
+The deny list. Two packages we never allow: log4j-core, and commons-collections.
+
+93
+00:04:28,084 --> 00:04:31,348
+Now the gate, on version 1.0.0 in dev.
+
+94
+00:04:39,398 --> 00:04:39,987
+Read it.
+
+95
+00:04:39,987 --> 00:04:42,046
+No denylisted package: pass.
+
+96
+00:04:42,046 --> 00:04:43,444
+Runs as root: fail.
+
+97
+00:04:43,444 --> 00:04:45,503
+Base image not pinned: fail.
+
+98
+00:04:45,503 --> 00:04:47,121
+The gate says blocked.
+
+99
+00:04:47,671 --> 00:04:50,487
+The fix is a new Dockerfile. We compare the two.
+
+100
+00:04:52,037 --> 00:04:52,906
+Two changes.
+
+101
+00:04:52,906 --> 00:04:55,657
+The base image is named by its digest.
+
+102
+00:04:55,657 --> 00:04:58,553
+And the image runs as user 1000,
+
+103
+00:04:58,553 --> 00:04:59,205
+not root.
+
+104
+00:04:59,755 --> 00:05:01,099
+We use the fixed file.
+
+105
+00:05:03,349 --> 00:05:08,149
+And build version 1.0.1, again with both documents, into dev.
+
+106
+00:05:36,599 --> 00:05:38,284
+Run the gate on the new version.
+
+107
+00:05:47,934 --> 00:05:49,726
+Three passes. Gate passed.
+
+108
+00:05:50,276 --> 00:05:54,671
+Now suppose a new advisory arrives. We add gson to the deny list.
+
+109
+00:05:55,221 --> 00:05:56,501
+And run the gate again.
+
+110
+00:06:06,551 --> 00:06:11,564
+Blocked, by the deny list. This is how a gate reacts to new bad news, in seconds.
+
+111
+00:06:12,114 --> 00:06:14,354
+We remove that line again, to continue.
+
+112
+00:06:14,904 --> 00:06:15,855
+Now promotion.
+
+113
+00:06:15,855 --> 00:06:16,262
+First,
+
+114
+00:06:16,262 --> 00:06:19,792
+the digest of version 1.0.1 in dev.
+
+115
+00:06:19,792 --> 00:06:21,489
+We keep it in a variable,
+
+116
+00:06:21,489 --> 00:06:22,371
+and print it.
+
+117
+00:06:25,921 --> 00:06:26,865
+Now the copy.
+
+118
+00:06:26,865 --> 00:06:27,446
+docker buildx
+
+119
+00:06:27,446 --> 00:06:28,317
+imagetools
+
+120
+00:06:28,317 --> 00:06:28,825
+create.
+
+121
+00:06:28,825 --> 00:06:31,874
+It takes the image from dev by its digest,
+
+122
+00:06:31,874 --> 00:06:34,488
+and writes it to release with a tag.
+
+123
+00:06:34,488 --> 00:06:35,286
+No rebuild.
+
+124
+00:06:35,836 --> 00:06:39,740
+Is it the same? The digest of release, 1.0.1.
+
+125
+00:06:40,290 --> 00:06:40,916
+Identical.
+
+126
+00:06:40,916 --> 00:06:41,604
+Same image,
+
+127
+00:06:41,604 --> 00:06:42,229
+new place.
+
+128
+00:06:42,229 --> 00:06:44,418
+And the gate passes on release too,
+
+129
+00:06:44,418 --> 00:06:47,608
+because the SBOM and the build record came along.
+
+130
+00:06:52,358 --> 00:06:54,576
+Now we run it from release, by digest.
+
+131
+00:06:59,226 --> 00:07:02,938
+Which user does the container run as? We ask for the user ID.
+
+132
+00:07:04,488 --> 00:07:09,502
+1000. Not root. We wait a few seconds for Tomcat, and ask the health address.
+
+133
+00:07:18,752 --> 00:07:22,954
+Retention. We delete the old version 1.0.0 from dev.
+
+134
+00:07:26,104 --> 00:07:29,155
+202. Deleted. Now the tags that remain.
+
+135
+00:07:32,405 --> 00:07:35,818
+Only 1.0.1. Now garbage collection.
+
+136
+00:07:44,768 --> 00:07:46,478
+It counts the layers in use,
+
+137
+00:07:46,478 --> 00:07:47,761
+and removes the rest.
+
+138
+00:07:47,761 --> 00:07:50,570
+Most layers are shared with the image we kept,
+
+139
+00:07:50,570 --> 00:07:51,364
+so most stay.
+
+140
+00:07:51,364 --> 00:07:52,342
+That is correct.
+
+141
+00:07:52,892 --> 00:07:55,985
+Cleanup. The container, then the registry and its data.
+
+142
+00:08:08,535 --> 00:08:10,114
+Five mistakes you will meet.
+
+143
+00:08:10,664 --> 00:08:14,845
+A gate that people can skip. If the gate is optional, it will be skipped.
+
+144
+00:08:15,395 --> 00:08:20,088
+Building again for release. A rebuild is a different image from the one you tested.
+
+145
+00:08:20,638 --> 00:08:23,220
+Promoting by tag. Promote by digest.
+
+146
+00:08:23,770 --> 00:08:28,484
+Never deleting. Registries fill up, and old images keep their old flaws.
+
+147
+00:08:29,034 --> 00:08:33,408
+Deleting the tag, and forgetting garbage collection. The disk stays full.
+
+148
+00:08:34,958 --> 00:08:35,529
+Summary.
+
+149
+00:08:35,529 --> 00:08:39,453
+A gate blocks unsafe images automatically: a deny list,
+
+150
+00:08:39,453 --> 00:08:40,023
+no root,
+
+151
+00:08:40,023 --> 00:08:41,307
+and a pinned base.
+
+152
+00:08:41,307 --> 00:08:42,877
+You promote by digest,
+
+153
+00:08:42,877 --> 00:08:44,161
+and never rebuild.
+
+154
+00:08:44,161 --> 00:08:46,087
+Retention deletes old tags,
+
+155
+00:08:46,087 --> 00:08:48,941
+and garbage collection frees the layers.
+
+156
+00:08:48,941 --> 00:08:50,796
+Access is least privilege,
+
+157
+00:08:50,796 --> 00:08:52,579
+one repository at a time.
+
+158
+00:08:53,129 --> 00:08:54,004
+Quick check.
+
+159
+00:08:54,554 --> 00:08:56,325
+Name the three checks of our gate.
+
+160
+00:08:56,875 --> 00:08:59,819
+Why do we promote an image instead of building it again?
+
+161
+00:09:00,369 --> 00:09:02,886
+What are the two steps of deleting from a registry?
+
+162
+00:09:03,436 --> 00:09:07,724
+Objectives covered: MC24, objectives six and seven.
+
+163
+00:09:08,274 --> 00:09:10,343
+Pause the video, and answer out loud.
+
+164
+00:09:20,893 --> 00:09:22,727
+Next lesson: the mastery lab.
+
+165
+00:09:22,727 --> 00:09:25,067
+You diagnose login and pull failures,
+
+166
+00:09:25,067 --> 00:09:28,040
+and prove the whole domain with a check script.
+
+167
+00:09:28,590 --> 00:09:32,430
+If this helped, like, share, and subscribe. See you in the next lesson.
