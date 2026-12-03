@@ -1,0 +1,28 @@
+Why do surprise cloud bills happen, and how do you prevent them? Learn where cloud money goes (compute, storage, data transfer, requests), price a server with the real AWS Pricing Calculator, read the Free Tier page, tag resources, and set a budget alarm. Then learn to choose the right service for a scenario and finish with a mastery lab you can run, check (1 of 5 to 5 of 5), and clean up yourself.
+
+This is lesson 198 of the DevOps Engineering Bootcamp, the last lesson of the Cloud Computing Fundamentals domain (objectives 6, 7 and 8).
+
+Lab files: https://github.com/it-waves/devops-ai (folder academy/lab/lab198: setup.sh, check.sh, clean.sh, README.md). Run them in AWS CloudShell, and finish with clean.sh.
+
+Chapters
+0:00 The surprise bill
+0:33 What to expect
+1:00 Where the money goes
+1:43 Live: the pricing calculator
+2:38 Live: the free tier
+3:11 Tags
+3:49 Live: budgets
+4:23 Cleanup
+5:01 Choosing a service
+5:48 Mastery lab
+6:56 Beginner mistakes
+7:20 Summary
+
+Real AWS pages are shown with account details hidden. Free resources only: delete what you create.
+
+Next: the AWS Cloud Engineering domain.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#aws #cloudcost #finops #cloudcomputing #devops #devopsbootcamp

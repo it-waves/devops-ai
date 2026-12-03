@@ -1,0 +1,959 @@
+1
+00:00:00,500 --> 00:00:03,670
+A student builds a small test server in the cloud,
+
+2
+00:00:03,670 --> 00:00:05,001
+and forgets about it.
+
+3
+00:00:05,001 --> 00:00:05,888
+A month later,
+
+4
+00:00:05,888 --> 00:00:06,839
+a bill arrives.
+
+5
+00:00:06,839 --> 00:00:08,044
+Nothing was hacked.
+
+6
+00:00:08,044 --> 00:00:09,692
+Nobody did anything wrong.
+
+7
+00:00:09,692 --> 00:00:11,657
+A resource simply kept running.
+
+8
+00:00:12,207 --> 00:00:16,495
+That is the most common cloud surprise, and it is completely preventable.
+
+9
+00:00:17,045 --> 00:00:19,915
+Today we learn to see the cost before we build,
+
+10
+00:00:19,915 --> 00:00:21,320
+to label what we build,
+
+11
+00:00:21,320 --> 00:00:23,029
+to set an alarm on spending,
+
+12
+00:00:23,029 --> 00:00:24,006
+and to clean up.
+
+13
+00:00:24,006 --> 00:00:27,243
+Then we choose the right service for a real scenario.
+
+14
+00:00:27,793 --> 00:00:31,761
+And at the end, a mastery lab you can run yourself, and check, with a score.
+
+15
+00:00:33,311 --> 00:00:34,797
+Here is what to expect.
+
+16
+00:00:34,797 --> 00:00:37,964
+The last lesson of the cloud fundamentals domain.
+
+17
+00:00:37,964 --> 00:00:38,933
+Objectives six,
+
+18
+00:00:38,933 --> 00:00:39,321
+seven,
+
+19
+00:00:39,321 --> 00:00:39,967
+and eight.
+
+20
+00:00:40,517 --> 00:00:41,440
+Six: estimate,
+
+21
+00:00:41,440 --> 00:00:41,836
+track,
+
+22
+00:00:41,836 --> 00:00:42,957
+and control cost.
+
+23
+00:00:42,957 --> 00:00:44,473
+The pricing calculator,
+
+24
+00:00:44,473 --> 00:00:45,397
+the free tier,
+
+25
+00:00:45,397 --> 00:00:45,726
+tags,
+
+26
+00:00:45,726 --> 00:00:46,254
+budgets,
+
+27
+00:00:46,254 --> 00:00:47,045
+and cleanup.
+
+28
+00:00:47,595 --> 00:00:50,383
+Seven and eight: choose a service for a scenario,
+
+29
+00:00:50,383 --> 00:00:52,715
+and then prove it all in the mastery lab.
+
+30
+00:00:53,265 --> 00:00:58,940
+As always, we use real AWS pages, and the lab resources are deleted at the end.
+
+31
+00:01:00,490 --> 00:01:05,503
+First, where does the money actually go? Almost every cloud bill is made of four meters.
+
+32
+00:01:06,053 --> 00:01:06,595
+Compute.
+
+33
+00:01:06,595 --> 00:01:09,912
+A server is charged for every hour it is running.
+
+34
+00:01:09,912 --> 00:01:10,453
+Running,
+
+35
+00:01:10,453 --> 00:01:11,266
+not working.
+
+36
+00:01:11,266 --> 00:01:13,093
+An idle server still costs.
+
+37
+00:01:13,643 --> 00:01:19,041
+Storage. Data you keep is charged by the gigabyte, every month, even if nobody reads it.
+
+38
+00:01:19,591 --> 00:01:25,393
+Data transfer. Data coming in is usually free. Data going out to the internet is charged.
+
+39
+00:01:25,943 --> 00:01:26,818
+And requests.
+
+40
+00:01:26,818 --> 00:01:28,838
+Some services charge per call,
+
+41
+00:01:28,838 --> 00:01:31,127
+a few millionths of a dollar each.
+
+42
+00:01:31,127 --> 00:01:31,867
+Tiny alone,
+
+43
+00:01:31,867 --> 00:01:32,877
+large at scale.
+
+44
+00:01:33,427 --> 00:01:34,853
+So the habit is simple.
+
+45
+00:01:34,853 --> 00:01:35,908
+Before you build,
+
+46
+00:01:35,908 --> 00:01:37,087
+ask four questions.
+
+47
+00:01:37,087 --> 00:01:38,389
+How long will it run?
+
+48
+00:01:38,389 --> 00:01:39,816
+How much will it store?
+
+49
+00:01:39,816 --> 00:01:41,057
+How much will leave?
+
+50
+00:01:41,057 --> 00:01:42,173
+How many requests?
+
+51
+00:01:43,723 --> 00:01:45,413
+You do not have to guess.
+
+52
+00:01:45,413 --> 00:01:47,171
+AWS gives you a free tool,
+
+53
+00:01:47,171 --> 00:01:48,726
+the pricing calculator.
+
+54
+00:01:48,726 --> 00:01:50,078
+It needs no account,
+
+55
+00:01:50,078 --> 00:01:51,633
+and it creates nothing.
+
+56
+00:01:51,633 --> 00:01:52,918
+It only calculates.
+
+57
+00:01:53,468 --> 00:01:54,826
+Here is the home page.
+
+58
+00:01:54,826 --> 00:01:56,432
+You press Create estimate.
+
+59
+00:01:56,432 --> 00:01:59,334
+The public calculator works without signing in.
+
+60
+00:01:59,884 --> 00:02:01,381
+Then you add a service.
+
+61
+00:02:01,381 --> 00:02:03,334
+Let us price one small server,
+
+62
+00:02:03,334 --> 00:02:04,636
+an EC2 instance.
+
+63
+00:02:04,636 --> 00:02:05,938
+You choose a region,
+
+64
+00:02:05,938 --> 00:02:07,305
+the operating system,
+
+65
+00:02:07,305 --> 00:02:08,802
+and how many instances.
+
+66
+00:02:09,352 --> 00:02:10,543
+Look at the bottom.
+
+67
+00:02:10,543 --> 00:02:12,863
+The total monthly cost already shows.
+
+68
+00:02:12,863 --> 00:02:14,306
+One small Linux server,
+
+69
+00:02:14,306 --> 00:02:15,434
+running all month,
+
+70
+00:02:15,434 --> 00:02:17,629
+costs about $1.53.
+
+71
+00:02:18,179 --> 00:02:20,302
+Now the list of instance types.
+
+72
+00:02:20,302 --> 00:02:22,494
+Each row shows the hourly price.
+
+73
+00:02:22,494 --> 00:02:23,385
+The smallest,
+
+74
+00:02:23,385 --> 00:02:24,618
+the t4g.nano,
+
+75
+00:02:24,618 --> 00:02:27,084
+costs a fraction of a cent per hour.
+
+76
+00:02:27,084 --> 00:02:28,796
+A bigger type costs more,
+
+77
+00:02:28,796 --> 00:02:29,550
+every hour.
+
+78
+00:02:30,100 --> 00:02:32,374
+This is the power of the calculator.
+
+79
+00:02:32,374 --> 00:02:33,512
+Change one choice,
+
+80
+00:02:33,512 --> 00:02:35,091
+and watch the price move.
+
+81
+00:02:35,091 --> 00:02:36,039
+Estimate first.
+
+82
+00:02:36,039 --> 00:02:36,734
+Then build.
+
+83
+00:02:38,284 --> 00:02:38,564
+Now,
+
+84
+00:02:38,564 --> 00:02:39,474
+what is free?
+
+85
+00:02:39,474 --> 00:02:40,875
+AWS has a free tier.
+
+86
+00:02:40,875 --> 00:02:44,236
+Some services include a free amount every month,
+
+87
+00:02:44,236 --> 00:02:47,948
+and some are free for a limited time on new accounts.
+
+88
+00:02:48,498 --> 00:02:52,701
+And you can see your own usage. In the billing console, open Free Tier.
+
+89
+00:02:53,251 --> 00:02:53,943
+At the top,
+
+90
+00:02:53,943 --> 00:02:55,955
+how many free offers are in use,
+
+91
+00:02:55,955 --> 00:02:58,534
+and whether any is at or above its limit.
+
+92
+00:02:58,534 --> 00:02:58,849
+Here,
+
+93
+00:02:58,849 --> 00:02:59,352
+none is.
+
+94
+00:02:59,902 --> 00:03:00,276
+Below,
+
+95
+00:03:00,276 --> 00:03:02,398
+each service shows its free limit,
+
+96
+00:03:02,398 --> 00:03:03,583
+your current usage,
+
+97
+00:03:03,583 --> 00:03:05,392
+and a forecast for the month.
+
+98
+00:03:05,392 --> 00:03:07,389
+The forecast is the useful part.
+
+99
+00:03:07,389 --> 00:03:09,822
+It warns you before you cross the line.
+
+100
+00:03:11,372 --> 00:03:16,279
+Next, tags. A tag is a label, a key and a value, that you attach to a resource.
+
+101
+00:03:16,829 --> 00:03:22,162
+For example, project equals shop. Owner equals sam. Environment equals dev.
+
+102
+00:03:22,712 --> 00:03:22,977
+Why?
+
+103
+00:03:22,977 --> 00:03:23,903
+Because later,
+
+104
+00:03:23,903 --> 00:03:26,353
+the bill says storage cost this much,
+
+105
+00:03:26,353 --> 00:03:27,147
+and you ask,
+
+106
+00:03:27,147 --> 00:03:27,941
+whose is it?
+
+107
+00:03:27,941 --> 00:03:28,603
+With tags,
+
+108
+00:03:28,603 --> 00:03:30,589
+you can group cost by project,
+
+109
+00:03:30,589 --> 00:03:31,185
+by owner,
+
+110
+00:03:31,185 --> 00:03:32,376
+or by environment.
+
+111
+00:03:32,926 --> 00:03:34,462
+Tags also find cleanup.
+
+112
+00:03:34,462 --> 00:03:37,466
+Every resource tagged environment equals dev,
+
+113
+00:03:37,466 --> 00:03:38,334
+you can list,
+
+114
+00:03:38,334 --> 00:03:38,801
+review,
+
+115
+00:03:38,801 --> 00:03:40,137
+and delete together.
+
+116
+00:03:40,687 --> 00:03:41,252
+One rule.
+
+117
+00:03:41,252 --> 00:03:42,761
+Agree on the keys first,
+
+118
+00:03:42,761 --> 00:03:45,212
+and spell them the same way every time.
+
+119
+00:03:45,212 --> 00:03:47,663
+Owner and owner are two different tags.
+
+120
+00:03:49,213 --> 00:03:54,568
+Now an alarm. A budget watches your spending, and tells you before it becomes a surprise.
+
+121
+00:03:55,118 --> 00:03:56,583
+In the billing console,
+
+122
+00:03:56,583 --> 00:03:57,411
+open Budgets.
+
+123
+00:03:57,411 --> 00:03:59,258
+This account already has one,
+
+124
+00:03:59,258 --> 00:04:00,532
+a zero spend budget.
+
+125
+00:04:00,532 --> 00:04:04,227
+It tells you the moment spending goes above the free tier.
+
+126
+00:04:04,777 --> 00:04:06,804
+To make your own, press Create budget.
+
+127
+00:04:07,354 --> 00:04:08,753
+You choose a template.
+
+128
+00:04:08,753 --> 00:04:11,614
+The zero spend budget alerts on any spending.
+
+129
+00:04:11,614 --> 00:04:14,475
+The monthly cost budget alerts when you pass,
+
+130
+00:04:14,475 --> 00:04:16,001
+or are forecast to pass,
+
+131
+00:04:16,001 --> 00:04:17,146
+an amount you set.
+
+132
+00:04:17,696 --> 00:04:22,240
+A budget does not stop anything. It only warns. So read the alert, and act.
+
+133
+00:04:23,790 --> 00:04:28,035
+Now cleanup, the habit that saves the most money. Know what keeps charging.
+
+134
+00:04:28,585 --> 00:04:29,731
+Running servers.
+
+135
+00:04:29,731 --> 00:04:31,378
+Stop or terminate them.
+
+136
+00:04:31,378 --> 00:04:35,030
+Storage volumes left behind after a server is gone.
+
+137
+00:04:35,030 --> 00:04:36,820
+Snapshots and old images.
+
+138
+00:04:37,370 --> 00:04:40,864
+Public addresses that are reserved but not attached.
+
+139
+00:04:40,864 --> 00:04:41,872
+Load balancers.
+
+140
+00:04:41,872 --> 00:04:42,746
+Nat gateways,
+
+141
+00:04:42,746 --> 00:04:44,762
+which are charged by the hour.
+
+142
+00:04:44,762 --> 00:04:45,434
+Databases.
+
+143
+00:04:45,984 --> 00:04:48,176
+And things that are free to create,
+
+144
+00:04:48,176 --> 00:04:49,303
+but not to forget,
+
+145
+00:04:49,303 --> 00:04:51,808
+like open firewall rules or a demo user.
+
+146
+00:04:52,358 --> 00:04:53,138
+The routine.
+
+147
+00:04:53,138 --> 00:04:54,567
+List what you created,
+
+148
+00:04:54,567 --> 00:04:55,606
+using your tags.
+
+149
+00:04:55,606 --> 00:04:56,256
+Delete it.
+
+150
+00:04:56,256 --> 00:04:57,361
+Then check again,
+
+151
+00:04:57,361 --> 00:04:59,505
+and confirm that nothing is left.
+
+152
+00:05:01,055 --> 00:05:02,028
+Objective seven.
+
+153
+00:05:02,028 --> 00:05:04,097
+Choosing a service for a scenario.
+
+154
+00:05:04,097 --> 00:05:06,652
+You do not need to memorise every service.
+
+155
+00:05:06,652 --> 00:05:09,268
+You need to match the need to the category.
+
+156
+00:05:09,818 --> 00:05:10,661
+Scenario one.
+
+157
+00:05:10,661 --> 00:05:13,125
+You need a place to run your own code,
+
+158
+00:05:13,125 --> 00:05:14,292
+with full control.
+
+159
+00:05:14,292 --> 00:05:15,913
+That is a virtual server,
+
+160
+00:05:15,913 --> 00:05:16,432
+EC2.
+
+161
+00:05:16,982 --> 00:05:17,880
+Scenario two.
+
+162
+00:05:17,880 --> 00:05:19,540
+You need to store files,
+
+163
+00:05:19,540 --> 00:05:20,024
+images,
+
+164
+00:05:20,024 --> 00:05:20,784
+or backups,
+
+165
+00:05:20,784 --> 00:05:21,337
+cheaply,
+
+166
+00:05:21,337 --> 00:05:22,305
+without limit.
+
+167
+00:05:22,305 --> 00:05:23,895
+That is object storage,
+
+168
+00:05:23,895 --> 00:05:24,448
+S3.
+
+169
+00:05:24,998 --> 00:05:25,922
+Scenario three.
+
+170
+00:05:25,922 --> 00:05:27,893
+You need a database with tables,
+
+171
+00:05:27,893 --> 00:05:29,864
+and you do not want to patch it.
+
+172
+00:05:29,864 --> 00:05:31,526
+That is a managed database.
+
+173
+00:05:32,076 --> 00:05:32,926
+Scenario four.
+
+174
+00:05:32,926 --> 00:05:36,811
+You have a small function that runs only when something happens,
+
+175
+00:05:36,811 --> 00:05:39,179
+and you want to pay only while it runs.
+
+176
+00:05:39,179 --> 00:05:40,332
+That is serverless.
+
+177
+00:05:40,882 --> 00:05:46,536
+Scenario five. You need to control who can do what. That is IAM, from the last lesson.
+
+178
+00:05:48,086 --> 00:05:49,374
+Now objective eight,
+
+179
+00:05:49,374 --> 00:05:50,405
+the mastery lab.
+
+180
+00:05:50,405 --> 00:05:52,080
+Everything in this domain,
+
+181
+00:05:52,080 --> 00:05:54,657
+in one scenario you can verify yourself.
+
+182
+00:05:55,207 --> 00:05:57,090
+The lab files are public.
+
+183
+00:05:57,090 --> 00:05:59,501
+The repository is it-waves
+
+184
+00:05:59,501 --> 00:06:01,158
+/devops-ai.
+
+185
+00:06:01,158 --> 00:06:02,966
+Open the folder academy/
+
+186
+00:06:02,966 --> 00:06:03,267
+lab/
+
+187
+00:06:03,267 --> 00:06:04,849
+lab198.
+
+188
+00:06:05,399 --> 00:06:06,137
+Four files.
+
+189
+00:06:06,137 --> 00:06:08,283
+Setup creates the starting mess.
+
+190
+00:06:08,283 --> 00:06:09,357
+Check scores it.
+
+191
+00:06:09,357 --> 00:06:11,034
+Clean removes everything.
+
+192
+00:06:11,034 --> 00:06:13,314
+And the readme explains the steps.
+
+193
+00:06:13,864 --> 00:06:15,652
+Open the AWS CloudShell,
+
+194
+00:06:15,652 --> 00:06:16,368
+run setup,
+
+195
+00:06:16,368 --> 00:06:17,727
+and then run check.
+
+196
+00:06:17,727 --> 00:06:20,087
+A fresh setup scores one of five.
+
+197
+00:06:20,087 --> 00:06:23,592
+Only the bucket's public access block is correct.
+
+198
+00:06:24,142 --> 00:06:25,879
+Your job: tag the bucket,
+
+199
+00:06:25,879 --> 00:06:27,685
+close the open SSH rule,
+
+200
+00:06:27,685 --> 00:06:29,839
+give the user read only access,
+
+201
+00:06:29,839 --> 00:06:34,979
+and create a budget named lab198-budget in the console.
+
+202
+00:06:35,529 --> 00:06:36,569
+Run check again.
+
+203
+00:06:36,569 --> 00:06:38,518
+Each fix turns a line to pass.
+
+204
+00:06:38,518 --> 00:06:39,752
+When all five pass,
+
+205
+00:06:39,752 --> 00:06:41,247
+you score five of five.
+
+206
+00:06:41,797 --> 00:06:47,642
+Finally, run clean, then check with the clean flag. It must say zero resources left over.
+
+207
+00:06:48,192 --> 00:06:49,588
+That is your evidence.
+
+208
+00:06:49,588 --> 00:06:50,095
+A score,
+
+209
+00:06:50,095 --> 00:06:50,730
+a cleanup,
+
+210
+00:06:50,730 --> 00:06:52,316
+and nothing left to bill.
+
+211
+00:06:52,316 --> 00:06:52,633
+Note,
+
+212
+00:06:52,633 --> 00:06:55,488
+the screens here show the real script output.
+
+213
+00:06:57,038 --> 00:06:59,107
+Five beginner mistakes, in this lesson.
+
+214
+00:06:59,657 --> 00:07:03,433
+Not checking the price first. Use the calculator before you build.
+
+215
+00:07:03,983 --> 00:07:07,034
+Leaving things running. Stop or delete when you are done.
+
+216
+00:07:07,584 --> 00:07:10,464
+No tags. You cannot sort a bill you cannot label.
+
+217
+00:07:11,014 --> 00:07:13,681
+No budget. Set the alarm before you need it.
+
+218
+00:07:14,231 --> 00:07:18,988
+Believing the free tier is unlimited. It has limits, so check the Free Tier page.
+
+219
+00:07:20,538 --> 00:07:21,090
+Summary.
+
+220
+00:07:21,090 --> 00:07:22,539
+Four meters: compute,
+
+221
+00:07:22,539 --> 00:07:23,091
+storage,
+
+222
+00:07:23,091 --> 00:07:23,713
+transfer,
+
+223
+00:07:23,713 --> 00:07:24,610
+and requests.
+
+224
+00:07:24,610 --> 00:07:26,611
+Estimate with the calculator.
+
+225
+00:07:26,611 --> 00:07:27,991
+Watch the free tier.
+
+226
+00:07:27,991 --> 00:07:29,026
+Tag everything.
+
+227
+00:07:29,026 --> 00:07:29,924
+Set a budget.
+
+228
+00:07:29,924 --> 00:07:30,821
+And clean up.
+
+229
+00:07:31,371 --> 00:07:32,245
+Quick check.
+
+230
+00:07:32,795 --> 00:07:35,526
+Name two things that keep charging when you forget them.
+
+231
+00:07:36,076 --> 00:07:37,143
+Why use tags?
+
+232
+00:07:37,693 --> 00:07:39,335
+Does a budget stop spending?
+
+233
+00:07:39,885 --> 00:07:42,373
+Objectives covered: MC25,
+
+234
+00:07:42,373 --> 00:07:43,409
+objectives six,
+
+235
+00:07:43,409 --> 00:07:43,823
+seven,
+
+236
+00:07:43,823 --> 00:07:44,514
+and eight.
+
+237
+00:07:44,514 --> 00:07:47,416
+The cloud fundamentals domain is complete.
+
+238
+00:07:47,966 --> 00:07:50,035
+Pause the video, and answer out loud.
+
+239
+00:08:00,585 --> 00:08:03,465
+Next: the AWS cloud engineering domain.
+
+240
+00:08:04,015 --> 00:08:07,386
+If this helped, like, share, and subscribe, so you do not miss it.

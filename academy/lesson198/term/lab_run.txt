@@ -1,0 +1,32 @@
+$ ./setup.sh
+Region: us-east-1
+created bucket:          lab198-67628995
+created security group:  sg-9245b7530c2832081 (lab198-web)
+created IAM user:        lab198-reader
+
+Setup done. Now run: ./check.sh
+$ ./check.sh
+Lab 198 check
+  [FAIL] 1 bucket needs the tags Project, Owner, Environment
+  [PASS] 2 bucket blocks all public access
+  [FAIL] 3 security group must not open SSH to 0.0.0.0/0
+  [FAIL] 4 IAM user must have only AmazonS3ReadOnlyAccess
+  [FAIL] 5 create a cost budget named lab198-budget
+
+RESULT: 1 of 5
+--- after fixes ---
+  [PASS] 1 bucket has the tags Project, Owner, Environment
+  [PASS] 2 bucket blocks all public access
+  [PASS] 3 security group does not open SSH to the world
+  [PASS] 4 IAM user has read-only access, nothing more
+  [PASS] 5 budget lab198-budget exists
+
+RESULT: 5 of 5
+$ ./clean.sh
+deleted bucket lab198-67628995
+deleted security group sg-9245b7530c2832081
+deleted IAM user lab198-reader
+deleted budget lab198-budget
+Now run: ./check.sh --clean
+Lab resources left over: 0
+CLEAN: nothing left to bill.
