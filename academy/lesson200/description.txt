@@ -1,0 +1,27 @@
+Learn how to launch and manage servers on AWS, and how to protect the storage underneath them. We walk through the real EC2 launch wizard (image, instance type, key pair, network, security group, storage), the difference between stopping and terminating a server, EBS disks and snapshots, S3 buckets with block public access, versioning and encryption, and how to set up an AWS Backup plan. You see the real console pages. Nothing is created.
+
+This is lesson 200 of the DevOps Engineering Bootcamp, the second lesson of the AWS Cloud Engineering domain (objectives 3 and 4).
+
+Chapters
+0:00 Servers, disks and buckets
+0:27 What to expect
+0:54 The server: four choices
+1:31 Live: the launch wizard
+2:42 Server states
+3:10 EBS disks and snapshots
+3:50 Live: volumes
+4:14 S3 buckets
+4:50 Live: create bucket
+5:25 Backup strategy
+6:00 Live: backup plan
+6:27 Beginner mistakes
+6:53 Summary
+
+Real AWS pages are shown with account details hidden. Nothing is created in this lesson.
+
+Next: Lesson 201, load balancers, DNS, certificates, and containers.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#aws #ec2 #s3 #ebs #awsbackup #devops #devopsbootcamp
