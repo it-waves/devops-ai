@@ -1,0 +1,1 @@
+Diagnose Docker Registry Errors: 401, Not Found, HTTPS | Lesson 195

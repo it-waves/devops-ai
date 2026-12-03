@@ -1,0 +1,839 @@
+1
+00:00:00,500 --> 00:00:04,297
+The deploy failed. The error says: pull access denied. What now?
+
+2
+00:00:04,847 --> 00:00:09,242
+Most people guess. They retype the password, restart Docker, try again.
+
+3
+00:00:09,792 --> 00:00:11,204
+Today you stop guessing.
+
+4
+00:00:11,204 --> 00:00:13,381
+Every registry failure leaves a clue,
+
+5
+00:00:13,381 --> 00:00:15,147
+and you will learn to read it.
+
+6
+00:00:15,697 --> 00:00:16,998
+Five real failures,
+
+7
+00:00:16,998 --> 00:00:18,641
+diagnosed with evidence.
+
+8
+00:00:18,641 --> 00:00:19,943
+Then a mastery lab,
+
+9
+00:00:19,943 --> 00:00:22,750
+with a check that goes from 0 of 5,
+
+10
+00:00:22,750 --> 00:00:23,846
+to five of five.
+
+11
+00:00:25,396 --> 00:00:26,807
+Here is what to expect.
+
+12
+00:00:26,807 --> 00:00:28,280
+This is objective eight,
+
+13
+00:00:28,280 --> 00:00:31,348
+and the mastery lab for the whole registry domain.
+
+14
+00:00:31,898 --> 00:00:33,837
+One: three families of failure.
+
+15
+00:00:33,837 --> 00:00:34,775
+Cannot connect.
+
+16
+00:00:34,775 --> 00:00:36,338
+Cannot prove who you are.
+
+17
+00:00:36,338 --> 00:00:38,277
+Cannot find what you asked for.
+
+18
+00:00:38,827 --> 00:00:43,435
+Two: a live diagnosis. Five failures, each with evidence, and a fix.
+
+19
+00:00:43,985 --> 00:00:48,614
+Three: the mastery lab. A check script, a file of notes, and a clean teardown.
+
+20
+00:00:49,164 --> 00:00:53,239
+And you will see exactly where to find the lab files, to repeat it yourself.
+
+21
+00:00:54,789 --> 00:00:56,837
+The registry domain. Where we are.
+
+22
+00:00:57,387 --> 00:01:01,974
+Lesson 192: registries, tags, digests, and logging in.
+
+23
+00:01:02,524 --> 00:01:08,241
+Lesson 193: what is inside an image, where it came from, and whether it was changed.
+
+24
+00:01:08,791 --> 00:01:14,103
+Lesson 194: a gate before release, promotion by digest, and cleanup.
+
+25
+00:01:14,653 --> 00:01:15,063
+Today,
+
+26
+00:01:15,063 --> 00:01:17,319
+lesson 195: when something fails,
+
+27
+00:01:17,319 --> 00:01:18,207
+find out why.
+
+28
+00:01:18,207 --> 00:01:21,352
+And the mastery evidence for the whole domain.
+
+29
+00:01:22,902 --> 00:01:27,041
+When a pull or a push fails, do not guess. Ask: which family is this?
+
+30
+00:01:27,591 --> 00:01:29,678
+Family one: cannot connect.
+
+31
+00:01:29,678 --> 00:01:32,694
+The request never reaches the registry.
+
+32
+00:01:32,694 --> 00:01:33,544
+Wrong host,
+
+33
+00:01:33,544 --> 00:01:34,395
+wrong port,
+
+34
+00:01:34,395 --> 00:01:36,096
+or the wrong protocol.
+
+35
+00:01:36,096 --> 00:01:38,261
+A registry that speaks HTTP,
+
+36
+00:01:38,261 --> 00:01:41,044
+and a client that insists on HTTP S,
+
+37
+00:01:41,044 --> 00:01:42,204
+is the classic.
+
+38
+00:01:42,754 --> 00:01:45,427
+Family two: cannot prove who you are.
+
+39
+00:01:45,427 --> 00:01:47,812
+The registry answers 401,
+
+40
+00:01:47,812 --> 00:01:48,751
+unauthorized.
+
+41
+00:01:48,751 --> 00:01:49,401
+No login,
+
+42
+00:01:49,401 --> 00:01:50,630
+a wrong password,
+
+43
+00:01:50,630 --> 00:01:52,653
+or a login that has expired.
+
+44
+00:01:53,203 --> 00:01:55,127
+Family three: cannot find it.
+
+45
+00:01:55,127 --> 00:01:56,520
+The registry answers,
+
+46
+00:01:56,520 --> 00:01:57,848
+and you are allowed,
+
+47
+00:01:57,848 --> 00:02:00,369
+but what you asked for does not exist.
+
+48
+00:02:00,369 --> 00:02:01,962
+A wrong repository name.
+
+49
+00:02:01,962 --> 00:02:04,019
+Or a tag that was never pushed.
+
+50
+00:02:04,569 --> 00:02:05,656
+Notice one trap.
+
+51
+00:02:05,656 --> 00:02:10,277
+A wrong repository and a wrong tag give the same message: not found.
+
+52
+00:02:10,277 --> 00:02:12,995
+The message alone cannot tell you which.
+
+53
+00:02:13,545 --> 00:02:15,304
+So you ask the registry.
+
+54
+00:02:15,304 --> 00:02:16,329
+Two questions,
+
+55
+00:02:16,329 --> 00:02:17,062
+with curl.
+
+56
+00:02:17,062 --> 00:02:20,139
+_catalog lists the repositories.
+
+57
+00:02:20,139 --> 00:02:23,582
+And tags list lists the tags of one repository.
+
+58
+00:02:23,582 --> 00:02:24,241
+Evidence,
+
+59
+00:02:24,241 --> 00:02:25,193
+not guessing.
+
+60
+00:02:25,743 --> 00:02:28,951
+Docker keeps your login in a file: .docker,
+
+61
+00:02:28,951 --> 00:02:30,275
+config.json.
+
+62
+00:02:30,275 --> 00:02:32,785
+If the registry is not in that file,
+
+63
+00:02:32,785 --> 00:02:34,319
+you are not logged in.
+
+64
+00:02:37,869 --> 00:02:39,357
+Everything now is real.
+
+65
+00:02:39,357 --> 00:02:40,844
+This is the lab folder.
+
+66
+00:02:40,844 --> 00:02:41,879
+A deploy script,
+
+67
+00:02:41,879 --> 00:02:42,914
+a settings file,
+
+68
+00:02:42,914 --> 00:02:43,884
+a check script,
+
+69
+00:02:43,884 --> 00:02:45,307
+and a clean up script.
+
+70
+00:02:45,307 --> 00:02:46,018
+We list it.
+
+71
+00:02:46,568 --> 00:02:46,961
+First,
+
+72
+00:02:46,961 --> 00:02:47,879
+the lab check,
+
+73
+00:02:47,879 --> 00:02:49,517
+before we touch anything.
+
+74
+00:02:49,517 --> 00:02:50,434
+check.sh.
+
+75
+00:02:50,434 --> 00:02:51,286
+0 of 5.
+
+76
+00:02:51,286 --> 00:02:52,990
+That is our starting line.
+
+77
+00:02:56,240 --> 00:03:00,528
+The deploy script pulls an image from the registry and runs it. We run it.
+
+78
+00:03:05,878 --> 00:03:06,702
+Failure one.
+
+79
+00:03:06,702 --> 00:03:08,007
+Pull access denied,
+
+80
+00:03:08,007 --> 00:03:10,891
+and at the end: no basic auth credentials.
+
+81
+00:03:10,891 --> 00:03:12,333
+We are not logged in.
+
+82
+00:03:12,333 --> 00:03:13,088
+Family two.
+
+83
+00:03:13,638 --> 00:03:17,649
+Evidence: is the registry in the Docker config file? We search for it.
+
+84
+00:03:19,999 --> 00:03:24,948
+Nothing. So we log in. But we use an old password, from a document that is out of date.
+
+85
+00:03:27,998 --> 00:03:28,818
+Failure two.
+
+86
+00:03:28,818 --> 00:03:29,638
+401,
+
+87
+00:03:29,638 --> 00:03:30,527
+unauthorized.
+
+88
+00:03:30,527 --> 00:03:32,030
+The registry answered,
+
+89
+00:03:32,030 --> 00:03:33,329
+so it is reachable.
+
+90
+00:03:33,329 --> 00:03:34,832
+The password is wrong.
+
+91
+00:03:34,832 --> 00:03:36,062
+Stale credentials.
+
+92
+00:03:36,612 --> 00:03:39,706
+The right password. And this time, login succeeded.
+
+93
+00:03:43,556 --> 00:03:48,548
+Failure three is a different family. We ask the registry over HTTP S.
+
+94
+00:03:51,798 --> 00:03:53,304
+Wrong version number.
+
+95
+00:03:53,304 --> 00:03:55,742
+The registry does not speak TLS.
+
+96
+00:03:55,742 --> 00:03:57,248
+It speaks plain HTTP.
+
+97
+00:03:57,248 --> 00:04:01,120
+The client and the server disagree about the protocol.
+
+98
+00:04:01,670 --> 00:04:06,022
+Over HTTP, with our login, it answers. _catalog.
+
+99
+00:04:09,372 --> 00:04:10,783
+In a real company,
+
+100
+00:04:10,783 --> 00:04:13,369
+the fix is TLS on the registry.
+
+101
+00:04:13,369 --> 00:04:14,153
+For tests,
+
+102
+00:04:14,153 --> 00:04:17,601
+Docker allows plain HTTP on local host only.
+
+103
+00:04:17,601 --> 00:04:21,127
+Never switch off TLS for a shared registry.
+
+104
+00:04:21,677 --> 00:04:24,109
+Back to the deploy. Now we are logged in.
+
+105
+00:04:28,359 --> 00:04:29,301
+Failure four.
+
+106
+00:04:29,301 --> 00:04:30,025
+Not found.
+
+107
+00:04:30,025 --> 00:04:31,329
+Repository or tag?
+
+108
+00:04:31,329 --> 00:04:32,705
+We cannot tell yet.
+
+109
+00:04:32,705 --> 00:04:34,951
+We ask for the repository list.
+
+110
+00:04:39,701 --> 00:04:40,777
+shop/dev,
+
+111
+00:04:40,777 --> 00:04:42,426
+and shop/release.
+
+112
+00:04:42,426 --> 00:04:45,080
+Our file says shop/relase.
+
+113
+00:04:45,080 --> 00:04:47,231
+A typo in the repository name.
+
+114
+00:04:47,231 --> 00:04:49,813
+We read the settings file to see it.
+
+115
+00:04:50,363 --> 00:04:52,902
+There it is. We fix the word with sed.
+
+116
+00:04:54,452 --> 00:04:55,540
+And deploy again.
+
+117
+00:05:01,090 --> 00:05:01,974
+Failure five.
+
+118
+00:05:01,974 --> 00:05:03,061
+Not found again,
+
+119
+00:05:03,061 --> 00:05:05,101
+and now the repository exists.
+
+120
+00:05:05,101 --> 00:05:06,597
+So it must be the tag.
+
+121
+00:05:06,597 --> 00:05:09,452
+We ask for the tags of shop/release.
+
+122
+00:05:13,502 --> 00:05:19,006
+Only 1.0.1. Our file asks for 1.0.0. We fix the tag.
+
+123
+00:05:20,956 --> 00:05:22,343
+And deploy a last time.
+
+124
+00:05:28,593 --> 00:05:29,166
+It worked.
+
+125
+00:05:29,166 --> 00:05:30,482
+A container is running.
+
+126
+00:05:30,482 --> 00:05:32,658
+Was it started from the release image?
+
+127
+00:05:32,658 --> 00:05:34,204
+The lab check will tell us.
+
+128
+00:05:34,754 --> 00:05:36,930
+We wait a moment, and run the lab check.
+
+129
+00:05:46,880 --> 00:05:47,689
+Four of five.
+
+130
+00:05:47,689 --> 00:05:49,371
+Only the notes are missing.
+
+131
+00:05:49,371 --> 00:05:52,485
+Mastery evidence needs a record of what you found.
+
+132
+00:05:52,485 --> 00:05:53,856
+We write it to a file.
+
+133
+00:05:54,406 --> 00:05:55,450
+And check again.
+
+134
+00:05:55,450 --> 00:05:56,299
+5 of 5.
+
+135
+00:05:56,299 --> 00:05:59,366
+A mastery lab must be independently verifiable,
+
+136
+00:05:59,366 --> 00:06:03,152
+and now anyone can run this check and see the same result.
+
+137
+00:06:03,702 --> 00:06:04,033
+Last,
+
+138
+00:06:04,033 --> 00:06:04,561
+cleanup.
+
+139
+00:06:04,561 --> 00:06:06,742
+Our script removes the container,
+
+140
+00:06:06,742 --> 00:06:07,403
+the image,
+
+141
+00:06:07,403 --> 00:06:08,063
+the login,
+
+142
+00:06:08,063 --> 00:06:10,112
+and the registry with its data.
+
+143
+00:06:10,112 --> 00:06:11,169
+It prints clean.
+
+144
+00:06:15,319 --> 00:06:16,247
+Five failures.
+
+145
+00:06:16,247 --> 00:06:17,242
+Three families.
+
+146
+00:06:17,242 --> 00:06:19,165
+Each one found with evidence,
+
+147
+00:06:19,165 --> 00:06:19,563
+fixed,
+
+148
+00:06:19,563 --> 00:06:20,292
+and proved.
+
+149
+00:06:20,292 --> 00:06:21,883
+That is objective eight,
+
+150
+00:06:21,883 --> 00:06:25,132
+and the mastery evidence for the registry domain.
+
+151
+00:06:26,682 --> 00:06:29,029
+Where to find the lab, to repeat it yourself.
+
+152
+00:06:29,579 --> 00:06:33,321
+It lives in the course repository: github.com/
+
+153
+00:06:33,321 --> 00:06:34,368
+it-waves/
+
+154
+00:06:34,368 --> 00:06:35,566
+devops-ai.
+
+155
+00:06:35,566 --> 00:06:37,212
+In the folder academy,
+
+156
+00:06:37,212 --> 00:06:37,512
+lab,
+
+157
+00:06:37,512 --> 00:06:38,859
+lab195.
+
+158
+00:06:39,409 --> 00:06:40,344
+Nine files.
+
+159
+00:06:40,344 --> 00:06:43,064
+A compose file for the registry.
+
+160
+00:06:43,064 --> 00:06:44,254
+A Dockerfile.
+
+161
+00:06:44,254 --> 00:06:45,359
+seed.sh.
+
+162
+00:06:45,359 --> 00:06:46,634
+deploy.sh.
+
+163
+00:06:46,634 --> 00:06:49,013
+deploy.env.broken.
+
+164
+00:06:49,013 --> 00:06:50,203
+check.sh.
+
+165
+00:06:50,203 --> 00:06:51,393
+clean.sh.
+
+166
+00:06:51,393 --> 00:06:52,158
+A readme.
+
+167
+00:06:52,158 --> 00:06:55,643
+And the password file in the auth folder.
+
+168
+00:06:56,193 --> 00:06:59,013
+To start: docker compose up -d,
+
+169
+00:06:59,013 --> 00:07:00,463
+then seed.sh,
+
+170
+00:07:00,463 --> 00:07:00,866
+once.
+
+171
+00:07:00,866 --> 00:07:05,136
+Copy deploy.env.broken to deploy .env,
+
+172
+00:07:05,136 --> 00:07:06,908
+and run check.sh.
+
+173
+00:07:06,908 --> 00:07:09,164
+You should see 0 of 5.
+
+174
+00:07:09,714 --> 00:07:11,507
+Then diagnose each failure,
+
+175
+00:07:11,507 --> 00:07:14,229
+run the check until it says five of five,
+
+176
+00:07:14,229 --> 00:07:15,357
+write your notes,
+
+177
+00:07:15,357 --> 00:07:16,818
+and run clean.sh.
+
+178
+00:07:17,368 --> 00:07:21,421
+You only need Docker with Compose. The images come from Docker Hub.
+
+179
+00:07:22,971 --> 00:07:24,550
+Five mistakes you will meet.
+
+180
+00:07:25,100 --> 00:07:29,409
+Retyping the same command. The error message is the clue. Read it first.
+
+181
+00:07:29,959 --> 00:07:32,802
+Treating every failure as a password problem.
+
+182
+00:07:32,802 --> 00:07:35,202
+Not found means the registry answered.
+
+183
+00:07:35,202 --> 00:07:36,466
+It is not the login.
+
+184
+00:07:37,016 --> 00:07:40,573
+Guessing between a wrong repository and a wrong tag.
+
+185
+00:07:40,573 --> 00:07:41,736
+Ask the registry.
+
+186
+00:07:41,736 --> 00:07:42,283
+Catalog,
+
+187
+00:07:42,283 --> 00:07:43,309
+then tags list.
+
+188
+00:07:43,859 --> 00:07:49,214
+Switching off TLS to make an error go away. That hides the problem, and opens a hole.
+
+189
+00:07:49,764 --> 00:07:52,225
+Pasting a password into a command line.
+
+190
+00:07:52,225 --> 00:07:53,739
+Use --password-stdin,
+
+191
+00:07:53,739 --> 00:07:55,758
+so it stays out of your history.
+
+192
+00:07:57,308 --> 00:07:59,980
+Mastery summary for the registry domain.
+
+193
+00:07:59,980 --> 00:08:02,051
+You can now explain registries,
+
+194
+00:08:02,051 --> 00:08:03,187
+tags and digests,
+
+195
+00:08:03,187 --> 00:08:05,258
+log in with scoped credentials,
+
+196
+00:08:05,258 --> 00:08:06,861
+build and push versions,
+
+197
+00:08:06,861 --> 00:08:09,533
+read a bill of materials and provenance,
+
+198
+00:08:09,533 --> 00:08:11,270
+gate and promote an image,
+
+199
+00:08:11,270 --> 00:08:12,606
+clean up a registry,
+
+200
+00:08:12,606 --> 00:08:14,076
+and diagnose failures.
+
+201
+00:08:14,626 --> 00:08:15,501
+Quick check.
+
+202
+00:08:16,051 --> 00:08:18,504
+What are the three families of registry failure?
+
+203
+00:08:19,054 --> 00:08:23,577
+A pull says not found. How do you tell a wrong repository from a wrong tag?
+
+204
+00:08:24,127 --> 00:08:27,839
+401, unauthorized. What does it tell you about the connection?
+
+205
+00:08:28,389 --> 00:08:33,530
+Objectives covered: MC24, objective eight, and the mastery evidence.
+
+206
+00:08:34,080 --> 00:08:36,149
+Pause the video, and answer out loud.
+
+207
+00:08:46,699 --> 00:08:49,489
+Next domain: cloud computing fundamentals.
+
+208
+00:08:49,489 --> 00:08:51,548
+Servers you rent by the minute,
+
+209
+00:08:51,548 --> 00:08:53,739
+and the ideas behind every cloud.
+
+210
+00:08:54,289 --> 00:08:57,660
+If this helped, like, share, and subscribe, so you do not miss it.

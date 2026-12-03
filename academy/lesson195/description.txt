@@ -1,0 +1,20 @@
+Lesson 195 of the DevOps Engineering Bootcamp, the MC24 mastery lab: stop guessing and diagnose registry failures with evidence. Five real failures (no login, old password, http vs https, wrong repository, wrong tag), three families of cause, and a check script that goes from 0 of 5 to 5 of 5, then a clean teardown.
+
+Chapters
+0:00 Stop guessing, read the clue
+0:25 What to expect
+0:54 The registry domain
+1:22 Three families of failure
+2:35 Live: five failures, diagnosed
+6:26 Where to find the lab
+7:22 Beginner mistakes
+7:56 Mastery summary
+
+Covers MC24 objective 8 and the mastery evidence for the registry domain. Everything in the live part is a real registry and a real Docker engine. Lab files: github.com/it-waves/devops-ai, folder academy/lab/lab195.
+
+Next: the Cloud Computing Fundamentals domain.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#docker #devops #devopsbootcamp #containerregistry #troubleshooting
