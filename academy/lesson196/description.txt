@@ -1,0 +1,26 @@
+Cloud computing from zero, with a real cloud account. Learn the service models (IaaS, PaaS, managed services, SaaS), who is responsible for what, how regions and availability zones keep you running, and the core building blocks: compute, object storage, block storage, networking and databases. You see a real bucket, a real server screen and a real database screen, and you watch everything we create get deleted.
+
+This is lesson 196 of the DevOps Engineering Bootcamp, the first lesson of the Cloud Computing Fundamentals domain (objectives 1, 2 and 3).
+
+Chapters
+0:00 Servers in minutes, not weeks
+0:37 What to expect
+1:14 The cloud domain
+1:37 Service models and shared responsibility
+3:18 Regions and availability zones
+4:17 Live: regions and zones in a real account
+5:19 The building blocks
+6:04 Live: object storage (create, upload, delete)
+7:20 Live: compute and block storage
+8:38 Live: a managed database
+9:25 Beginner mistakes
+9:58 Summary
+
+All demos use free resources, and everything created is deleted at the end. Account details are hidden in every capture. Do the same in your own account: delete what you do not need.
+
+Next: Lesson 197, identity and access, and how cloud networks are built.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#cloudcomputing #aws #devops #devopsbootcamp #cloudfundamentals
