@@ -1,0 +1,1323 @@
+1
+00:00:00,500 --> 00:00:04,306
+Imagine you give a new teammate the keys to your cloud account.
+
+2
+00:00:04,306 --> 00:00:05,031
+All of them.
+
+3
+00:00:05,031 --> 00:00:05,938
+They mean well.
+
+4
+00:00:05,938 --> 00:00:06,904
+One wrong click,
+
+5
+00:00:06,904 --> 00:00:08,415
+and the database is gone.
+
+6
+00:00:08,965 --> 00:00:10,267
+Now a second problem.
+
+7
+00:00:10,267 --> 00:00:13,120
+A server sits wide open to the whole internet,
+
+8
+00:00:13,120 --> 00:00:15,663
+because nobody drew a boundary around it.
+
+9
+00:00:16,213 --> 00:00:20,736
+Those are the two questions of this lesson. Who may do what? And who can reach what?
+
+10
+00:00:21,286 --> 00:00:23,503
+The first is identity and access,
+
+11
+00:00:23,503 --> 00:00:23,906
+IAM.
+
+12
+00:00:23,906 --> 00:00:26,056
+The second is the cloud network,
+
+13
+00:00:26,056 --> 00:00:26,728
+the VPC.
+
+14
+00:00:26,728 --> 00:00:29,146
+You will see both in a real account,
+
+15
+00:00:29,146 --> 00:00:32,102
+and you will learn the one rule behind each.
+
+16
+00:00:33,652 --> 00:00:35,144
+Here is what to expect.
+
+17
+00:00:35,144 --> 00:00:38,452
+The second lesson of the cloud fundamentals domain.
+
+18
+00:00:38,452 --> 00:00:40,073
+Objectives four and five.
+
+19
+00:00:40,623 --> 00:00:42,519
+Four: identity and access.
+
+20
+00:00:42,519 --> 00:00:42,957
+Users,
+
+21
+00:00:42,957 --> 00:00:43,467
+groups,
+
+22
+00:00:43,467 --> 00:00:43,905
+roles,
+
+23
+00:00:43,905 --> 00:00:44,853
+and policies,
+
+24
+00:00:44,853 --> 00:00:47,770
+and exactly how a permission is decided.
+
+25
+00:00:48,320 --> 00:00:49,802
+Five: cloud networks.
+
+26
+00:00:49,802 --> 00:00:50,507
+The VPC,
+
+27
+00:00:50,507 --> 00:00:51,071
+subnets,
+
+28
+00:00:51,071 --> 00:00:51,989
+route tables,
+
+29
+00:00:51,989 --> 00:00:53,470
+the internet gateway,
+
+30
+00:00:53,470 --> 00:00:56,363
+and the firewalls called security groups.
+
+31
+00:00:56,913 --> 00:00:58,451
+Same promise as before.
+
+32
+00:00:58,451 --> 00:01:00,191
+Everything is free to try.
+
+33
+00:01:00,191 --> 00:01:02,265
+The two small things we create,
+
+34
+00:01:02,265 --> 00:01:04,807
+a demo user and a demo firewall group,
+
+35
+00:01:04,807 --> 00:01:06,747
+are deleted before we finish.
+
+36
+00:01:08,297 --> 00:01:10,942
+The cloud fundamentals domain. Where we are.
+
+37
+00:01:11,492 --> 00:01:15,866
+Lesson 196: the models, regions, and building blocks. Done.
+
+38
+00:01:16,416 --> 00:01:21,301
+Lesson 197, today: who may do what, and how a cloud network is built.
+
+39
+00:01:21,851 --> 00:01:23,609
+Lesson 198: what it costs,
+
+40
+00:01:23,609 --> 00:01:25,233
+how to tag and clean up,
+
+41
+00:01:25,233 --> 00:01:26,856
+how to choose a service,
+
+42
+00:01:26,856 --> 00:01:28,208
+and the mastery lab.
+
+43
+00:01:29,758 --> 00:01:30,936
+Start with identity.
+
+44
+00:01:30,936 --> 00:01:33,706
+Every request to the cloud comes from somebody,
+
+45
+00:01:33,706 --> 00:01:34,472
+or something.
+
+46
+00:01:34,472 --> 00:01:35,945
+We call that a principal.
+
+47
+00:01:36,495 --> 00:01:37,953
+A user is one person,
+
+48
+00:01:37,953 --> 00:01:38,994
+or one program,
+
+49
+00:01:38,994 --> 00:01:40,869
+with long-term credentials.
+
+50
+00:01:40,869 --> 00:01:41,355
+A name,
+
+51
+00:01:41,355 --> 00:01:43,577
+and a password or an access key.
+
+52
+00:01:44,127 --> 00:01:46,305
+A group is a collection of users.
+
+53
+00:01:46,305 --> 00:01:48,549
+You give permissions to the group,
+
+54
+00:01:48,549 --> 00:01:50,793
+and everyone inside inherits them.
+
+55
+00:01:50,793 --> 00:01:51,519
+Developers,
+
+56
+00:01:51,519 --> 00:01:51,981
+admins,
+
+57
+00:01:51,981 --> 00:01:52,575
+auditors.
+
+58
+00:01:53,125 --> 00:01:54,382
+A role is different.
+
+59
+00:01:54,382 --> 00:01:55,576
+It has no password.
+
+60
+00:01:55,576 --> 00:01:58,466
+It is an identity that something else puts on,
+
+61
+00:01:58,466 --> 00:01:59,535
+for a short time.
+
+62
+00:01:59,535 --> 00:02:01,106
+A server can wear a role,
+
+63
+00:02:01,106 --> 00:02:03,493
+so your code never needs a stored key.
+
+64
+00:02:04,043 --> 00:02:07,093
+And the permissions themselves live in policies.
+
+65
+00:02:07,093 --> 00:02:10,841
+A policy is a document that says which actions are allowed,
+
+66
+00:02:10,841 --> 00:02:11,476
+or denied,
+
+67
+00:02:11,476 --> 00:02:12,683
+on which resources.
+
+68
+00:02:13,233 --> 00:02:14,200
+One more thing,
+
+69
+00:02:14,200 --> 00:02:16,842
+about the very first login of an account,
+
+70
+00:02:16,842 --> 00:02:17,745
+the root user.
+
+71
+00:02:17,745 --> 00:02:18,969
+It can do anything.
+
+72
+00:02:18,969 --> 00:02:20,387
+Protect it with MFA,
+
+73
+00:02:20,387 --> 00:02:22,449
+and never use it for daily work.
+
+74
+00:02:23,999 --> 00:02:27,120
+Now the most important idea in this lesson.
+
+75
+00:02:27,120 --> 00:02:28,934
+How is a request decided?
+
+76
+00:02:28,934 --> 00:02:30,748
+AWS asks three questions,
+
+77
+00:02:30,748 --> 00:02:31,402
+in order.
+
+78
+00:02:31,952 --> 00:02:37,818
+First: is there an explicit deny, anywhere? If yes, stop. Denied. Nothing can override it.
+
+79
+00:02:38,368 --> 00:02:43,382
+Second: is there an allow that matches this action and this resource? If yes, allowed.
+
+80
+00:02:43,932 --> 00:02:47,686
+Third: if there is neither, the answer is no. Denied by default.
+
+81
+00:02:48,236 --> 00:02:50,072
+So everything starts closed.
+
+82
+00:02:50,072 --> 00:02:51,974
+You open only what is needed.
+
+83
+00:02:51,974 --> 00:02:54,007
+That is called least privilege.
+
+84
+00:02:54,007 --> 00:02:54,335
+Deny,
+
+85
+00:02:54,335 --> 00:02:55,056
+then allow,
+
+86
+00:02:55,056 --> 00:02:56,236
+then default deny.
+
+87
+00:02:57,786 --> 00:03:01,110
+Here is a real policy in the AWS console.
+
+88
+00:03:01,110 --> 00:03:01,596
+IAM,
+
+89
+00:03:01,596 --> 00:03:02,731
+then Policies,
+
+90
+00:03:02,731 --> 00:03:06,947
+and a policy called Amazon S3 Read Only Access.
+
+91
+00:03:06,947 --> 00:03:09,703
+AWS wrote it and keeps it current,
+
+92
+00:03:09,703 --> 00:03:12,783
+so it is called an AWS managed policy.
+
+93
+00:03:13,333 --> 00:03:15,426
+The summary view is friendly.
+
+94
+00:03:15,426 --> 00:03:16,364
+Two services,
+
+95
+00:03:16,364 --> 00:03:18,818
+S3 and S3 Object Lambda.
+
+96
+00:03:18,818 --> 00:03:20,839
+Access level: list and read.
+
+97
+00:03:20,839 --> 00:03:22,571
+Resource: all resources.
+
+98
+00:03:23,121 --> 00:03:25,119
+Now switch to the JSON view.
+
+99
+00:03:25,119 --> 00:03:26,795
+This is the real document,
+
+100
+00:03:26,795 --> 00:03:28,922
+and it is worth learning to read.
+
+101
+00:03:28,922 --> 00:03:32,209
+Version is only the version of the policy language.
+
+102
+00:03:32,759 --> 00:03:37,708
+Statement is the list of rules. This policy has just one. Its effect is Allow.
+
+103
+00:03:38,258 --> 00:03:40,086
+Action is what may be done.
+
+104
+00:03:40,086 --> 00:03:41,643
+s3:Get*,
+
+105
+00:03:41,643 --> 00:03:43,268
+s3:List*,
+
+106
+00:03:43,268 --> 00:03:44,487
+and Describe*.
+
+107
+00:03:44,487 --> 00:03:47,534
+The star means anything that starts with Get,
+
+108
+00:03:47,534 --> 00:03:48,075
+or List.
+
+109
+00:03:48,075 --> 00:03:48,617
+Reading,
+
+110
+00:03:48,617 --> 00:03:49,565
+never writing.
+
+111
+00:03:50,115 --> 00:03:51,203
+Resource is star,
+
+112
+00:03:51,203 --> 00:03:52,803
+which means every bucket.
+
+113
+00:03:52,803 --> 00:03:55,299
+A tighter policy would name one bucket.
+
+114
+00:03:55,299 --> 00:03:57,731
+That is how you apply least privilege.
+
+115
+00:03:58,281 --> 00:04:03,443
+Effect, Action, Resource. Learn those three words, and you can read almost any policy.
+
+116
+00:04:04,993 --> 00:04:06,467
+Now we create a user.
+
+117
+00:04:06,467 --> 00:04:09,345
+Not one of the real ones in this account.
+
+118
+00:04:09,345 --> 00:04:10,188
+A throwaway,
+
+119
+00:04:10,188 --> 00:04:11,522
+deleted at the end.
+
+120
+00:04:11,522 --> 00:04:11,943
+IAM,
+
+121
+00:04:11,943 --> 00:04:12,364
+Users,
+
+122
+00:04:12,364 --> 00:04:13,206
+Create user.
+
+123
+00:04:13,756 --> 00:04:15,083
+A name: demo reader,
+
+124
+00:04:15,083 --> 00:04:16,078
+one nine seven.
+
+125
+00:04:16,078 --> 00:04:18,333
+And a choice about console access.
+
+126
+00:04:18,333 --> 00:04:19,394
+We leave it off.
+
+127
+00:04:19,394 --> 00:04:21,450
+This user is for the demo only,
+
+128
+00:04:21,450 --> 00:04:23,506
+and cannot sign in to anything.
+
+129
+00:04:24,056 --> 00:04:25,608
+Step two: permissions.
+
+130
+00:04:25,608 --> 00:04:26,384
+Three ways.
+
+131
+00:04:26,384 --> 00:04:28,077
+Add the user to a group.
+
+132
+00:04:28,077 --> 00:04:29,347
+Copy another user.
+
+133
+00:04:29,347 --> 00:04:31,322
+Or attach a policy directly.
+
+134
+00:04:31,322 --> 00:04:34,073
+The best practice is the first: groups.
+
+135
+00:04:34,073 --> 00:04:35,908
+Each group here has a job,
+
+136
+00:04:35,908 --> 00:04:37,389
+and its own policies.
+
+137
+00:04:37,939 --> 00:04:42,696
+For a quick demo we attach directly. Search for the policy by name, and tick it.
+
+138
+00:04:43,246 --> 00:04:43,719
+Review.
+
+139
+00:04:43,719 --> 00:04:44,664
+The user name,
+
+140
+00:04:44,664 --> 00:04:46,015
+no console password,
+
+141
+00:04:46,015 --> 00:04:48,580
+and one permission: S3 read only.
+
+142
+00:04:48,580 --> 00:04:49,390
+Create user.
+
+143
+00:04:49,940 --> 00:04:50,326
+Done.
+
+144
+00:04:50,326 --> 00:04:51,561
+The user exists.
+
+145
+00:04:51,561 --> 00:04:52,951
+Look at the ARN,
+
+146
+00:04:52,951 --> 00:04:56,578
+the unique name of this user across all of AWS.
+
+147
+00:04:56,578 --> 00:04:58,508
+Console access: disabled.
+
+148
+00:04:58,508 --> 00:04:59,666
+And one policy,
+
+149
+00:04:59,666 --> 00:05:01,055
+attached directly.
+
+150
+00:05:02,605 --> 00:05:03,534
+Does it work?
+
+151
+00:05:03,534 --> 00:05:05,250
+We do not have to guess.
+
+152
+00:05:05,250 --> 00:05:08,181
+The policy simulator asks AWS to test it.
+
+153
+00:05:08,181 --> 00:05:09,754
+We choose the service,
+
+154
+00:05:09,754 --> 00:05:10,826
+Amazon S3,
+
+155
+00:05:10,826 --> 00:05:11,970
+and six actions.
+
+156
+00:05:12,520 --> 00:05:18,110
+Run the simulation. Get object: allowed. List all my buckets: allowed. Reading works.
+
+157
+00:05:18,660 --> 00:05:19,672
+Create bucket,
+
+158
+00:05:19,672 --> 00:05:20,685
+delete bucket,
+
+159
+00:05:20,685 --> 00:05:21,698
+delete object,
+
+160
+00:05:21,698 --> 00:05:23,362
+put object: all denied.
+
+161
+00:05:23,362 --> 00:05:24,519
+Read the reason.
+
+162
+00:05:24,519 --> 00:05:27,485
+Implicitly denied: no matching statement.
+
+163
+00:05:27,485 --> 00:05:28,571
+Nobody said no.
+
+164
+00:05:28,571 --> 00:05:29,728
+Nobody said yes.
+
+165
+00:05:29,728 --> 00:05:31,609
+And no statement means no.
+
+166
+00:05:32,159 --> 00:05:33,737
+That is deny by default,
+
+167
+00:05:33,737 --> 00:05:34,065
+live.
+
+168
+00:05:34,065 --> 00:05:39,455
+And the simulator is the safest way to test a policy before you give it to anyone.
+
+169
+00:05:40,005 --> 00:05:40,586
+Cleanup.
+
+170
+00:05:40,586 --> 00:05:41,749
+Delete the user.
+
+171
+00:05:41,749 --> 00:05:44,873
+AWS asks for written consent: type confirm.
+
+172
+00:05:44,873 --> 00:05:45,745
+Delete user.
+
+173
+00:05:45,745 --> 00:05:47,343
+The demo user is gone,
+
+174
+00:05:47,343 --> 00:05:50,394
+and the account is exactly as we found it.
+
+175
+00:05:51,944 --> 00:05:53,087
+One more identity,
+
+176
+00:05:53,087 --> 00:05:53,659
+the role.
+
+177
+00:05:53,659 --> 00:05:57,597
+Create role begins with one question: who will wear this role?
+
+178
+00:05:58,147 --> 00:05:59,313
+An AWS service,
+
+179
+00:05:59,313 --> 00:06:01,099
+like EC2 or Lambda.
+
+180
+00:06:01,099 --> 00:06:02,653
+Another AWS account.
+
+181
+00:06:02,653 --> 00:06:03,818
+A web identity,
+
+182
+00:06:03,818 --> 00:06:06,459
+for sign in with a social account.
+
+183
+00:06:06,459 --> 00:06:08,246
+Or a company directory,
+
+184
+00:06:08,246 --> 00:06:09,411
+through SAML.
+
+185
+00:06:09,961 --> 00:06:11,792
+The most common is the first.
+
+186
+00:06:11,792 --> 00:06:13,560
+You make a role for EC2,
+
+187
+00:06:13,560 --> 00:06:16,401
+attach a policy that lets it read one bucket,
+
+188
+00:06:16,401 --> 00:06:18,295
+and give the role to a server.
+
+189
+00:06:18,295 --> 00:06:21,199
+The server reads that bucket with no password,
+
+190
+00:06:21,199 --> 00:06:22,904
+and no key stored anywhere.
+
+191
+00:06:22,904 --> 00:06:23,725
+We stop here,
+
+192
+00:06:23,725 --> 00:06:27,071
+since creating a role is not needed to understand it.
+
+193
+00:06:27,621 --> 00:06:28,797
+A rule of thumb.
+
+194
+00:06:28,797 --> 00:06:30,046
+People get users,
+
+195
+00:06:30,046 --> 00:06:30,781
+or better,
+
+196
+00:06:30,781 --> 00:06:31,884
+single sign on.
+
+197
+00:06:31,884 --> 00:06:34,383
+Programs running on AWS get roles.
+
+198
+00:06:35,933 --> 00:06:36,984
+Now the network.
+
+199
+00:06:36,984 --> 00:06:38,627
+When you create a server,
+
+200
+00:06:38,627 --> 00:06:39,876
+where does it live?
+
+201
+00:06:39,876 --> 00:06:40,599
+In a VPC,
+
+202
+00:06:40,599 --> 00:06:42,176
+a virtual private cloud.
+
+203
+00:06:42,176 --> 00:06:44,936
+Your own private network inside the cloud,
+
+204
+00:06:44,936 --> 00:06:46,578
+which nobody else shares.
+
+205
+00:06:47,128 --> 00:06:49,230
+A VPC has an address range,
+
+206
+00:06:49,230 --> 00:06:51,043
+written as a CIDR block.
+
+207
+00:06:51,043 --> 00:06:51,912
+For example,
+
+208
+00:06:51,912 --> 00:06:55,464
+172.31.0.0/16
+
+209
+00:06:56,479 --> 00:07:00,248
+That is about sixty five thousand private addresses.
+
+210
+00:07:00,798 --> 00:07:03,048
+You cut the VPC into subnets.
+
+211
+00:07:03,048 --> 00:07:06,314
+A subnet is a smaller slice of the addresses,
+
+212
+00:07:06,314 --> 00:07:09,653
+and it lives in exactly one availability zone.
+
+213
+00:07:09,653 --> 00:07:11,903
+Remember zones from lesson 196?
+
+214
+00:07:11,903 --> 00:07:13,790
+This is where they matter.
+
+215
+00:07:14,340 --> 00:07:16,596
+Traffic is steered by a route table.
+
+216
+00:07:16,596 --> 00:07:18,915
+Each rule says: for this destination,
+
+217
+00:07:18,915 --> 00:07:20,356
+send it to that target.
+
+218
+00:07:20,906 --> 00:07:25,513
+A subnet is public when its route table has a route to an internet gateway.
+
+219
+00:07:25,513 --> 00:07:26,987
+Otherwise it is private.
+
+220
+00:07:26,987 --> 00:07:28,769
+That is the whole difference.
+
+221
+00:07:28,769 --> 00:07:30,734
+It is not a switch named public.
+
+222
+00:07:30,734 --> 00:07:31,594
+It is a route.
+
+223
+00:07:32,144 --> 00:07:34,316
+Private subnets can still reach out,
+
+224
+00:07:34,316 --> 00:07:35,642
+through a NAT gateway.
+
+225
+00:07:35,642 --> 00:07:38,055
+But a NAT gateway is billed by the hour,
+
+226
+00:07:38,055 --> 00:07:40,166
+so it is not part of our free demo.
+
+227
+00:07:41,716 --> 00:07:43,057
+Now the real one.
+
+228
+00:07:43,057 --> 00:07:44,478
+The VPC console,
+
+229
+00:07:44,478 --> 00:07:45,898
+under Your VPCs.
+
+230
+00:07:45,898 --> 00:07:47,555
+This account has one,
+
+231
+00:07:47,555 --> 00:07:48,896
+named mainVPC.
+
+232
+00:07:48,896 --> 00:07:53,236
+It is the default VPC that every account starts with.
+
+233
+00:07:53,786 --> 00:07:56,022
+In the details: state available.
+
+234
+00:07:56,022 --> 00:07:57,280
+The address range,
+
+235
+00:07:57,280 --> 00:08:00,704
+172.31.0.0/16
+
+236
+00:08:01,682 --> 00:08:03,429
+And the main route table.
+
+237
+00:08:03,979 --> 00:08:06,360
+The resource map draws it for you.
+
+238
+00:08:06,360 --> 00:08:07,200
+On the left,
+
+239
+00:08:07,200 --> 00:08:07,900
+the VPC.
+
+240
+00:08:07,900 --> 00:08:09,091
+Then six subnets,
+
+241
+00:08:09,091 --> 00:08:11,192
+one in each availability zone.
+
+242
+00:08:11,192 --> 00:08:13,223
+They all use one route table,
+
+243
+00:08:13,223 --> 00:08:13,853
+main-RT.
+
+244
+00:08:13,853 --> 00:08:17,355
+And that route table leads to an internet gateway.
+
+245
+00:08:18,905 --> 00:08:22,788
+Open that route table. Two routes. This is the heart of a network.
+
+246
+00:08:23,338 --> 00:08:29,010
+The first: destination 172.31.0.0/16
+
+247
+00:08:30,113 --> 00:08:31,216
+Target: local.
+
+248
+00:08:31,216 --> 00:08:34,288
+Anything inside the VPC stays inside.
+
+249
+00:08:34,288 --> 00:08:36,415
+Every VPC has this route.
+
+250
+00:08:36,965 --> 00:08:40,831
+The second: destination 0.0.0.0/0
+
+251
+00:08:41,591 --> 00:08:43,731
+That means every other address,
+
+252
+00:08:43,731 --> 00:08:45,043
+the whole internet.
+
+253
+00:08:45,043 --> 00:08:47,045
+Target: the internet gateway.
+
+254
+00:08:47,045 --> 00:08:50,704
+That single route is what makes these subnets public.
+
+255
+00:08:51,254 --> 00:08:52,834
+Remove that second route,
+
+256
+00:08:52,834 --> 00:08:54,793
+and the subnets become private.
+
+257
+00:08:54,793 --> 00:08:55,615
+Same servers,
+
+258
+00:08:55,615 --> 00:08:56,816
+one different line.
+
+259
+00:08:56,816 --> 00:08:58,396
+We do not change it here.
+
+260
+00:08:58,396 --> 00:08:58,712
+Look,
+
+261
+00:08:58,712 --> 00:08:59,787
+and do not touch.
+
+262
+00:09:01,337 --> 00:09:03,436
+Next: who may connect to a server?
+
+263
+00:09:03,436 --> 00:09:05,411
+A request passes through layers.
+
+264
+00:09:05,411 --> 00:09:06,707
+The internet gateway,
+
+265
+00:09:06,707 --> 00:09:07,695
+the route table,
+
+266
+00:09:07,695 --> 00:09:08,868
+then two firewalls.
+
+267
+00:09:09,418 --> 00:09:12,195
+A security group is attached to a server.
+
+268
+00:09:12,195 --> 00:09:15,108
+It is stateful: if a request is allowed in,
+
+269
+00:09:15,108 --> 00:09:17,343
+the reply goes out automatically.
+
+270
+00:09:17,343 --> 00:09:18,968
+It has allow rules only.
+
+271
+00:09:18,968 --> 00:09:19,985
+And by default,
+
+272
+00:09:19,985 --> 00:09:21,407
+it allows nothing in.
+
+273
+00:09:21,957 --> 00:09:22,990
+A network ACL,
+
+274
+00:09:22,990 --> 00:09:23,442
+a NACL,
+
+275
+00:09:23,442 --> 00:09:24,992
+is attached to a subnet.
+
+276
+00:09:24,992 --> 00:09:28,092
+It is stateless: you must allow both directions.
+
+277
+00:09:28,092 --> 00:09:29,835
+It can have deny rules too.
+
+278
+00:09:29,835 --> 00:09:32,031
+The default one allows everything,
+
+279
+00:09:32,031 --> 00:09:33,968
+so most people leave it alone,
+
+280
+00:09:33,968 --> 00:09:36,357
+and do their work in security groups.
+
+281
+00:09:37,907 --> 00:09:38,761
+Create one.
+
+282
+00:09:38,761 --> 00:09:39,381
+EC2,
+
+283
+00:09:39,381 --> 00:09:40,623
+Security groups,
+
+284
+00:09:40,623 --> 00:09:42,330
+Create security group.
+
+285
+00:09:42,330 --> 00:09:42,873
+A name,
+
+286
+00:09:42,873 --> 00:09:43,959
+a description,
+
+287
+00:09:43,959 --> 00:09:45,046
+and the VPC.
+
+288
+00:09:45,046 --> 00:09:46,675
+We choose mainVPC.
+
+289
+00:09:47,225 --> 00:09:49,968
+Inbound rules: the traffic coming in.
+
+290
+00:09:49,968 --> 00:09:50,783
+We add one.
+
+291
+00:09:50,783 --> 00:09:51,747
+Type: HTTP S,
+
+292
+00:09:51,747 --> 00:09:53,303
+port 443.
+
+293
+00:09:53,303 --> 00:09:54,564
+Source: anywhere.
+
+294
+00:09:55,114 --> 00:09:59,438
+That means the whole world may open our web page over secure web.
+
+295
+00:09:59,438 --> 00:10:00,702
+Notice the warning.
+
+296
+00:10:00,702 --> 00:10:03,296
+Anywhere is right for a public website,
+
+297
+00:10:03,296 --> 00:10:05,358
+and wrong for anything private,
+
+298
+00:10:05,358 --> 00:10:06,090
+like SSH.
+
+299
+00:10:06,090 --> 00:10:06,755
+For those,
+
+300
+00:10:06,755 --> 00:10:08,618
+allow only your own address.
+
+301
+00:10:09,168 --> 00:10:12,794
+Outbound rules: by default, everything may go out. Create.
+
+302
+00:10:13,344 --> 00:10:18,592
+The group exists, with one inbound rule. Nothing is attached to it, so nothing is billed.
+
+303
+00:10:19,142 --> 00:10:24,412
+And the cleanup. Actions, delete security groups, delete. The list is back to what it was.
+
+304
+00:10:25,962 --> 00:10:27,733
+Five mistakes beginners make.
+
+305
+00:10:28,283 --> 00:10:33,872
+Using the root user for daily work. Make a user, turn on MFA, and lock the root away.
+
+306
+00:10:34,422 --> 00:10:38,625
+Giving star on everything, because it is faster. Start with nothing, and add.
+
+307
+00:10:39,175 --> 00:10:43,100
+Opening SSH to the whole world. Allow your own address only.
+
+308
+00:10:43,650 --> 00:10:47,767
+Putting access keys into code. Use a role, so there is no key to leak.
+
+309
+00:10:48,317 --> 00:10:49,806
+Forgetting to clean up.
+
+310
+00:10:49,806 --> 00:10:52,330
+A demo user or an open group is a risk,
+
+311
+00:10:52,330 --> 00:10:54,077
+even when it costs nothing.
+
+312
+00:10:55,627 --> 00:10:56,208
+Summary.
+
+313
+00:10:56,208 --> 00:10:57,371
+Identity: users,
+
+314
+00:10:57,371 --> 00:10:57,879
+groups,
+
+315
+00:10:57,879 --> 00:10:58,315
+roles,
+
+316
+00:10:58,315 --> 00:10:59,260
+and policies.
+
+317
+00:10:59,260 --> 00:11:00,422
+Deny by default,
+
+318
+00:11:00,422 --> 00:11:01,875
+and least privilege.
+
+319
+00:11:01,875 --> 00:11:03,837
+And the network: the VPC,
+
+320
+00:11:03,837 --> 00:11:04,418
+subnets,
+
+321
+00:11:04,418 --> 00:11:05,363
+route tables,
+
+322
+00:11:05,363 --> 00:11:06,889
+the internet gateway,
+
+323
+00:11:06,889 --> 00:11:08,342
+and security groups.
+
+324
+00:11:08,892 --> 00:11:09,766
+Quick check.
+
+325
+00:11:10,316 --> 00:11:12,130
+What does deny by default mean?
+
+326
+00:11:12,680 --> 00:11:14,173
+What makes a subnet public?
+
+327
+00:11:14,723 --> 00:11:19,715
+Security group or network ACL: which is stateful, and attached to a server?
+
+328
+00:11:20,265 --> 00:11:24,425
+Objectives covered: MC25, objectives four and five.
+
+329
+00:11:24,975 --> 00:11:27,044
+Pause the video, and answer out loud.
+
+330
+00:11:37,594 --> 00:11:41,968
+Next: lesson 198. What the cloud costs, and the mastery lab.
+
+331
+00:11:42,518 --> 00:11:45,888
+If this helped, like, share, and subscribe, so you do not miss it.

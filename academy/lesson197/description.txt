@@ -1,0 +1,30 @@
+Who may do what, and who can reach what, in the cloud. Learn identity and access (IAM): users, groups, roles and policies, and exactly how a permission is decided. Then learn how a cloud network is built: the VPC, subnets, route tables, the internet gateway, and security groups versus network ACLs. You see a real policy, a real user, the policy simulator, a real VPC and route table, and a real security group, and you watch everything we create get deleted.
+
+This is lesson 197 of the DevOps Engineering Bootcamp, the second lesson of the Cloud Computing Fundamentals domain (objectives 4 and 5).
+
+Chapters
+0:00 Two questions: who may do what, who can reach what
+0:33 What to expect
+1:07 The cloud domain
+1:29 Identity: users, groups, roles, policies
+2:23 How a request is decided
+2:57 Live: reading a policy
+4:04 Live: create a user
+5:02 Live: policy simulator and cleanup
+5:51 Roles
+6:35 How a cloud network is built
+7:41 Live: your VPC
+8:18 Live: the route table
+9:00 Security groups and network ACLs
+9:37 Live: a security group
+10:25 Beginner mistakes
+10:55 Summary
+
+All demos use free resources, and everything created is deleted at the end. Account details are hidden in every capture. Do the same in your own account: delete what you do not need.
+
+Next: Lesson 198, what the cloud costs, tags, budgets, and the mastery lab.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#aws #iam #vpc #cloudcomputing #devops #devopsbootcamp
