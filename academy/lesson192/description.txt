@@ -1,0 +1,27 @@
+Lesson 192 of the DevOps Engineering Bootcamp: build a real Docker registry with a password, log in, push a versioned image, and pull it back by digest. You learn the difference between a tag, which can move, and a digest, which never does, and why production should pin the digest. Real Docker engine, start to finish.
+
+Chapters
+0:00 Where do images live?
+0:22 What to expect
+0:54 Registry, repository, tag, digest, promotion
+1:57 Access and credentials
+2:31 Live: login, build, push, pull by digest
+6:47 Beginner mistakes
+7:15 Summary
+
+Objectives covered: MC24-O01 (registry, repository, tag, digest, promotion), MC24-O02 (authenticate with scoped credentials), MC24-O03 (build and push versioned images).
+
+Commands used: docker compose up -d, curl, docker login, docker build, docker push, docker tag, docker pull, docker run, docker logout, docker compose down --volumes.
+
+Lab files shown in the video: compose.yaml (registry), auth/htpasswd, Dockerfile, digest.sh. Full lab files for the whole registry domain come in the mastery lesson.
+
+Honest notes: the terminal is a real recording of a real Docker engine and a real registry. The narration is synthetic speech. The password is a demo value.
+
+Next: scanning images for vulnerabilities, reading a software bill of materials, and checking where an image came from.
+
+If this helped, like, share and subscribe to DevOps Simplified so you do not miss the next lesson.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#docker #dockerregistry #devops #devopsbootcamp #containers

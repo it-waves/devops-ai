@@ -1,0 +1,1 @@
+Docker Registry: Login, Push, Pull and Pin by Digest | Lesson 192

@@ -1,0 +1,647 @@
+1
+00:00:00,500 --> 00:00:04,404
+Where do your container images live? And how do you know which one is running?
+
+2
+00:00:04,954 --> 00:00:06,905
+Today you build a real registry,
+
+3
+00:00:06,905 --> 00:00:07,881
+with a password.
+
+4
+00:00:07,881 --> 00:00:08,552
+You log in,
+
+5
+00:00:08,552 --> 00:00:09,955
+push a versioned image,
+
+6
+00:00:09,955 --> 00:00:10,991
+and pull it back.
+
+7
+00:00:11,541 --> 00:00:14,869
+And you meet the one thing that never changes: the digest.
+
+8
+00:00:15,419 --> 00:00:16,904
+Three words matter: tag,
+
+9
+00:00:16,904 --> 00:00:17,337
+digest,
+
+10
+00:00:17,337 --> 00:00:18,265
+and credential.
+
+11
+00:00:18,265 --> 00:00:18,946
+By the end,
+
+12
+00:00:18,946 --> 00:00:20,987
+you will know which one to trust.
+
+13
+00:00:22,537 --> 00:00:27,572
+Here is what to expect. This lesson covers three objectives of the registry domain.
+
+14
+00:00:28,122 --> 00:00:32,922
+One: the model. Registry, repository, tag, digest, and promotion.
+
+15
+00:00:33,472 --> 00:00:37,312
+Two: access. Credentials, scope, and where a login is stored.
+
+16
+00:00:37,862 --> 00:00:38,701
+Three: live.
+
+17
+00:00:38,701 --> 00:00:40,589
+A registry with a password,
+
+18
+00:00:40,589 --> 00:00:41,149
+a login,
+
+19
+00:00:41,149 --> 00:00:41,708
+a build,
+
+20
+00:00:41,708 --> 00:00:42,198
+a push,
+
+21
+00:00:42,198 --> 00:00:43,177
+a new version,
+
+22
+00:00:43,177 --> 00:00:44,646
+and a pull by digest.
+
+23
+00:00:45,196 --> 00:00:48,566
+And one honest failure: what happens when you are not logged in.
+
+24
+00:00:49,116 --> 00:00:52,594
+Everything is a real registry on a real Docker engine.
+
+25
+00:00:54,144 --> 00:00:59,563
+Let us name the parts. A registry is a server that stores and serves container images.
+
+26
+00:01:00,113 --> 00:01:02,005
+Inside it are repositories.
+
+27
+00:01:02,005 --> 00:01:04,178
+A repository is one image name,
+
+28
+00:01:04,178 --> 00:01:05,580
+here shop/web,
+
+29
+00:01:05,580 --> 00:01:08,454
+and it holds every version of that image.
+
+30
+00:01:09,004 --> 00:01:10,671
+Each version has a tag.
+
+31
+00:01:10,671 --> 00:01:12,266
+1.0.0.
+
+32
+00:01:12,266 --> 00:01:13,934
+1.0.1.
+
+33
+00:01:13,934 --> 00:01:14,441
+Latest.
+
+34
+00:01:14,441 --> 00:01:16,109
+A tag is a human label,
+
+35
+00:01:16,109 --> 00:01:17,921
+and a label can be moved.
+
+36
+00:01:18,471 --> 00:01:20,562
+Under every tag is the digest.
+
+37
+00:01:20,562 --> 00:01:24,255
+A SHA-256 fingerprint of the exact content.
+
+38
+00:01:24,255 --> 00:01:25,927
+A digest can never move.
+
+39
+00:01:25,927 --> 00:01:27,042
+Change one byte,
+
+40
+00:01:27,042 --> 00:01:29,202
+and you get a different digest.
+
+41
+00:01:29,752 --> 00:01:30,977
+So think of a box.
+
+42
+00:01:30,977 --> 00:01:32,611
+The tag is the name tag,
+
+43
+00:01:32,611 --> 00:01:34,041
+stuck on the outside.
+
+44
+00:01:34,041 --> 00:01:36,219
+The digest is the serial number,
+
+45
+00:01:36,219 --> 00:01:37,240
+printed inside.
+
+46
+00:01:37,790 --> 00:01:41,950
+Push sends an image up to the registry. Pull brings it down to a server.
+
+47
+00:01:42,500 --> 00:01:46,236
+Promotion means the same image travels through the stages,
+
+48
+00:01:46,236 --> 00:01:46,880
+from test,
+
+49
+00:01:46,880 --> 00:01:47,589
+to staging,
+
+50
+00:01:47,589 --> 00:01:48,491
+to production.
+
+51
+00:01:48,491 --> 00:01:49,715
+You do not rebuild.
+
+52
+00:01:49,715 --> 00:01:52,420
+You promote the digest you already tested.
+
+53
+00:01:52,970 --> 00:01:56,277
+Remember it like this. Tag to read. Digest to trust.
+
+54
+00:01:57,827 --> 00:02:02,286
+Now access. A registry that anyone can write to is a gift to attackers.
+
+55
+00:02:02,836 --> 00:02:07,465
+So every push and every pull starts with a credential: a user, and a secret.
+
+56
+00:02:08,015 --> 00:02:08,894
+Scope matters.
+
+57
+00:02:08,894 --> 00:02:10,840
+A build pipeline needs to push.
+
+58
+00:02:10,840 --> 00:02:12,598
+A server only needs to pull.
+
+59
+00:02:12,598 --> 00:02:14,670
+Give each one only what it needs,
+
+60
+00:02:14,670 --> 00:02:15,738
+and nothing more.
+
+61
+00:02:16,288 --> 00:02:18,185
+Real registries use tokens,
+
+62
+00:02:18,185 --> 00:02:19,731
+not your own password.
+
+63
+00:02:19,731 --> 00:02:22,611
+A token can be limited to one repository,
+
+64
+00:02:22,611 --> 00:02:23,806
+can be read only,
+
+65
+00:02:23,806 --> 00:02:25,141
+and can be revoked.
+
+66
+00:02:25,691 --> 00:02:29,574
+Today our test registry has one user. The idea is the same.
+
+67
+00:02:33,124 --> 00:02:34,677
+Everything now is real.
+
+68
+00:02:34,677 --> 00:02:37,244
+This is the lab folder: a Dockerfile,
+
+69
+00:02:37,244 --> 00:02:38,527
+the Cloud Cart war,
+
+70
+00:02:38,527 --> 00:02:40,688
+a Compose file for the registry,
+
+71
+00:02:40,688 --> 00:02:42,106
+a folder called auth,
+
+72
+00:02:42,106 --> 00:02:43,389
+and a small script.
+
+73
+00:02:43,389 --> 00:02:44,132
+We list it.
+
+74
+00:02:44,682 --> 00:02:47,008
+Here is the registry's Compose file.
+
+75
+00:02:47,008 --> 00:02:47,784
+One service,
+
+76
+00:02:47,784 --> 00:02:49,593
+the official registry image,
+
+77
+00:02:49,593 --> 00:02:50,821
+port 5000,
+
+78
+00:02:50,821 --> 00:02:53,599
+and the password file from the auth folder.
+
+79
+00:02:54,149 --> 00:02:59,056
+The password file holds one user, learner, and a hash. Never the password itself.
+
+80
+00:02:59,606 --> 00:03:00,971
+We start the registry.
+
+81
+00:03:08,521 --> 00:03:08,901
+First,
+
+82
+00:03:08,901 --> 00:03:09,978
+anonymous access.
+
+83
+00:03:09,978 --> 00:03:12,574
+We ask the registry for its root address,
+
+84
+00:03:12,574 --> 00:03:14,537
+and print only the status code.
+
+85
+00:03:15,087 --> 00:03:19,653
+401. Unauthorized. The registry refuses strangers. Good.
+
+86
+00:03:20,203 --> 00:03:21,022
+Now we log in.
+
+87
+00:03:21,022 --> 00:03:23,303
+The password comes through stdin,
+
+88
+00:03:23,303 --> 00:03:25,877
+so it never appears in your command history.
+
+89
+00:03:27,427 --> 00:03:28,297
+Where did the login go?
+
+90
+00:03:28,297 --> 00:03:29,733
+Into a small file in your home folder.
+
+91
+00:03:29,733 --> 00:03:30,905
+We search it for the word auth.
+
+92
+00:03:31,455 --> 00:03:33,336
+That string is not encryption.
+
+93
+00:03:33,336 --> 00:03:34,716
+It is Base64.
+
+94
+00:03:34,716 --> 00:03:37,539
+Anyone who reads this file has your password.
+
+95
+00:03:37,539 --> 00:03:38,793
+Treat it like a key.
+
+96
+00:03:39,343 --> 00:03:40,840
+Now we build the image,
+
+97
+00:03:40,840 --> 00:03:42,728
+and name it for the registry.
+
+98
+00:03:42,728 --> 00:03:45,788
+The name has three parts: the registry address,
+
+99
+00:03:45,788 --> 00:03:46,764
+the repository,
+
+100
+00:03:46,764 --> 00:03:47,545
+and the tag.
+
+101
+00:03:47,545 --> 00:03:49,498
+-q keeps the output short.
+
+102
+00:03:50,048 --> 00:03:53,483
+Push. Docker sends each layer, and the registry stores it.
+
+103
+00:04:19,333 --> 00:04:24,581
+The last line is the digest. That long number is the fingerprint of this exact image.
+
+104
+00:04:25,131 --> 00:04:29,163
+What does the registry hold now? We ask for the tags of our repository.
+
+105
+00:04:29,713 --> 00:04:31,526
+One repository, one tag.
+
+106
+00:04:32,076 --> 00:04:33,494
+A tag is only a label,
+
+107
+00:04:33,494 --> 00:04:34,848
+and a label can move.
+
+108
+00:04:34,848 --> 00:04:36,267
+We add a second label,
+
+109
+00:04:36,267 --> 00:04:36,718
+latest,
+
+110
+00:04:36,718 --> 00:04:37,879
+to the same image.
+
+111
+00:04:38,429 --> 00:04:42,695
+And push it. Every layer already exists. Only a new label is stored.
+
+112
+00:04:46,745 --> 00:04:49,924
+Now the digest of the tag 1.0.0.
+
+113
+00:04:50,474 --> 00:04:54,186
+And the digest of latest. The same. Two labels, one image.
+
+114
+00:04:54,736 --> 00:04:59,707
+Now a new version. One small change: a label line, added to the Dockerfile.
+
+115
+00:05:00,257 --> 00:05:04,438
+We build version 1.0.1. Only the last layer is new.
+
+116
+00:05:07,688 --> 00:05:08,541
+We push it.
+
+117
+00:05:17,991 --> 00:05:19,719
+We move latest to the new version.
+
+118
+00:05:22,369 --> 00:05:23,692
+And push latest again.
+
+119
+00:05:30,642 --> 00:05:33,949
+Now compare. The digest of 1.0.0.
+
+120
+00:05:34,499 --> 00:05:36,182
+And the digest of latest.
+
+121
+00:05:36,182 --> 00:05:36,855
+Different.
+
+122
+00:05:36,855 --> 00:05:37,731
+Latest moved.
+
+123
+00:05:37,731 --> 00:05:39,751
+The old digest did not change,
+
+124
+00:05:39,751 --> 00:05:40,963
+and it never will.
+
+125
+00:05:41,513 --> 00:05:44,608
+That is why production must never trust latest.
+
+126
+00:05:44,608 --> 00:05:46,188
+To be sure of what runs,
+
+127
+00:05:46,188 --> 00:05:47,176
+pull by digest.
+
+128
+00:05:47,176 --> 00:05:48,229
+We run the pull,
+
+129
+00:05:48,229 --> 00:05:51,390
+and give it the digest of 1.0.0.
+
+130
+00:05:53,340 --> 00:05:56,796
+Docker finds the image in the registry by its fingerprint.
+
+131
+00:05:57,346 --> 00:06:00,717
+And we run it, again by digest. Cloud Cart starts.
+
+132
+00:06:03,267 --> 00:06:06,595
+We wait a few seconds for Tomcat, and ask the health address.
+
+133
+00:06:15,245 --> 00:06:18,359
+Last, what happens with no credentials? We log out.
+
+134
+00:06:19,809 --> 00:06:20,876
+And try to push.
+
+135
+00:06:25,526 --> 00:06:31,030
+Refused. No basic auth credentials. The registry protects the images, as it should.
+
+136
+00:06:31,580 --> 00:06:33,905
+Cleanup. First the registry and its data.
+
+137
+00:06:39,755 --> 00:06:41,377
+Then the container we started.
+
+138
+00:06:47,227 --> 00:06:49,595
+Five mistakes you will meet in your first week.
+
+139
+00:06:50,145 --> 00:06:54,412
+Using latest in production. It moves, so you cannot say what is running.
+
+140
+00:06:54,962 --> 00:06:58,460
+Trusting a tag. A tag can be overwritten. Pin the digest.
+
+141
+00:06:59,010 --> 00:07:04,408
+Typing a password in a command, so it lands in your history. Use stdin, or a token.
+
+142
+00:07:04,958 --> 00:07:09,246
+Sharing the config.json, or committing it. It holds your login.
+
+143
+00:07:09,796 --> 00:07:13,721
+Never cleaning up. Old images and test registries fill the disk.
+
+144
+00:07:15,271 --> 00:07:15,855
+Summary.
+
+145
+00:07:15,855 --> 00:07:17,681
+A registry stores images.
+
+146
+00:07:17,681 --> 00:07:19,946
+A repository is one image name.
+
+147
+00:07:19,946 --> 00:07:21,772
+A tag is a movable label.
+
+148
+00:07:21,772 --> 00:07:24,109
+A digest is a fixed fingerprint.
+
+149
+00:07:24,109 --> 00:07:27,980
+You authenticate with the least privilege that works.
+
+150
+00:07:27,980 --> 00:07:28,930
+And you push,
+
+151
+00:07:28,930 --> 00:07:29,295
+pull,
+
+152
+00:07:29,295 --> 00:07:30,610
+and pin by digest.
+
+153
+00:07:31,160 --> 00:07:32,034
+Quick check.
+
+154
+00:07:32,584 --> 00:07:34,846
+Which can move, a tag or a digest?
+
+155
+00:07:35,396 --> 00:07:37,614
+Why does a login file need protecting?
+
+156
+00:07:38,164 --> 00:07:41,492
+What should a server that only runs images be allowed to do?
+
+157
+00:07:42,042 --> 00:07:46,544
+Objectives covered: M C twenty four, objectives one, two, and three.
+
+158
+00:07:47,094 --> 00:07:49,163
+Pause the video, and answer out loud.
+
+159
+00:07:59,713 --> 00:08:02,664
+Next lesson: scanning images for vulnerabilities,
+
+160
+00:08:02,664 --> 00:08:04,891
+reading a software bill of materials,
+
+161
+00:08:04,891 --> 00:08:07,180
+and checking where an image came from.
+
+162
+00:08:07,730 --> 00:08:11,570
+If this helped, like, share, and subscribe. See you in the next lesson.
