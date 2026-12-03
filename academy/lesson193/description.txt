@@ -1,0 +1,18 @@
+Lesson 193 of the DevOps Engineering Bootcamp: what is inside your container image, where did it come from, and has anyone changed it? You build an image with a real SBOM and provenance attached, read both from a real registry, then sign the digest and watch a tampered copy fail verification.
+
+Chapters
+0:00 Inside, origin, seal
+0:19 What to expect
+0:50 Vulnerabilities
+1:52 SBOM and provenance
+2:37 Signing
+3:17 Live: SBOM, provenance, signature
+6:49 Beginner mistakes
+7:21 Summary
+
+Covers MC24 objectives 4 and 5. The vulnerability report is an illustration; everything in the live part is a real registry and a real Docker engine.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#docker #sbom #containersecurity #devops #devopsbootcamp

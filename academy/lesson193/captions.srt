@@ -1,0 +1,707 @@
+1
+00:00:00,500 --> 00:00:02,426
+You pull an image from a registry,
+
+2
+00:00:02,426 --> 00:00:03,106
+and it runs.
+
+3
+00:00:03,106 --> 00:00:05,599
+But can you answer three questions about it?
+
+4
+00:00:06,149 --> 00:00:08,239
+What is inside it? The ingredients.
+
+5
+00:00:08,789 --> 00:00:10,709
+Where did it come from? The origin.
+
+6
+00:00:11,259 --> 00:00:13,585
+And has anyone changed it since? The seal.
+
+7
+00:00:14,135 --> 00:00:18,103
+Today you answer all three, with real files, from a real registry.
+
+8
+00:00:19,653 --> 00:00:21,076
+Here is what to expect.
+
+9
+00:00:21,076 --> 00:00:25,221
+This lesson covers objectives four and five of the registry domain.
+
+10
+00:00:25,771 --> 00:00:27,135
+Four: vulnerabilities,
+
+11
+00:00:27,135 --> 00:00:29,306
+and the software bill of materials.
+
+12
+00:00:29,306 --> 00:00:30,856
+What is inside the image,
+
+13
+00:00:30,856 --> 00:00:33,088
+and is any of it known to be broken?
+
+14
+00:00:33,638 --> 00:00:35,362
+Five: provenance and signing.
+
+15
+00:00:35,362 --> 00:00:37,145
+Where did the image come from,
+
+16
+00:00:37,145 --> 00:00:39,761
+and how do you prove that nobody changed it?
+
+17
+00:00:40,311 --> 00:00:40,949
+Then live.
+
+18
+00:00:40,949 --> 00:00:44,014
+You build an image with both documents attached,
+
+19
+00:00:44,014 --> 00:00:44,525
+push it,
+
+20
+00:00:44,525 --> 00:00:45,418
+and read them.
+
+21
+00:00:45,418 --> 00:00:46,695
+You sign the digest.
+
+22
+00:00:46,695 --> 00:00:48,930
+And you watch a tampered copy fail.
+
+23
+00:00:50,480 --> 00:00:50,856
+First,
+
+24
+00:00:50,856 --> 00:00:51,859
+vulnerabilities.
+
+25
+00:00:51,859 --> 00:00:55,305
+A vulnerability is a known flaw in a piece of software,
+
+26
+00:00:55,305 --> 00:00:57,499
+a mistake that an attacker can use.
+
+27
+00:00:58,049 --> 00:01:00,230
+Each one gets a public number,
+
+28
+00:01:00,230 --> 00:01:01,612
+a CVE identifier,
+
+29
+00:01:01,612 --> 00:01:03,066
+and a severity: low,
+
+30
+00:01:03,066 --> 00:01:03,575
+medium,
+
+31
+00:01:03,575 --> 00:01:03,939
+high,
+
+32
+00:01:03,939 --> 00:01:04,811
+or critical.
+
+33
+00:01:05,361 --> 00:01:07,734
+Your image is more than your code.
+
+34
+00:01:07,734 --> 00:01:09,060
+Look at the layers.
+
+35
+00:01:09,060 --> 00:01:10,246
+Your application.
+
+36
+00:01:10,246 --> 00:01:11,293
+Java libraries.
+
+37
+00:01:11,293 --> 00:01:13,247
+Tomcat and the Java runtime.
+
+38
+00:01:13,247 --> 00:01:14,922
+And an operating system.
+
+39
+00:01:14,922 --> 00:01:16,945
+Every layer can carry a flaw.
+
+40
+00:01:17,495 --> 00:01:20,147
+A scanner reads the list of what is inside,
+
+41
+00:01:20,147 --> 00:01:23,045
+and compares it with a database of known flaws.
+
+42
+00:01:23,045 --> 00:01:24,834
+The report names the package,
+
+43
+00:01:24,834 --> 00:01:26,129
+the version you have,
+
+44
+00:01:26,129 --> 00:01:26,931
+the severity,
+
+45
+00:01:26,931 --> 00:01:28,781
+and the version that fixes it.
+
+46
+00:01:29,331 --> 00:01:31,342
+This report is an illustration,
+
+47
+00:01:31,342 --> 00:01:35,106
+because the lab has no connection to a live flaw database.
+
+48
+00:01:35,106 --> 00:01:37,053
+Reading it works the same way.
+
+49
+00:01:37,603 --> 00:01:38,438
+Fix in order.
+
+50
+00:01:38,438 --> 00:01:39,978
+Critical and high first,
+
+51
+00:01:39,978 --> 00:01:42,417
+and only where a fixed version exists.
+
+52
+00:01:42,417 --> 00:01:45,177
+Often the fix is simply a newer base image.
+
+53
+00:01:45,727 --> 00:01:50,276
+But notice what the scanner needs first: an accurate list of what is inside.
+
+54
+00:01:50,276 --> 00:01:51,892
+That list is the next idea.
+
+55
+00:01:53,442 --> 00:01:55,231
+A software bill of materials,
+
+56
+00:01:55,231 --> 00:01:55,849
+an SBOM,
+
+57
+00:01:55,849 --> 00:01:56,651
+is that list.
+
+58
+00:01:56,651 --> 00:01:59,181
+Think of the ingredients on a food label.
+
+59
+00:01:59,731 --> 00:02:00,664
+Every package,
+
+60
+00:02:00,664 --> 00:02:02,665
+with its name and its version.
+
+61
+00:02:02,665 --> 00:02:04,399
+Operating system packages,
+
+62
+00:02:04,399 --> 00:02:05,400
+Java libraries,
+
+63
+00:02:05,400 --> 00:02:06,067
+all of it.
+
+64
+00:02:06,617 --> 00:02:07,792
+Why does it matter?
+
+65
+00:02:07,792 --> 00:02:10,698
+One day a new flaw is announced in one library.
+
+66
+00:02:10,698 --> 00:02:15,150
+With an SBOM you can answer in seconds: which of my images contain it?
+
+67
+00:02:15,700 --> 00:02:17,788
+The second document is provenance.
+
+68
+00:02:17,788 --> 00:02:19,200
+It is the build record.
+
+69
+00:02:19,200 --> 00:02:21,411
+Which file the image was built from,
+
+70
+00:02:21,411 --> 00:02:23,314
+which base image it started on,
+
+71
+00:02:23,314 --> 00:02:24,788
+and which tool built it.
+
+72
+00:02:25,338 --> 00:02:27,483
+The standard for it is called SLSA.
+
+73
+00:02:27,483 --> 00:02:30,821
+It answers one question: where did this image come from?
+
+74
+00:02:31,371 --> 00:02:36,704
+Both documents are stored in the registry, next to the image, and tied to the same digest.
+
+75
+00:02:38,254 --> 00:02:41,923
+Documents can be edited. So the third idea is a signature.
+
+76
+00:02:42,473 --> 00:02:47,551
+You have two keys. A private key, which only you hold. And a public key, which you share.
+
+77
+00:02:48,101 --> 00:02:50,449
+You sign the digest with the private key.
+
+78
+00:02:50,449 --> 00:02:53,370
+Anyone with the public key can check the signature.
+
+79
+00:02:53,920 --> 00:02:56,188
+Now change the image by one byte.
+
+80
+00:02:56,188 --> 00:02:57,493
+Its digest changes.
+
+81
+00:02:57,493 --> 00:02:59,692
+The signature no longer matches,
+
+82
+00:02:59,692 --> 00:03:01,067
+and the check fails.
+
+83
+00:03:01,617 --> 00:03:02,397
+Real tools,
+
+84
+00:03:02,397 --> 00:03:03,532
+such as cosign,
+
+85
+00:03:03,532 --> 00:03:04,667
+do exactly this,
+
+86
+00:03:04,667 --> 00:03:07,434
+and keep the signature in the registry.
+
+87
+00:03:07,434 --> 00:03:08,214
+In the lab,
+
+88
+00:03:08,214 --> 00:03:10,555
+we show the idea with openssl.
+
+89
+00:03:11,105 --> 00:03:16,567
+The rule for production: run only images that are signed by you, and pinned by digest.
+
+90
+00:03:20,117 --> 00:03:21,015
+Now the lab.
+
+91
+00:03:21,015 --> 00:03:22,961
+The same folder as before,
+
+92
+00:03:22,961 --> 00:03:26,403
+with three new helper scripts: sbom.sh,
+
+93
+00:03:26,403 --> 00:03:27,376
+prov.sh,
+
+94
+00:03:27,376 --> 00:03:28,723
+and index.sh.
+
+95
+00:03:28,723 --> 00:03:29,546
+We list it.
+
+96
+00:03:30,096 --> 00:03:31,462
+We start the registry.
+
+97
+00:03:40,012 --> 00:03:42,806
+And log in. The password comes through stdin.
+
+98
+00:03:48,956 --> 00:03:50,313
+We set two variables.
+
+99
+00:03:50,313 --> 00:03:51,605
+R is the image name,
+
+100
+00:03:51,605 --> 00:03:53,090
+so commands stay short.
+
+101
+00:03:53,090 --> 00:03:54,318
+And quiet progress,
+
+102
+00:03:54,318 --> 00:03:55,932
+so the build prints less.
+
+103
+00:03:56,482 --> 00:03:58,335
+Now the important command.
+
+104
+00:03:58,335 --> 00:04:01,042
+buildx builds and pushes in one step.
+
+105
+00:04:01,042 --> 00:04:02,253
+Two flags matter.
+
+106
+00:04:02,253 --> 00:04:03,607
+--sbom equals true,
+
+107
+00:04:03,607 --> 00:04:05,815
+and provenance equals mode max.
+
+108
+00:04:05,815 --> 00:04:08,024
+Docker attaches both documents.
+
+109
+00:04:37,374 --> 00:04:41,662
+Pushed. Now we ask the registry what is stored under 1.0.0.
+
+110
+00:04:42,212 --> 00:04:43,062
+Two entries.
+
+111
+00:04:43,062 --> 00:04:44,266
+The image itself,
+
+112
+00:04:44,266 --> 00:04:46,390
+for Linux on AMD64.
+
+113
+00:04:46,390 --> 00:04:47,594
+And a second one,
+
+114
+00:04:47,594 --> 00:04:48,799
+platform unknown.
+
+115
+00:04:48,799 --> 00:04:50,498
+That is the attestation.
+
+116
+00:04:50,498 --> 00:04:52,836
+That is where the documents live.
+
+117
+00:04:53,386 --> 00:04:57,716
+Let us read the SBOM. This script lists every package. First, how many?
+
+118
+00:05:03,666 --> 00:05:07,442
+Two hundred and one packages, inside one small web image.
+
+119
+00:05:07,992 --> 00:05:11,014
+Now we look for three that matter to us.
+
+120
+00:05:11,014 --> 00:05:11,467
+gson,
+
+121
+00:05:11,467 --> 00:05:12,600
+a Java library.
+
+122
+00:05:12,600 --> 00:05:14,262
+The postgres driver.
+
+123
+00:05:14,262 --> 00:05:15,395
+And openssl.
+
+124
+00:05:19,245 --> 00:05:20,292
+Name and version,
+
+125
+00:05:20,292 --> 00:05:20,785
+exactly.
+
+126
+00:05:20,785 --> 00:05:23,311
+If a flaw is announced in gson tomorrow,
+
+127
+00:05:23,311 --> 00:05:25,899
+you already know whether you are affected,
+
+128
+00:05:25,899 --> 00:05:27,501
+without scanning anything.
+
+129
+00:05:28,051 --> 00:05:30,995
+Now provenance. This script reads the build record.
+
+130
+00:05:35,545 --> 00:05:36,210
+Two facts.
+
+131
+00:05:36,210 --> 00:05:39,735
+The image was built from the file called Dockerfile.
+
+132
+00:05:39,735 --> 00:05:43,327
+And it started on the base image Tomcat 10.1.
+
+133
+00:05:43,327 --> 00:05:44,590
+That is its origin.
+
+134
+00:05:45,140 --> 00:05:46,039
+Now we sign.
+
+135
+00:05:46,039 --> 00:05:46,489
+First,
+
+136
+00:05:46,489 --> 00:05:47,537
+a private key.
+
+137
+00:05:47,537 --> 00:05:51,882
+OpenSSL makes a 2048 bit RSA key.
+
+138
+00:05:52,432 --> 00:05:54,928
+Then the public key, which we are free to share.
+
+139
+00:05:56,278 --> 00:06:00,331
+Now the digest of our image. We save it to a file, and we show it.
+
+140
+00:06:06,681 --> 00:06:09,159
+We sign that file with the private key.
+
+141
+00:06:09,159 --> 00:06:10,875
+The result is a small file,
+
+142
+00:06:10,875 --> 00:06:12,654
+two hundred fifty six bytes.
+
+143
+00:06:13,204 --> 00:06:18,730
+Verify, with the public key. Verified OK. The digest is exactly what we signed.
+
+144
+00:06:19,280 --> 00:06:23,717
+Now a mistake, or an attacker, changes the file by one single character.
+
+145
+00:06:24,267 --> 00:06:25,171
+Verify again.
+
+146
+00:06:25,171 --> 00:06:26,631
+Verification failure.
+
+147
+00:06:26,631 --> 00:06:28,299
+One character is enough.
+
+148
+00:06:28,299 --> 00:06:32,331
+This is why you verify the digest before you run an image.
+
+149
+00:06:32,881 --> 00:06:35,014
+Cleanup. The registry, and its data.
+
+150
+00:06:42,264 --> 00:06:43,971
+And the keys and files we made.
+
+151
+00:06:49,721 --> 00:06:51,300
+Five mistakes you will meet.
+
+152
+00:06:51,850 --> 00:06:52,717
+Scanning once,
+
+153
+00:06:52,717 --> 00:06:53,584
+at build time,
+
+154
+00:06:53,584 --> 00:06:54,575
+and never again.
+
+155
+00:06:54,575 --> 00:06:56,433
+New flaws are found every day.
+
+156
+00:06:56,433 --> 00:06:57,610
+Scan on a schedule.
+
+157
+00:06:58,160 --> 00:07:02,938
+Treating every flaw the same. Fix critical and high first, where a fix exists.
+
+158
+00:07:03,488 --> 00:07:08,758
+Having no SBOM. When a big flaw is announced, you cannot say which images are affected.
+
+159
+00:07:09,308 --> 00:07:14,662
+Signing a tag instead of a digest. A tag can move. Sign and verify the digest.
+
+160
+00:07:15,212 --> 00:07:20,396
+Keeping the private key in the image, or in the repository. The key must stay secret.
+
+161
+00:07:21,946 --> 00:07:22,487
+Summary.
+
+162
+00:07:22,487 --> 00:07:24,651
+A vulnerability is a known flaw,
+
+163
+00:07:24,651 --> 00:07:27,017
+with a CVE number and a severity.
+
+164
+00:07:27,017 --> 00:07:29,113
+An SBOM lists what is inside.
+
+165
+00:07:29,113 --> 00:07:32,156
+Provenance records where the image came from.
+
+166
+00:07:32,156 --> 00:07:34,726
+A signature proves it has not changed.
+
+167
+00:07:34,726 --> 00:07:37,498
+And you verify the digest before you run.
+
+168
+00:07:38,048 --> 00:07:38,923
+Quick check.
+
+169
+00:07:39,473 --> 00:07:41,009
+What does an SBOM tell you?
+
+170
+00:07:41,559 --> 00:07:43,009
+What does provenance tell you?
+
+171
+00:07:43,559 --> 00:07:47,207
+What happens to a signature when one byte of the image changes?
+
+172
+00:07:47,757 --> 00:07:51,939
+Objectives covered: MC24, objectives four and five.
+
+173
+00:07:52,489 --> 00:07:54,558
+Pause the video, and answer out loud.
+
+174
+00:08:05,108 --> 00:08:09,153
+Next lesson: a gate in the pipeline that blocks unsafe images,
+
+175
+00:08:09,153 --> 00:08:11,045
+promoting an image by digest,
+
+176
+00:08:11,045 --> 00:08:12,937
+and cleaning up the registry.
+
+177
+00:08:13,487 --> 00:08:17,327
+If this helped, like, share, and subscribe. See you in the next lesson.
