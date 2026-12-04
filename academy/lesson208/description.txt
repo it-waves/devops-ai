@@ -1,0 +1,46 @@
+The app was working yesterday. Today it is down, and everyone is looking at you. In this lesson you learn a five step method to fix any failure, and you use it on four kinds of Azure failure: identity, network, compute and deployment, plus monitoring. Then comes the mastery lab for the whole Microsoft Azure Engineering domain, with a score so you can prove your result. Everything is shown in the real Azure portal.
+
+What you will learn:
+• The five step method: read the error, find the layer, check the evidence, change one thing, test and write it down
+• Identity: why Reader cannot read blob data, and adding Storage Blob Data Reader
+• Network: reading NSG rules, removing SSH open to the world, allowing HTTPS
+• Compute: the WEBSITES_PORT app setting on App Service
+• Deployment: reading validation errors, and turning on blob versioning
+• Monitoring: a diagnostic setting that sends logs to Log Analytics
+• Mastery lab lab208 and the Mastery evidence checklist
+
+Chapters:
+0:00 Fix it like a professional
+0:25 What to expect
+0:54 The five step method
+1:28 The broken app
+2:04 Layer 1: identity
+2:39 Demo: fix the role
+3:20 Layer 2: network
+3:55 Demo: fix the NSG
+4:50 Layer 3: compute
+5:25 Demo: web app port
+6:04 Layer 4: deployment
+6:40 Demo: read the error
+7:53 Monitoring
+8:10 Demo: diagnostic setting
+8:50 Your mastery lab
+9:56 Mastery evidence
+10:33 Cleanup
+10:41 Demo: delete the group
+11:20 Beginner mistakes
+11:42 Summary
+
+Lab files: https://github.com/it-waves/devops-ai/tree/work/academy/lab/lab208 (setup.sh, check.sh, clean.sh). Honest note: the lab scripts have only been logic tested with a stand in, not run on a real Azure subscription, so treat the lab as UNVERIFIED and tell us in the comments if anything differs in your Cloud Shell.
+
+What was created and deleted: a small broken app in one temporary resource group (a managed identity, a Log Analytics workspace, a network security group, a free F1 App Service plan and web app, and a storage account), fixed live in the portal, then the whole resource group was deleted. Account, tenant and subscription details are hidden in every frame.
+
+Covers MC27 objective 9 and the domain mastery evidence of the DevOps Engineering Bootcamp (Microsoft Azure Engineering).
+
+Previous: Azure Monitor, Key Vault, Managed Identities and Bicep for Beginners (Lesson 207): https://youtu.be/0CTWlntka-8
+Next: Cloud Networking and Security, the next domain of the bootcamp.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#Azure #AzureTroubleshooting #NSG #AppService #DevOps #CloudEngineering #DevOpsSimplified
