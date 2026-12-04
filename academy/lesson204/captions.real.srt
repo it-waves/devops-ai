@@ -1,0 +1,879 @@
+1
+00:00:00,500 --> 00:00:02,504
+Day one on a new cloud account.
+
+2
+00:00:02,504 --> 00:00:04,056
+You can create anything,
+
+3
+00:00:04,056 --> 00:00:04,768
+in seconds.
+
+4
+00:00:04,768 --> 00:00:06,772
+And that is exactly the danger.
+
+5
+00:00:07,322 --> 00:00:08,646
+One wrong permission,
+
+6
+00:00:08,646 --> 00:00:11,104
+and a stranger can change your servers.
+
+7
+00:00:11,104 --> 00:00:12,554
+One forgotten resource,
+
+8
+00:00:12,554 --> 00:00:14,257
+and the bill surprises you.
+
+9
+00:00:14,257 --> 00:00:15,643
+One open network rule,
+
+10
+00:00:15,643 --> 00:00:18,543
+and the whole internet can knock on your door.
+
+11
+00:00:19,093 --> 00:00:19,472
+Today,
+
+12
+00:00:19,472 --> 00:00:20,671
+on Microsoft Azure,
+
+13
+00:00:20,671 --> 00:00:23,069
+you put the safeguards in place first.
+
+14
+00:00:23,069 --> 00:00:24,205
+Your subscription,
+
+15
+00:00:24,205 --> 00:00:25,215
+who can do what,
+
+16
+00:00:25,215 --> 00:00:25,783
+a budget,
+
+17
+00:00:25,783 --> 00:00:28,181
+and a private network with a firewall.
+
+18
+00:00:29,731 --> 00:00:31,217
+Here is what to expect.
+
+19
+00:00:31,217 --> 00:00:34,901
+This is the first lesson of the Azure Engineering domain.
+
+20
+00:00:34,901 --> 00:00:36,387
+Objectives one and two.
+
+21
+00:00:36,937 --> 00:00:41,054
+Part one. Subscriptions, role based access control, and budgets.
+
+22
+00:00:41,604 --> 00:00:45,530
+Part two. Virtual networks, subnets, and network security groups.
+
+23
+00:00:46,080 --> 00:00:47,843
+We use the real Azure portal.
+
+24
+00:00:47,843 --> 00:00:49,120
+We look at the pages,
+
+25
+00:00:49,120 --> 00:00:51,308
+and the one thing we create is free,
+
+26
+00:00:51,308 --> 00:00:53,376
+and we delete it before we finish.
+
+27
+00:00:54,926 --> 00:00:55,301
+First,
+
+28
+00:00:55,301 --> 00:00:55,802
+the map.
+
+29
+00:00:55,802 --> 00:00:58,616
+Everything in Azure lives inside a hierarchy,
+
+30
+00:00:58,616 --> 00:01:00,430
+and permissions flow down it.
+
+31
+00:01:00,980 --> 00:01:06,420
+At the top, your Microsoft Entra tenant. That is your organization, and its identities.
+
+32
+00:01:06,970 --> 00:01:11,514
+Below it, management groups, which let a company organize many subscriptions.
+
+33
+00:01:12,064 --> 00:01:17,013
+Then the subscription. This is the billing boundary, and the main container you work in.
+
+34
+00:01:17,563 --> 00:01:19,044
+Inside a subscription,
+
+35
+00:01:19,044 --> 00:01:20,121
+resource groups.
+
+36
+00:01:20,121 --> 00:01:22,006
+A folder for related things.
+
+37
+00:01:22,006 --> 00:01:23,151
+And inside those,
+
+38
+00:01:23,151 --> 00:01:24,834
+the resources themselves,
+
+39
+00:01:24,834 --> 00:01:26,651
+like a network or a server.
+
+40
+00:01:27,201 --> 00:01:32,684
+The rule to remember. Access and policies set high up are inherited by everything below.
+
+41
+00:01:34,234 --> 00:01:36,346
+Here is the real Subscriptions page.
+
+42
+00:01:36,896 --> 00:01:41,291
+Each row is a subscription, with its name, and its I D, which we keep hidden.
+
+43
+00:01:43,041 --> 00:01:48,289
+My role shows what I can do here. Owner, which is the highest role, so I must be careful.
+
+44
+00:01:50,039 --> 00:01:54,476
+And the parent management group, here the tenant root group, the very top of the tree.
+
+45
+00:01:57,226 --> 00:02:02,239
+Now, who can do what. Azure uses role based access control, RBAC.
+
+46
+00:02:02,789 --> 00:02:05,601
+A role assignment answers three questions.
+
+47
+00:02:05,601 --> 00:02:05,868
+Who?
+
+48
+00:02:05,868 --> 00:02:07,943
+That is the security principal,
+
+49
+00:02:07,943 --> 00:02:08,412
+a user,
+
+50
+00:02:08,412 --> 00:02:08,947
+a group,
+
+51
+00:02:08,947 --> 00:02:10,152
+or an application.
+
+52
+00:02:10,152 --> 00:02:10,487
+What?
+
+53
+00:02:10,487 --> 00:02:11,625
+That is the role.
+
+54
+00:02:11,625 --> 00:02:12,294
+And where?
+
+55
+00:02:12,294 --> 00:02:13,499
+That is the scope.
+
+56
+00:02:14,049 --> 00:02:16,247
+Three roles cover most beginners.
+
+57
+00:02:16,247 --> 00:02:17,846
+Owner can do everything,
+
+58
+00:02:17,846 --> 00:02:20,111
+including giving access to others.
+
+59
+00:02:20,111 --> 00:02:23,043
+Contributor can create and change resources,
+
+60
+00:02:23,043 --> 00:02:24,575
+but cannot give access.
+
+61
+00:02:24,575 --> 00:02:25,974
+Reader can only look.
+
+62
+00:02:26,524 --> 00:02:28,490
+The principle is least privilege.
+
+63
+00:02:28,490 --> 00:02:29,860
+Give the smallest role,
+
+64
+00:02:29,860 --> 00:02:31,170
+at the smallest scope,
+
+65
+00:02:31,170 --> 00:02:32,540
+that gets the job done.
+
+66
+00:02:34,090 --> 00:02:39,295
+Here is the real Access control page of the subscription. IAM, in Azure words.
+
+67
+00:02:39,845 --> 00:02:40,409
+The tabs.
+
+68
+00:02:40,409 --> 00:02:41,223
+Check access,
+
+69
+00:02:41,223 --> 00:02:42,915
+to see what someone can do.
+
+70
+00:02:42,915 --> 00:02:43,980
+Role assignments,
+
+71
+00:02:43,980 --> 00:02:45,233
+to see who has what.
+
+72
+00:02:45,233 --> 00:02:45,859
+And Roles,
+
+73
+00:02:45,859 --> 00:02:46,736
+the full list.
+
+74
+00:02:48,486 --> 00:02:49,489
+To grant access,
+
+75
+00:02:49,489 --> 00:02:50,367
+you press Add,
+
+76
+00:02:50,367 --> 00:02:51,934
+then Add role assignment.
+
+77
+00:02:51,934 --> 00:02:52,624
+We open it,
+
+78
+00:02:52,624 --> 00:02:54,630
+and we will not assign anything.
+
+79
+00:02:56,380 --> 00:02:57,672
+Step one is the role.
+
+80
+00:02:57,672 --> 00:02:59,579
+Reader is the first one listed,
+
+81
+00:02:59,579 --> 00:03:00,564
+view everything,
+
+82
+00:03:00,564 --> 00:03:01,487
+change nothing.
+
+83
+00:03:01,487 --> 00:03:03,763
+There are hundreds of built in roles,
+
+84
+00:03:03,763 --> 00:03:04,871
+so use the search.
+
+85
+00:03:06,621 --> 00:03:07,172
+Step two,
+
+86
+00:03:07,172 --> 00:03:07,907
+the members,
+
+87
+00:03:07,907 --> 00:03:09,010
+who gets the role.
+
+88
+00:03:09,010 --> 00:03:09,746
+Then review,
+
+89
+00:03:09,746 --> 00:03:10,419
+and assign.
+
+90
+00:03:10,419 --> 00:03:10,971
+Remember,
+
+91
+00:03:10,971 --> 00:03:11,216
+who,
+
+92
+00:03:11,216 --> 00:03:11,522
+what,
+
+93
+00:03:11,522 --> 00:03:11,890
+where.
+
+94
+00:03:14,640 --> 00:03:15,600
+Next safeguard,
+
+95
+00:03:15,600 --> 00:03:15,984
+money.
+
+96
+00:03:15,984 --> 00:03:16,560
+In Azure,
+
+97
+00:03:16,560 --> 00:03:19,440
+a budget is a monthly amount that you choose,
+
+98
+00:03:19,440 --> 00:03:20,208
+with alerts.
+
+99
+00:03:20,758 --> 00:03:23,964
+A budget does not stop your resources by itself.
+
+100
+00:03:23,964 --> 00:03:24,832
+It warns you,
+
+101
+00:03:24,832 --> 00:03:25,433
+by email,
+
+102
+00:03:25,433 --> 00:03:27,770
+when spending reaches a percentage,
+
+103
+00:03:27,770 --> 00:03:28,505
+like fifty,
+
+104
+00:03:28,505 --> 00:03:28,972
+ninety,
+
+105
+00:03:28,972 --> 00:03:29,974
+or one hundred.
+
+106
+00:03:30,524 --> 00:03:31,955
+So create one on day one,
+
+107
+00:03:31,955 --> 00:03:33,443
+at the subscription scope,
+
+108
+00:03:33,443 --> 00:03:36,305
+with a small amount that you are comfortable with.
+
+109
+00:03:36,855 --> 00:03:40,034
+And use Cost analysis, to see which resource is spending.
+
+110
+00:03:41,584 --> 00:03:46,064
+Here is the real create budget page, from the subscription's Budgets menu.
+
+111
+00:03:46,614 --> 00:03:49,963
+You give it a name. Make it obvious, like monthly budget.
+
+112
+00:03:51,713 --> 00:03:54,764
+The reset period. Monthly is the usual choice.
+
+113
+00:03:56,514 --> 00:03:58,953
+And the creation and expiration dates.
+
+114
+00:03:58,953 --> 00:04:00,364
+Next comes the amount,
+
+115
+00:04:00,364 --> 00:04:01,969
+and the alert conditions.
+
+116
+00:04:01,969 --> 00:04:02,803
+We stop here,
+
+117
+00:04:02,803 --> 00:04:04,407
+since nothing is created.
+
+118
+00:04:07,157 --> 00:04:12,469
+Part two, the network. A virtual network, a VNet, is your private network in Azure.
+
+119
+00:04:13,019 --> 00:04:14,830
+It has an address space,
+
+120
+00:04:14,830 --> 00:04:16,868
+written in CIDR notation.
+
+121
+00:04:16,868 --> 00:04:17,773
+For example,
+
+122
+00:04:17,773 --> 00:04:20,113
+10.0.0.0,
+
+123
+00:04:20,113 --> 00:04:21,170
+/16.
+
+124
+00:04:21,170 --> 00:04:26,075
+That means 65,536 addresses.
+
+125
+00:04:26,625 --> 00:04:29,258
+You cut the address space into subnets.
+
+126
+00:04:29,258 --> 00:04:32,296
+A subnet like 10.0.0.0,
+
+127
+00:04:32,296 --> 00:04:36,077
+/24 holds 256 addresses.
+
+128
+00:04:36,077 --> 00:04:38,508
+Azure keeps five of them for itself.
+
+129
+00:04:39,058 --> 00:04:39,877
+Why subnets?
+
+130
+00:04:39,877 --> 00:04:41,107
+To separate tiers.
+
+131
+00:04:41,107 --> 00:04:42,405
+Web servers in one,
+
+132
+00:04:42,405 --> 00:04:43,840
+databases in another,
+
+133
+00:04:43,840 --> 00:04:45,479
+each with its own rules.
+
+134
+00:04:46,029 --> 00:04:46,987
+Two more ideas.
+
+135
+00:04:46,987 --> 00:04:49,222
+Peering joins two VNets privately.
+
+136
+00:04:49,222 --> 00:04:54,715
+And private endpoints let you reach services like storage over your private addresses,
+
+137
+00:04:54,715 --> 00:04:56,248
+not the public internet.
+
+138
+00:04:57,798 --> 00:05:00,529
+Here is the real create virtual network page.
+
+139
+00:05:01,079 --> 00:05:03,020
+The tab to open is Address space.
+
+140
+00:05:04,770 --> 00:05:08,141
+Here is the address space, with its starting address, and its size.
+
+141
+00:05:09,891 --> 00:05:11,336
+The size /16,
+
+142
+00:05:11,336 --> 00:05:14,728
+65,536 addresses,
+
+143
+00:05:14,728 --> 00:05:15,608
+shown for you.
+
+144
+00:05:17,358 --> 00:05:22,286
+And Add a subnet, where you cut it into smaller pieces. Again, we do not create it.
+
+145
+00:05:25,036 --> 00:05:30,583
+A network needs a firewall. In Azure, that is the network security group, an NSG.
+
+146
+00:05:31,133 --> 00:05:32,429
+It is a list of rules,
+
+147
+00:05:32,429 --> 00:05:34,551
+and each rule has a priority number.
+
+148
+00:05:34,551 --> 00:05:36,614
+The lowest number is checked first,
+
+149
+00:05:36,614 --> 00:05:38,087
+and the first match wins.
+
+150
+00:05:38,637 --> 00:05:43,181
+Each rule says source, destination, port, protocol, and allow or deny.
+
+151
+00:05:43,731 --> 00:05:47,230
+You attach it to a subnet, or to a single network interface.
+
+152
+00:05:47,780 --> 00:05:52,665
+And it is stateful. If you allow a request in, the reply goes out automatically.
+
+153
+00:05:54,215 --> 00:05:55,515
+To see one for real,
+
+154
+00:05:55,515 --> 00:05:58,115
+I created a free network security group,
+
+155
+00:05:58,115 --> 00:06:00,064
+in a temporary resource group.
+
+156
+00:06:00,064 --> 00:06:02,599
+A network security group costs nothing.
+
+157
+00:06:03,149 --> 00:06:05,418
+These are the default inbound rules,
+
+158
+00:06:05,418 --> 00:06:06,931
+which you cannot delete.
+
+159
+00:06:06,931 --> 00:06:08,760
+Priority 65,000.
+
+160
+00:06:10,510 --> 00:06:15,566
+Allow virtual network inbound, so resources in the same network can talk to each other.
+
+161
+00:06:17,316 --> 00:06:18,686
+And the important one.
+
+162
+00:06:18,686 --> 00:06:19,745
+Deny all inbound.
+
+163
+00:06:19,745 --> 00:06:22,298
+Anything not allowed above it is blocked.
+
+164
+00:06:22,298 --> 00:06:23,170
+So by default,
+
+165
+00:06:23,170 --> 00:06:25,038
+the internet cannot reach you.
+
+166
+00:06:26,788 --> 00:06:28,783
+Below are the outbound defaults.
+
+167
+00:06:28,783 --> 00:06:30,964
+Traffic to the internet is allowed,
+
+168
+00:06:30,964 --> 00:06:33,146
+and the final rule denies the rest.
+
+169
+00:06:35,896 --> 00:06:40,653
+To let traffic in, you add your own rule, with a number lower than 65,000.
+
+170
+00:06:41,203 --> 00:06:45,065
+The source. Any, or better, your own IP address, or a service tag.
+
+171
+00:06:46,815 --> 00:06:49,286
+The service and the destination port.
+
+172
+00:06:49,286 --> 00:06:52,224
+The panel starts with 8080.
+
+173
+00:06:52,224 --> 00:06:55,296
+For web traffic you would use 443,
+
+174
+00:06:55,296 --> 00:06:56,031
+for HTTP S.
+
+175
+00:06:57,781 --> 00:07:02,901
+Then protocol, action, a priority, and a name. We close it without adding anything.
+
+176
+00:07:04,651 --> 00:07:06,181
+One rule to remember.
+
+177
+00:07:06,181 --> 00:07:08,585
+Never open SSH or RDP to Any,
+
+178
+00:07:08,585 --> 00:07:10,333
+from the whole internet.
+
+179
+00:07:10,333 --> 00:07:12,373
+Allow only your own address.
+
+180
+00:07:13,923 --> 00:07:16,824
+Cleanup. Nothing may be left running, or left behind.
+
+181
+00:07:17,374 --> 00:07:22,622
+In Azure, the easy way is to delete the resource group. It deletes everything inside it.
+
+182
+00:07:23,172 --> 00:07:25,034
+You type the name of the group,
+
+183
+00:07:25,034 --> 00:07:25,695
+to confirm.
+
+184
+00:07:25,695 --> 00:07:27,437
+This is the real delete pane,
+
+185
+00:07:27,437 --> 00:07:29,359
+for the temporary group we made.
+
+186
+00:07:31,109 --> 00:07:32,647
+And Azure asks once more,
+
+187
+00:07:32,647 --> 00:07:34,492
+because deleting is permanent.
+
+188
+00:07:34,492 --> 00:07:35,168
+After that,
+
+189
+00:07:35,168 --> 00:07:36,275
+the group is gone,
+
+190
+00:07:36,275 --> 00:07:37,936
+and so is everything in it.
+
+191
+00:07:40,686 --> 00:07:42,755
+Five beginner mistakes, in this lesson.
+
+192
+00:07:43,305 --> 00:07:46,676
+Giving Owner to everyone, instead of Reader or Contributor.
+
+193
+00:07:47,226 --> 00:07:51,386
+Granting access at the whole subscription, when one resource group was enough.
+
+194
+00:07:51,936 --> 00:07:54,816
+Skipping the budget, and finding out from the invoice.
+
+195
+00:07:55,366 --> 00:07:57,841
+Opening a port to Any, from the whole internet.
+
+196
+00:07:58,391 --> 00:08:01,399
+And forgetting to delete the resource group after a lab.
+
+197
+00:08:02,949 --> 00:08:03,469
+Summary.
+
+198
+00:08:03,469 --> 00:08:05,029
+The hierarchy is tenant,
+
+199
+00:08:05,029 --> 00:08:06,134
+management group,
+
+200
+00:08:06,134 --> 00:08:06,979
+subscription,
+
+201
+00:08:06,979 --> 00:08:07,955
+resource group,
+
+202
+00:08:07,955 --> 00:08:08,540
+resource.
+
+203
+00:08:08,540 --> 00:08:09,515
+RBAC is who,
+
+204
+00:08:09,515 --> 00:08:09,840
+what,
+
+205
+00:08:09,840 --> 00:08:10,490
+and where,
+
+206
+00:08:10,490 --> 00:08:12,635
+and you give the least privilege.
+
+207
+00:08:12,635 --> 00:08:14,845
+A budget warns you about spending.
+
+208
+00:08:14,845 --> 00:08:16,925
+A VNet is your private network,
+
+209
+00:08:16,925 --> 00:08:18,031
+cut into subnets.
+
+210
+00:08:18,031 --> 00:08:20,956
+And a network security group is the firewall,
+
+211
+00:08:20,956 --> 00:08:22,841
+lowest priority number first,
+
+212
+00:08:22,841 --> 00:08:24,986
+with deny all inbound by default.
+
+213
+00:08:25,536 --> 00:08:26,411
+Quick check.
+
+214
+00:08:26,961 --> 00:08:29,414
+What three things does a role assignment contain?
+
+215
+00:08:29,964 --> 00:08:33,612
+Which priority number is checked first, a low one or a high one?
+
+216
+00:08:34,162 --> 00:08:37,213
+What is the easiest way to remove everything from a lab?
+
+217
+00:08:37,763 --> 00:08:41,902
+Objectives covered: MC27, objectives one and two.
+
+218
+00:08:42,452 --> 00:08:44,521
+Pause the video, and answer out loud.
+
+219
+00:08:55,071 --> 00:08:59,892
+Next: lesson 205. Virtual machines, App Service, and storage.
+
+220
+00:09:00,442 --> 00:09:03,813
+If this helped, like, share, and subscribe, so you do not miss it.

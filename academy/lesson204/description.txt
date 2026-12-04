@@ -1,0 +1,39 @@
+Day one on a new Azure account: set the safeguards first. In this lesson you learn how an Azure subscription is organized, who can do what with role based access control (RBAC), how to set a budget alert, and how to build a private network with virtual networks (VNets), subnets and network security groups (NSGs). Everything is shown in the real Azure portal.
+
+What you will learn:
+• The Azure hierarchy: tenant, management group, subscription, resource group, resource
+• RBAC: who, what role, which scope; Owner, Contributor, Reader; least privilege
+• Budgets and cost alerts
+• Virtual networks, CIDR address space, subnets, peering, private endpoints
+• Network security groups: priorities, default rules, stateful filtering, adding a rule
+• Cleanup: delete the resource group
+
+Chapters:
+0:00 Why safeguards come first
+0:29 What to expect
+0:54 The Azure hierarchy
+1:33 Live: subscriptions
+1:56 RBAC: who, what, where
+2:33 Live: access control
+3:14 Budgets
+3:41 Live: create a budget
+4:06 Virtual networks and subnets
+4:57 Live: create a VNet
+5:24 Network security groups
+5:53 Live: default rules
+6:35 Live: add a rule
+7:13 Cleanup
+7:40 Beginner mistakes
+8:02 Summary
+
+Free resources only: the one thing created in this lesson is a free network security group inside a temporary resource group, and the resource group was deleted at the end. Account and tenant details are hidden in every frame.
+
+Covers MC27 objectives 1 and 2 of the DevOps Engineering Bootcamp (Microsoft Azure Engineering).
+
+Previous: Troubleshoot AWS Failures (Lesson 203): https://youtu.be/v349UxNKwyg
+Next: Lesson 205, virtual machines, App Service and storage.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#Azure #AzureRBAC #AzureVirtualNetwork #NSG #DevOps #CloudEngineering #DevOpsSimplified
