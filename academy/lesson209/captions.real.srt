@@ -1,0 +1,1075 @@
+1
+00:00:00,500 --> 00:00:04,105
+Your app is in the cloud. But who can reach it? And what can it reach?
+
+2
+00:00:04,655 --> 00:00:07,544
+Every cloud security story starts with one idea.
+
+3
+00:00:07,544 --> 00:00:08,927
+Some things are public,
+
+4
+00:00:08,927 --> 00:00:10,612
+and some things are private,
+
+5
+00:00:10,612 --> 00:00:14,042
+and traffic crosses between them only where you allow it.
+
+6
+00:00:14,592 --> 00:00:19,755
+Today you learn how that works. Subnets, route tables, NAT, and security rules.
+
+7
+00:00:20,305 --> 00:00:23,633
+And you build it for real, in the Azure portal, step by step.
+
+8
+00:00:25,183 --> 00:00:26,664
+Here is what to expect.
+
+9
+00:00:26,664 --> 00:00:30,592
+The first lesson of the Cloud Networking and Security domain.
+
+10
+00:00:30,592 --> 00:00:32,074
+Objectives one and two.
+
+11
+00:00:32,624 --> 00:00:37,722
+First, the big picture. Public and private, and the four tools that control traffic.
+
+12
+00:00:38,272 --> 00:00:39,371
+Then a real demo.
+
+13
+00:00:39,371 --> 00:00:41,632
+A virtual network with two subnets,
+
+14
+00:00:41,632 --> 00:00:42,537
+a route table,
+
+15
+00:00:42,537 --> 00:00:44,411
+and a network security group,
+
+16
+00:00:44,411 --> 00:00:44,992
+all free.
+
+17
+00:00:45,542 --> 00:00:47,683
+We also look at a NAT gateway.
+
+18
+00:00:47,683 --> 00:00:48,687
+It is not free,
+
+19
+00:00:48,687 --> 00:00:49,758
+so we only look,
+
+20
+00:00:49,758 --> 00:00:51,163
+and I say so plainly.
+
+21
+00:00:51,163 --> 00:00:52,902
+Then we delete everything.
+
+22
+00:00:54,452 --> 00:00:59,423
+Start with the picture. A network is a set of addresses, and your servers sit inside it.
+
+23
+00:00:59,973 --> 00:01:02,913
+Some servers must be reachable from the internet.
+
+24
+00:01:02,913 --> 00:01:03,514
+A website,
+
+25
+00:01:03,514 --> 00:01:04,234
+for example.
+
+26
+00:01:04,234 --> 00:01:05,434
+We call that public.
+
+27
+00:01:05,984 --> 00:01:07,716
+Most servers should not be.
+
+28
+00:01:07,716 --> 00:01:08,422
+A database,
+
+29
+00:01:08,422 --> 00:01:08,935
+a queue,
+
+30
+00:01:08,935 --> 00:01:10,218
+an internal service.
+
+31
+00:01:10,218 --> 00:01:11,565
+We call that private.
+
+32
+00:01:11,565 --> 00:01:15,285
+Nobody on the internet can start a conversation with them.
+
+33
+00:01:15,835 --> 00:01:18,561
+But a private server still needs to go out.
+
+34
+00:01:18,561 --> 00:01:19,828
+To download updates,
+
+35
+00:01:19,828 --> 00:01:20,969
+or to call an API.
+
+36
+00:01:20,969 --> 00:01:22,553
+That is outbound traffic,
+
+37
+00:01:22,553 --> 00:01:24,518
+and it needs a controlled door.
+
+38
+00:01:25,068 --> 00:01:26,590
+So you design three things.
+
+39
+00:01:26,590 --> 00:01:27,605
+Where servers sit,
+
+40
+00:01:27,605 --> 00:01:29,071
+how traffic finds its way,
+
+41
+00:01:29,071 --> 00:01:30,593
+and who is allowed through.
+
+42
+00:01:32,143 --> 00:01:32,702
+In Azure,
+
+43
+00:01:32,702 --> 00:01:35,184
+the network is called a virtual network.
+
+44
+00:01:35,184 --> 00:01:37,480
+It is your own private address space,
+
+45
+00:01:37,480 --> 00:01:38,287
+inside Azure.
+
+46
+00:01:38,837 --> 00:01:41,149
+You choose a range of addresses,
+
+47
+00:01:41,149 --> 00:01:42,810
+written in CI D R form,
+
+48
+00:01:42,810 --> 00:01:46,422
+like 10.0.0.0/16.
+
+49
+00:01:46,422 --> 00:01:50,250
+The number after the slash says how big the range is.
+
+50
+00:01:50,800 --> 00:01:53,281
+Then you cut that range into subnets.
+
+51
+00:01:53,281 --> 00:01:55,158
+A subnet is a smaller piece,
+
+52
+00:01:55,158 --> 00:01:56,231
+for one purpose.
+
+53
+00:01:56,231 --> 00:01:57,572
+One for web servers,
+
+54
+00:01:57,572 --> 00:01:58,779
+one for databases.
+
+55
+00:01:59,329 --> 00:02:02,727
+Azure keeps five addresses in every subnet for itself.
+
+56
+00:02:02,727 --> 00:02:04,614
+So a /24 subnet,
+
+57
+00:02:04,614 --> 00:02:07,257
+which has 256 addresses,
+
+58
+00:02:07,257 --> 00:02:09,270
+gives you 251.
+
+59
+00:02:10,820 --> 00:02:12,306
+Here is the real portal.
+
+60
+00:02:12,306 --> 00:02:14,968
+I created a resource group for this lesson,
+
+61
+00:02:14,968 --> 00:02:16,639
+and then a virtual network.
+
+62
+00:02:16,639 --> 00:02:19,425
+The important choices are the resource group,
+
+63
+00:02:19,425 --> 00:02:19,982
+the name,
+
+64
+00:02:19,982 --> 00:02:20,911
+and the region.
+
+65
+00:02:21,461 --> 00:02:23,191
+Open the virtual network,
+
+66
+00:02:23,191 --> 00:02:24,091
+then Subnets.
+
+67
+00:02:24,091 --> 00:02:26,306
+Azure created one subnet for us,
+
+68
+00:02:26,306 --> 00:02:27,344
+called default,
+
+69
+00:02:27,344 --> 00:02:30,735
+10.0.0.0/24.
+
+70
+00:02:30,735 --> 00:02:33,919
+Two hundred fifty one addresses are available.
+
+71
+00:02:35,669 --> 00:02:38,357
+Let us add a second subnet. Press plus subnet.
+
+72
+00:02:38,907 --> 00:02:41,552
+Give it a name that says what it is for.
+
+73
+00:02:41,552 --> 00:02:42,544
+Private subnet.
+
+74
+00:02:42,544 --> 00:02:46,907
+The next range is 10.0.1.0/24.
+
+75
+00:02:48,657 --> 00:02:50,838
+Further down are advanced options,
+
+76
+00:02:50,838 --> 00:02:53,275
+like service endpoints and delegation.
+
+77
+00:02:53,275 --> 00:02:54,878
+Leave them alone for now.
+
+78
+00:02:54,878 --> 00:02:55,520
+Press add,
+
+79
+00:02:55,520 --> 00:02:58,919
+and Azure creates the second subnet in a few seconds.
+
+80
+00:03:01,669 --> 00:03:01,930
+Now,
+
+81
+00:03:01,930 --> 00:03:03,884
+how does traffic find its way?
+
+82
+00:03:03,884 --> 00:03:05,577
+Azure decides with routes.
+
+83
+00:03:05,577 --> 00:03:06,620
+Each route says,
+
+84
+00:03:06,620 --> 00:03:07,988
+for this destination,
+
+85
+00:03:07,988 --> 00:03:10,202
+send the traffic to that next hop.
+
+86
+00:03:10,752 --> 00:03:12,843
+Azure adds default routes for you.
+
+87
+00:03:12,843 --> 00:03:14,503
+Inside the virtual network,
+
+88
+00:03:14,503 --> 00:03:17,024
+traffic goes straight to its destination.
+
+89
+00:03:17,574 --> 00:03:19,210
+When you want to change that,
+
+90
+00:03:19,210 --> 00:03:20,563
+you build a route table,
+
+91
+00:03:20,563 --> 00:03:21,747
+with your own routes,
+
+92
+00:03:21,747 --> 00:03:23,214
+and attach it to a subnet.
+
+93
+00:03:23,214 --> 00:03:24,849
+The most specific range wins.
+
+94
+00:03:25,399 --> 00:03:27,324
+The next hop can be a gateway,
+
+95
+00:03:27,324 --> 00:03:28,158
+an appliance,
+
+96
+00:03:28,158 --> 00:03:28,992
+the internet,
+
+97
+00:03:28,992 --> 00:03:30,340
+or the special value,
+
+98
+00:03:30,340 --> 00:03:30,661
+none.
+
+99
+00:03:30,661 --> 00:03:31,366
+None means,
+
+100
+00:03:31,366 --> 00:03:31,880
+drop it.
+
+101
+00:03:31,880 --> 00:03:32,971
+It is a dead end,
+
+102
+00:03:32,971 --> 00:03:33,676
+on purpose.
+
+103
+00:03:35,226 --> 00:03:37,772
+Here is the real Create route table page.
+
+104
+00:03:37,772 --> 00:03:39,387
+Choose our resource group,
+
+105
+00:03:39,387 --> 00:03:40,319
+give it a name,
+
+106
+00:03:40,319 --> 00:03:41,561
+route table private,
+
+107
+00:03:41,561 --> 00:03:42,927
+and review and create.
+
+108
+00:03:43,477 --> 00:03:46,123
+Open it, then Routes. Empty. Press add.
+
+109
+00:03:47,873 --> 00:03:49,432
+Give the route a name,
+
+110
+00:03:49,432 --> 00:03:50,495
+block internet.
+
+111
+00:03:50,495 --> 00:03:54,890
+The destination is 0.0.0.0/0.
+
+112
+00:03:54,890 --> 00:03:56,662
+That means every address.
+
+113
+00:03:58,412 --> 00:03:59,840
+Now the next hop type.
+
+114
+00:03:59,840 --> 00:04:01,203
+Here are the choices.
+
+115
+00:04:01,203 --> 00:04:02,760
+Virtual network gateway,
+
+116
+00:04:02,760 --> 00:04:03,798
+virtual network,
+
+117
+00:04:03,798 --> 00:04:04,382
+internet,
+
+118
+00:04:04,382 --> 00:04:05,551
+virtual appliance,
+
+119
+00:04:05,551 --> 00:04:06,135
+and none.
+
+120
+00:04:07,885 --> 00:04:08,794
+I choose none,
+
+121
+00:04:08,794 --> 00:04:09,508
+on purpose.
+
+122
+00:04:09,508 --> 00:04:12,300
+This makes a dead end for internet traffic,
+
+123
+00:04:12,300 --> 00:04:15,612
+so you can see how a route table cuts a subnet off.
+
+124
+00:04:15,612 --> 00:04:21,197
+In a real design you would send this traffic to a NAT gateway or a firewall instead.
+
+125
+00:04:22,947 --> 00:04:28,621
+The portal confirms the route was added. One route, destination everything, next hop none.
+
+126
+00:04:30,371 --> 00:04:35,427
+A route table does nothing until it is attached. Open Subnets, and press associate.
+
+127
+00:04:37,177 --> 00:04:40,100
+Pick the virtual network, then open the subnet list.
+
+128
+00:04:41,850 --> 00:04:45,498
+Choose private subnet. Only the private subnet, not default.
+
+129
+00:04:47,248 --> 00:04:47,872
+Press OK.
+
+130
+00:04:47,872 --> 00:04:51,364
+The portal says it saved the route table for the subnet.
+
+131
+00:04:51,364 --> 00:04:53,733
+Now this one subnet follows our route.
+
+132
+00:04:56,483 --> 00:04:58,730
+Routes decide where traffic goes.
+
+133
+00:04:58,730 --> 00:05:01,727
+Security rules decide whether it is allowed.
+
+134
+00:05:01,727 --> 00:05:04,723
+That is the job of a network security group,
+
+135
+00:05:04,723 --> 00:05:05,336
+or NSG.
+
+136
+00:05:05,886 --> 00:05:08,026
+An NSG is a list of rules.
+
+137
+00:05:08,026 --> 00:05:10,471
+Each rule has a priority number,
+
+138
+00:05:10,471 --> 00:05:11,388
+a direction,
+
+139
+00:05:11,388 --> 00:05:11,922
+a port,
+
+140
+00:05:11,922 --> 00:05:12,763
+a protocol,
+
+141
+00:05:12,763 --> 00:05:13,451
+a source,
+
+142
+00:05:13,451 --> 00:05:14,520
+a destination,
+
+143
+00:05:14,520 --> 00:05:15,590
+and an action.
+
+144
+00:05:15,590 --> 00:05:16,660
+Allow or deny.
+
+145
+00:05:17,210 --> 00:05:20,435
+Rules are checked from the lowest number to the highest.
+
+146
+00:05:20,435 --> 00:05:21,645
+The first match wins,
+
+147
+00:05:21,645 --> 00:05:22,970
+and the checking stops.
+
+148
+00:05:23,520 --> 00:05:26,476
+Azure adds three default rules at the bottom.
+
+149
+00:05:26,476 --> 00:05:29,169
+Allow traffic inside the virtual network.
+
+150
+00:05:29,169 --> 00:05:31,140
+Allow the load balancer probe.
+
+151
+00:05:31,140 --> 00:05:33,440
+And deny everything else coming in.
+
+152
+00:05:33,990 --> 00:05:35,903
+So the safe pattern is simple.
+
+153
+00:05:35,903 --> 00:05:36,923
+Deny by default,
+
+154
+00:05:36,923 --> 00:05:39,792
+and then allow only the exact ports you need.
+
+155
+00:05:41,342 --> 00:05:44,770
+Here is the real Create network security group page.
+
+156
+00:05:44,770 --> 00:05:45,627
+Same pattern.
+
+157
+00:05:45,627 --> 00:05:46,880
+Our resource group,
+
+158
+00:05:46,880 --> 00:05:47,473
+the name,
+
+159
+00:05:47,473 --> 00:05:48,396
+NSG private,
+
+160
+00:05:48,396 --> 00:05:49,385
+and the region.
+
+161
+00:05:51,135 --> 00:05:53,460
+Validation passed, so we press create.
+
+162
+00:05:55,210 --> 00:05:57,171
+Open Inbound security rules.
+
+163
+00:05:57,171 --> 00:05:59,202
+These three are the defaults.
+
+164
+00:05:59,202 --> 00:06:01,234
+Priority 65000,
+
+165
+00:06:01,234 --> 00:06:01,934
+and above.
+
+166
+00:06:01,934 --> 00:06:03,475
+Allow virtual network,
+
+167
+00:06:03,475 --> 00:06:04,876
+allow load balancer,
+
+168
+00:06:04,876 --> 00:06:06,137
+and at the bottom,
+
+169
+00:06:06,137 --> 00:06:07,327
+deny all inbound.
+
+170
+00:06:09,077 --> 00:06:09,704
+Press add,
+
+171
+00:06:09,704 --> 00:06:11,146
+to create our own rule.
+
+172
+00:06:11,146 --> 00:06:12,965
+The form asks for the source,
+
+173
+00:06:12,965 --> 00:06:13,968
+the source port,
+
+174
+00:06:13,968 --> 00:06:14,971
+the destination,
+
+175
+00:06:14,971 --> 00:06:15,723
+the service,
+
+176
+00:06:15,723 --> 00:06:17,291
+and the destination port.
+
+177
+00:06:19,041 --> 00:06:20,313
+We allow HTTP S.
+
+178
+00:06:20,313 --> 00:06:22,936
+Destination port 443,
+
+179
+00:06:22,936 --> 00:06:24,129
+protocol TCP,
+
+180
+00:06:24,129 --> 00:06:25,162
+action allow.
+
+181
+00:06:25,162 --> 00:06:27,388
+The priority is 100,
+
+182
+00:06:27,388 --> 00:06:29,217
+which is checked first.
+
+183
+00:06:30,967 --> 00:06:31,372
+Add it.
+
+184
+00:06:31,372 --> 00:06:33,743
+The new rule sits at the top of the list,
+
+185
+00:06:33,743 --> 00:06:35,074
+above all the defaults.
+
+186
+00:06:35,074 --> 00:06:37,388
+Everything else inbound is still denied.
+
+187
+00:06:39,138 --> 00:06:40,174
+Notice one thing.
+
+188
+00:06:40,174 --> 00:06:41,271
+The source is any.
+
+189
+00:06:41,271 --> 00:06:43,403
+That is fine for a public web port.
+
+190
+00:06:43,403 --> 00:06:44,622
+For a database port,
+
+191
+00:06:44,622 --> 00:06:46,084
+you would never do this.
+
+192
+00:06:46,084 --> 00:06:48,887
+You would allow only the subnet that needs it.
+
+193
+00:06:49,437 --> 00:06:50,818
+Like the route table,
+
+194
+00:06:50,818 --> 00:06:53,579
+an NSG does nothing until you attach it.
+
+195
+00:06:53,579 --> 00:06:54,434
+Open Subnets,
+
+196
+00:06:54,434 --> 00:06:55,486
+press associate,
+
+197
+00:06:55,486 --> 00:06:57,459
+and choose the private subnet.
+
+198
+00:06:59,209 --> 00:07:02,921
+The portal confirms it saved the network security group for the subnet.
+
+199
+00:07:04,671 --> 00:07:06,613
+Back on the virtual network,
+
+200
+00:07:06,613 --> 00:07:08,278
+refresh the subnet list.
+
+201
+00:07:08,278 --> 00:07:10,637
+Now the private subnet shows both.
+
+202
+00:07:10,637 --> 00:07:12,648
+Security group NSG private,
+
+203
+00:07:12,648 --> 00:07:13,758
+and route table,
+
+204
+00:07:13,758 --> 00:07:14,591
+rt-private.
+
+205
+00:07:17,341 --> 00:07:20,445
+Remember the private server that needs to go out?
+
+206
+00:07:20,445 --> 00:07:22,725
+That is what a NAT gateway is for.
+
+207
+00:07:22,725 --> 00:07:25,576
+NAT stands for network address translation.
+
+208
+00:07:26,126 --> 00:07:27,887
+The server sends traffic out,
+
+209
+00:07:27,887 --> 00:07:31,470
+and the gateway swaps its private address for a public one.
+
+210
+00:07:31,470 --> 00:07:32,563
+Replies come back.
+
+211
+00:07:32,563 --> 00:07:36,024
+But nobody on the internet can start a connection inward.
+
+212
+00:07:36,574 --> 00:07:37,904
+One important fact.
+
+213
+00:07:37,904 --> 00:07:39,863
+A NAT gateway is billable.
+
+214
+00:07:39,863 --> 00:07:41,472
+It charges by the hour,
+
+215
+00:07:41,472 --> 00:07:42,172
+plus data.
+
+216
+00:07:42,172 --> 00:07:43,431
+So in this lesson,
+
+217
+00:07:43,431 --> 00:07:45,180
+we only look at the page.
+
+218
+00:07:45,180 --> 00:07:46,580
+We do not create it.
+
+219
+00:07:48,130 --> 00:07:51,471
+Here is the real Create NAT gateway page.
+
+220
+00:07:51,471 --> 00:07:52,714
+Notice the tabs.
+
+221
+00:07:52,714 --> 00:07:53,258
+Basics,
+
+222
+00:07:53,258 --> 00:07:54,268
+outbound I P,
+
+223
+00:07:54,268 --> 00:07:55,123
+networking,
+
+224
+00:07:55,123 --> 00:07:55,511
+tags.
+
+225
+00:07:57,261 --> 00:08:00,567
+Outbound I P is the public address that the world sees.
+
+226
+00:08:00,567 --> 00:08:06,278
+Networking is where you choose the virtual network and the subnets that should use the gateway.
+
+227
+00:08:06,278 --> 00:08:07,601
+I have not created it,
+
+228
+00:08:07,601 --> 00:08:09,464
+and I will leave this page now.
+
+229
+00:08:12,214 --> 00:08:17,462
+Now cleanup. Everything we built is in one resource group, so one delete removes it all.
+
+230
+00:08:19,012 --> 00:08:20,682
+Here is the resource group.
+
+231
+00:08:20,682 --> 00:08:21,671
+Three resources.
+
+232
+00:08:21,671 --> 00:08:23,341
+The network security group,
+
+233
+00:08:23,341 --> 00:08:24,330
+the route table,
+
+234
+00:08:24,330 --> 00:08:25,814
+and the virtual network.
+
+235
+00:08:25,814 --> 00:08:27,545
+Press delete resource group.
+
+236
+00:08:29,295 --> 00:08:32,008
+The panel lists exactly what will be deleted.
+
+237
+00:08:32,008 --> 00:08:32,972
+Three resources.
+
+238
+00:08:32,972 --> 00:08:35,503
+Check that the name is the group you made.
+
+239
+00:08:37,253 --> 00:08:39,134
+Type the group name to confirm.
+
+240
+00:08:39,134 --> 00:08:43,077
+This step exists so you never delete the wrong group by accident.
+
+241
+00:08:44,827 --> 00:08:47,515
+Azure asks one last time. This is permanent.
+
+242
+00:08:49,265 --> 00:08:50,326
+Back on the list,
+
+243
+00:08:50,326 --> 00:08:52,134
+I filter for lab209,
+
+244
+00:08:52,134 --> 00:08:53,943
+and no resource groups match.
+
+245
+00:08:53,943 --> 00:08:55,690
+Everything we built is gone,
+
+246
+00:08:55,690 --> 00:08:57,436
+and nothing is left to bill.
+
+247
+00:09:00,186 --> 00:09:02,255
+Five beginner mistakes, in this lesson.
+
+248
+00:09:02,805 --> 00:09:07,733
+Making a subnet range that overlaps another one. Plan your ranges before you build.
+
+249
+00:09:08,283 --> 00:09:13,105
+Creating a route table or an NSG, and forgetting to attach it to a subnet.
+
+250
+00:09:13,655 --> 00:09:17,409
+Opening a port to the whole internet, when only one subnet needs it.
+
+251
+00:09:17,959 --> 00:09:22,525
+Sending internet traffic to none by mistake, and then wondering why nothing works.
+
+252
+00:09:23,075 --> 00:09:26,744
+And leaving a billable NAT gateway running. Always clean up.
+
+253
+00:09:28,294 --> 00:09:28,816
+Summary.
+
+254
+00:09:28,816 --> 00:09:30,903
+A virtual network holds subnets.
+
+255
+00:09:30,903 --> 00:09:33,447
+Route tables decide where traffic goes.
+
+256
+00:09:33,447 --> 00:09:36,513
+Network security groups decide what is allowed.
+
+257
+00:09:36,513 --> 00:09:39,383
+A NAT gateway lets private servers go out,
+
+258
+00:09:39,383 --> 00:09:41,862
+and keeps the internet from coming in.
+
+259
+00:09:42,412 --> 00:09:43,287
+Quick check.
+
+260
+00:09:43,837 --> 00:09:46,994
+Why does a route table do nothing until it is attached?
+
+261
+00:09:47,544 --> 00:09:53,027
+In an NSG, which rule is checked first, priority 100, or 65000?
+
+262
+00:09:53,577 --> 00:09:55,305
+What is a NAT gateway for?
+
+263
+00:09:55,855 --> 00:09:59,780
+Objectives covered: MC28, objectives one and two.
+
+264
+00:10:00,330 --> 00:10:02,399
+Pause the video, and answer out loud.
+
+265
+00:10:12,949 --> 00:10:13,298
+Next,
+
+266
+00:10:13,298 --> 00:10:15,952
+ingress with TLS and load balancing,
+
+267
+00:10:15,952 --> 00:10:17,488
+and private endpoints.
+
+268
+00:10:17,488 --> 00:10:19,861
+Two ways to let traffic in safely.
+
+269
+00:10:20,411 --> 00:10:23,782
+If this helped, like, share, and subscribe, so you do not miss it.

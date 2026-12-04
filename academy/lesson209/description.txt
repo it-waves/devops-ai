@@ -1,0 +1,39 @@
+Your app is in the cloud. But who can reach it, and what can it reach? In this lesson you learn how traffic crosses the line between public and private in Azure, and you build it for real in the Azure portal: a virtual network with two subnets, a route table with a route, and a network security group with a rule, both attached to a subnet. We also look at the NAT gateway page, look only, because it is billable. Then we delete everything.
+
+What you will learn:
+• Public and private: what each one means, and how private servers go out safely
+• Virtual networks, CIDR ranges and subnets (and why a /24 gives 251 usable addresses)
+• Route tables: routes, next hops, and the next hop type "None"
+• Network security groups: priorities, default rules, deny by default, and an allow HTTPS rule
+• Attaching a route table and a network security group to a subnet
+• NAT gateway: what it is for, and why we only looked at it
+• Cleanup: deleting the resource group and checking it is gone
+
+Chapters:
+0:00 Public or private?
+0:25 What to expect
+0:54 Public and private
+1:32 Virtual networks and subnets
+2:10 Demo: create subnets
+3:01 Route tables
+3:35 Demo: route table
+4:56 Security groups
+5:41 Demo: NSG rule
+7:17 NAT gateway
+7:48 Look only: NAT page
+8:12 Cleanup
+8:19 Demo: delete the group
+9:00 Beginner mistakes
+9:28 Summary
+
+What was created and deleted: one temporary resource group with a virtual network (two subnets), a route table and a network security group. All free. The group was deleted on camera and checked. The NAT gateway was only viewed, never created. Account, tenant and subscription details are hidden in every frame.
+
+Covers MC28 objectives 1 and 2 of the DevOps Engineering Bootcamp (Cloud Networking and Security).
+
+Previous: Troubleshoot Azure Failures and the Azure Engineering Mastery Lab (Lesson 208): https://youtu.be/722Lvi70Z3g
+Next: Ingress, TLS and Private Endpoints (Lesson 210).
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#Azure #AzureNetworking #NSG #Subnets #DevOps #CloudEngineering #DevOpsSimplified
