@@ -8,7 +8,7 @@ Now how do people reach it?
 
 3
 00:00:03,563 --> 00:00:05,027
-Not by an I P address.
+Not by an IP address.
 
 4
 00:00:05,027 --> 00:00:05,693
