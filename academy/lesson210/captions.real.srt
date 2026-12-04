@@ -1,0 +1,1031 @@
+1
+00:00:00,500 --> 00:00:05,129
+Your website is online. Is it safe? Look at the little padlock in the browser.
+
+2
+00:00:05,679 --> 00:00:07,116
+That padlock is TLS.
+
+3
+00:00:07,116 --> 00:00:09,793
+It keeps every visitor's traffic private,
+
+4
+00:00:09,793 --> 00:00:12,143
+and proves the site is really yours.
+
+5
+00:00:12,693 --> 00:00:14,478
+But there is a second question.
+
+6
+00:00:14,478 --> 00:00:17,358
+Your servers talk to other cloud services all day.
+
+7
+00:00:17,358 --> 00:00:20,352
+Does that traffic have to cross the public internet?
+
+8
+00:00:20,902 --> 00:00:22,325
+Today you learn both.
+
+9
+00:00:22,325 --> 00:00:23,205
+Safe ingress,
+
+10
+00:00:23,205 --> 00:00:25,780
+and private service to service access.
+
+11
+00:00:25,780 --> 00:00:28,490
+And you build the private part for real,
+
+12
+00:00:28,490 --> 00:00:29,777
+in the AWS console.
+
+13
+00:00:31,327 --> 00:00:32,863
+Here is what to expect.
+
+14
+00:00:32,863 --> 00:00:33,864
+Lesson two ten,
+
+15
+00:00:33,864 --> 00:00:36,802
+in the Cloud Networking and Security domain.
+
+16
+00:00:36,802 --> 00:00:38,538
+Objectives three and four.
+
+17
+00:00:39,088 --> 00:00:39,502
+First,
+
+18
+00:00:39,502 --> 00:00:40,053
+ingress.
+
+19
+00:00:40,053 --> 00:00:41,088
+Load balancers,
+
+20
+00:00:41,088 --> 00:00:42,399
+TLS certificates,
+
+21
+00:00:42,399 --> 00:00:45,296
+and how a visitor reaches your app safely.
+
+22
+00:00:45,846 --> 00:00:51,627
+Then a real demo. A VPC, an S3 gateway endpoint, and a route table. All free.
+
+23
+00:00:52,177 --> 00:00:53,752
+Some pages are billable,
+
+24
+00:00:53,752 --> 00:00:55,392
+or need a domain you own.
+
+25
+00:00:55,392 --> 00:00:56,901
+For those we only look,
+
+26
+00:00:56,901 --> 00:00:58,279
+and I say so plainly.
+
+27
+00:00:58,279 --> 00:00:59,985
+Then we delete everything.
+
+28
+00:01:01,535 --> 00:01:03,440
+Ingress means traffic coming in.
+
+29
+00:01:03,440 --> 00:01:05,166
+A visitor types your address,
+
+30
+00:01:05,166 --> 00:01:07,786
+and the request must reach the right server.
+
+31
+00:01:08,336 --> 00:01:10,818
+You do not point visitors at one server.
+
+32
+00:01:10,818 --> 00:01:12,866
+You put a load balancer in front.
+
+33
+00:01:12,866 --> 00:01:14,480
+It accepts the connection,
+
+34
+00:01:14,480 --> 00:01:17,210
+and spreads requests across healthy servers.
+
+35
+00:01:17,760 --> 00:01:19,877
+If a server fails its health check,
+
+36
+00:01:19,877 --> 00:01:22,478
+the load balancer stops sending it traffic.
+
+37
+00:01:22,478 --> 00:01:23,990
+So visitors never notice.
+
+38
+00:01:24,540 --> 00:01:28,393
+The load balancer is also the right place to end TLS.
+
+39
+00:01:28,393 --> 00:01:29,094
+One place,
+
+40
+00:01:29,094 --> 00:01:30,215
+one certificate,
+
+41
+00:01:30,215 --> 00:01:31,686
+one security setting.
+
+42
+00:01:33,236 --> 00:01:39,060
+Here is the real AWS page, Compare and select load balancer type. Four choices.
+
+43
+00:01:40,810 --> 00:01:45,319
+The Application Load Balancer works with HTTP and HTTP S.
+
+44
+00:01:45,319 --> 00:01:47,059
+It reads each request,
+
+45
+00:01:47,059 --> 00:01:49,986
+so it can route by path or host name.
+
+46
+00:01:49,986 --> 00:01:51,885
+For a website or an API,
+
+47
+00:01:51,885 --> 00:01:53,546
+this is your default.
+
+48
+00:01:55,296 --> 00:01:59,495
+The Network Load Balancer works at the connection level.
+
+49
+00:01:59,495 --> 00:01:59,945
+TCP,
+
+50
+00:01:59,945 --> 00:02:00,395
+UDP,
+
+51
+00:02:00,395 --> 00:02:01,145
+and TLS.
+
+52
+00:02:01,145 --> 00:02:05,344
+It is built for very high speed and fixed I P addresses.
+
+53
+00:02:07,094 --> 00:02:10,553
+The Gateway Load Balancer is for firewall appliances.
+
+54
+00:02:10,553 --> 00:02:12,185
+We will not use it today.
+
+55
+00:02:12,185 --> 00:02:14,012
+A load balancer is billable,
+
+56
+00:02:14,012 --> 00:02:15,905
+so on this page we only look.
+
+57
+00:02:18,655 --> 00:02:21,855
+Here is the Create Application Load Balancer form.
+
+58
+00:02:21,855 --> 00:02:22,687
+Further down,
+
+59
+00:02:22,687 --> 00:02:23,903
+the security group.
+
+60
+00:02:23,903 --> 00:02:27,423
+A security group is the firewall for the load balancer.
+
+61
+00:02:27,423 --> 00:02:30,047
+It must allow the port your visitors use.
+
+62
+00:02:31,797 --> 00:02:32,147
+Then,
+
+63
+00:02:32,147 --> 00:02:33,686
+listeners and routing.
+
+64
+00:02:33,686 --> 00:02:36,905
+A listener checks for connections on one port.
+
+65
+00:02:36,905 --> 00:02:37,675
+By default,
+
+66
+00:02:37,675 --> 00:02:39,495
+it is HTTP on port 80,
+
+67
+00:02:39,495 --> 00:02:41,874
+and it forwards to a target group,
+
+68
+00:02:41,874 --> 00:02:42,784
+your servers.
+
+69
+00:02:44,534 --> 00:02:46,694
+Plain HTTP is not encrypted.
+
+70
+00:02:46,694 --> 00:02:48,159
+So for a real site,
+
+71
+00:02:48,159 --> 00:02:52,094
+you add an HTTP S listener on port 443.
+
+72
+00:02:52,094 --> 00:02:53,097
+Better still,
+
+73
+00:02:53,097 --> 00:02:56,877
+make the port 80 listener redirect to HTTP S.
+
+74
+00:02:56,877 --> 00:02:59,808
+Notice the redirect option right here.
+
+75
+00:03:01,558 --> 00:03:03,855
+Now the secure listener settings.
+
+76
+00:03:03,855 --> 00:03:04,273
+First,
+
+77
+00:03:04,273 --> 00:03:05,665
+the security policy.
+
+78
+00:03:05,665 --> 00:03:09,563
+It decides which TLS versions and ciphers are allowed.
+
+79
+00:03:09,563 --> 00:03:11,442
+Choose the recommended one,
+
+80
+00:03:11,442 --> 00:03:14,017
+which includes TLS 1.3.
+
+81
+00:03:15,767 --> 00:03:16,142
+Next,
+
+82
+00:03:16,142 --> 00:03:17,867
+the server certificate.
+
+83
+00:03:17,867 --> 00:03:19,741
+You choose it from ACM,
+
+84
+00:03:19,741 --> 00:03:20,566
+from IAM,
+
+85
+00:03:20,566 --> 00:03:21,616
+or import one.
+
+86
+00:03:21,616 --> 00:03:23,340
+ACM is the easy path.
+
+87
+00:03:25,090 --> 00:03:26,014
+At the bottom,
+
+88
+00:03:26,014 --> 00:03:26,871
+mutual TLS.
+
+89
+00:03:26,871 --> 00:03:29,377
+That makes the client prove who it is,
+
+90
+00:03:29,377 --> 00:03:29,641
+too.
+
+91
+00:03:29,641 --> 00:03:31,883
+Leave it off for a public website.
+
+92
+00:03:31,883 --> 00:03:34,191
+It is for service to service trust.
+
+93
+00:03:34,191 --> 00:03:34,983
+I stop here.
+
+94
+00:03:34,983 --> 00:03:37,357
+We do not create this load balancer.
+
+95
+00:03:40,107 --> 00:03:42,241
+Let us understand the certificate.
+
+96
+00:03:42,241 --> 00:03:43,748
+When a browser connects,
+
+97
+00:03:43,748 --> 00:03:45,693
+the server shows a certificate.
+
+98
+00:03:45,693 --> 00:03:46,196
+It says,
+
+99
+00:03:46,196 --> 00:03:47,137
+I am this name,
+
+100
+00:03:47,137 --> 00:03:49,899
+and it is signed by a certificate authority.
+
+101
+00:03:50,449 --> 00:03:52,404
+The browser checks three things.
+
+102
+00:03:52,404 --> 00:03:53,626
+Is the name correct?
+
+103
+00:03:53,626 --> 00:03:55,092
+Is the date still valid?
+
+104
+00:03:55,092 --> 00:03:58,086
+And is it signed by an authority I already trust?
+
+105
+00:03:58,636 --> 00:03:59,814
+If any check fails,
+
+106
+00:03:59,814 --> 00:04:00,930
+you see a warning.
+
+107
+00:04:00,930 --> 00:04:03,968
+The classic mistake is a self signed certificate.
+
+108
+00:04:03,968 --> 00:04:06,324
+The server signed its own certificate,
+
+109
+00:04:06,324 --> 00:04:07,874
+so nobody else trusts it.
+
+110
+00:04:09,424 --> 00:04:11,752
+Let us see this with a real tool.
+
+111
+00:04:11,752 --> 00:04:14,080
+This demo runs on my own machine,
+
+112
+00:04:14,080 --> 00:04:15,915
+with a certificate I made.
+
+113
+00:04:15,915 --> 00:04:17,255
+It is a local demo,
+
+114
+00:04:17,255 --> 00:04:18,384
+not an AWS page.
+
+115
+00:04:20,134 --> 00:04:20,532
+First,
+
+116
+00:04:20,532 --> 00:04:21,926
+open the certificate.
+
+117
+00:04:21,926 --> 00:04:24,913
+The subject and the issuer are the same name.
+
+118
+00:04:24,913 --> 00:04:26,970
+That is what self signed means.
+
+119
+00:04:26,970 --> 00:04:28,696
+Below are the valid dates,
+
+120
+00:04:28,696 --> 00:04:30,090
+and the allowed name,
+
+121
+00:04:30,090 --> 00:04:32,081
+shop dot lab210 dot test.
+
+122
+00:04:33,831 --> 00:04:35,856
+Now connect with open SSL.
+
+123
+00:04:35,856 --> 00:04:37,086
+The tool reports,
+
+124
+00:04:37,086 --> 00:04:38,026
+verify error,
+
+125
+00:04:38,026 --> 00:04:39,763
+self signed certificate.
+
+126
+00:04:39,763 --> 00:04:43,235
+The connection still uses TLS 1.3,
+
+127
+00:04:43,235 --> 00:04:45,116
+but the trust check fails.
+
+128
+00:04:46,866 --> 00:04:49,921
+Now tell the tool to trust that certificate,
+
+129
+00:04:49,921 --> 00:04:51,795
+and to check the host name.
+
+130
+00:04:51,795 --> 00:04:53,948
+The result is Verification OK,
+
+131
+00:04:53,948 --> 00:04:55,128
+return code zero.
+
+132
+00:04:55,128 --> 00:04:57,905
+So the encryption was never the problem.
+
+133
+00:04:57,905 --> 00:04:58,599
+Trust was.
+
+134
+00:05:01,349 --> 00:05:01,853
+In AWS,
+
+135
+00:05:01,853 --> 00:05:03,939
+certificates come from ACM,
+
+136
+00:05:03,939 --> 00:05:05,666
+the Certificate Manager.
+
+137
+00:05:05,666 --> 00:05:08,688
+Here is the real Request certificate page.
+
+138
+00:05:10,438 --> 00:05:12,139
+Choose a public certificate.
+
+139
+00:05:12,139 --> 00:05:13,718
+It is trusted by browsers.
+
+140
+00:05:13,718 --> 00:05:16,027
+Then you type the domain name you own.
+
+141
+00:05:17,777 --> 00:05:20,524
+Validation proves you own the domain.
+
+142
+00:05:20,524 --> 00:05:22,306
+Choose DNS validation.
+
+143
+00:05:22,306 --> 00:05:23,717
+You add one record,
+
+144
+00:05:23,717 --> 00:05:26,761
+and ACM renews the certificate for you.
+
+145
+00:05:26,761 --> 00:05:29,062
+Email validation is deprecated.
+
+146
+00:05:30,812 --> 00:05:32,933
+I do not own a domain for this lab,
+
+147
+00:05:32,933 --> 00:05:34,933
+and a request would be pointless.
+
+148
+00:05:34,933 --> 00:05:36,508
+So this page is look only.
+
+149
+00:05:39,258 --> 00:05:40,636
+Now the second half.
+
+150
+00:05:40,636 --> 00:05:41,670
+Private access.
+
+151
+00:05:41,670 --> 00:05:43,945
+Your servers call other services.
+
+152
+00:05:43,945 --> 00:05:44,841
+Like S3,
+
+153
+00:05:44,841 --> 00:05:45,530
+for files.
+
+154
+00:05:46,080 --> 00:05:46,765
+By default,
+
+155
+00:05:46,765 --> 00:05:48,946
+that call goes to a public address.
+
+156
+00:05:48,946 --> 00:05:50,317
+From a private subnet,
+
+157
+00:05:50,317 --> 00:05:51,874
+it needs a NAT gateway,
+
+158
+00:05:51,874 --> 00:05:52,996
+which costs money.
+
+159
+00:05:52,996 --> 00:05:55,488
+And it travels over the public internet.
+
+160
+00:05:56,038 --> 00:05:57,981
+A VPC endpoint fixes this.
+
+161
+00:05:57,981 --> 00:06:01,727
+It is a private door from your network to the service.
+
+162
+00:06:01,727 --> 00:06:04,294
+The traffic stays on the AWS network.
+
+163
+00:06:04,844 --> 00:06:06,120
+There are two kinds.
+
+164
+00:06:06,120 --> 00:06:07,332
+A gateway endpoint,
+
+165
+00:06:07,332 --> 00:06:09,055
+for S3 and Dynamo DB.
+
+166
+00:06:09,055 --> 00:06:09,757
+It is free,
+
+167
+00:06:09,757 --> 00:06:11,416
+and works through a route.
+
+168
+00:06:11,416 --> 00:06:13,074
+And an interface endpoint,
+
+169
+00:06:13,074 --> 00:06:14,606
+for most other services.
+
+170
+00:06:14,606 --> 00:06:17,349
+It places a private address in your subnet,
+
+171
+00:06:17,349 --> 00:06:18,561
+and it is billable.
+
+172
+00:06:19,111 --> 00:06:22,389
+Interface endpoints use a feature named Private Link.
+
+173
+00:06:22,389 --> 00:06:25,853
+It also lets you reach another team's service privately.
+
+174
+00:06:27,403 --> 00:06:28,480
+Now build it.
+
+175
+00:06:28,480 --> 00:06:30,220
+In the VPC console,
+
+176
+00:06:30,220 --> 00:06:31,794
+press Create VPC.
+
+177
+00:06:31,794 --> 00:06:33,451
+I choose VPC only,
+
+178
+00:06:33,451 --> 00:06:35,936
+and name it vpc-lab210.
+
+179
+00:06:37,686 --> 00:06:42,310
+The address range is 10.20.0.0/16.
+
+180
+00:06:42,310 --> 00:06:46,049
+I chose a range that does not overlap my other network.
+
+181
+00:06:47,799 --> 00:06:48,760
+It is created.
+
+182
+00:06:48,760 --> 00:06:50,338
+The state is Available.
+
+183
+00:06:50,338 --> 00:06:52,946
+A VPC with no subnets costs nothing.
+
+184
+00:06:52,946 --> 00:06:54,868
+Notice the main route table,
+
+185
+00:06:54,868 --> 00:06:56,652
+and the empty subnet list.
+
+186
+00:06:59,402 --> 00:07:00,610
+Now the endpoint.
+
+187
+00:07:00,610 --> 00:07:01,534
+In Endpoints,
+
+188
+00:07:01,534 --> 00:07:03,097
+press Create endpoint.
+
+189
+00:07:03,097 --> 00:07:04,874
+The type is AWS services.
+
+190
+00:07:04,874 --> 00:07:08,427
+The other types are Private Link partner services,
+
+191
+00:07:08,427 --> 00:07:09,280
+Marketplace,
+
+192
+00:07:09,280 --> 00:07:09,919
+and more.
+
+193
+00:07:11,669 --> 00:07:13,046
+I filter for S3.
+
+194
+00:07:13,046 --> 00:07:14,619
+Look at the Type column.
+
+195
+00:07:14,619 --> 00:07:16,454
+The same name appears twice.
+
+196
+00:07:16,454 --> 00:07:17,437
+One is Gateway,
+
+197
+00:07:17,437 --> 00:07:18,814
+and one is Interface.
+
+198
+00:07:18,814 --> 00:07:19,863
+We want Gateway,
+
+199
+00:07:19,863 --> 00:07:20,715
+the free one.
+
+200
+00:07:22,465 --> 00:07:23,032
+Created.
+
+201
+00:07:23,032 --> 00:07:24,451
+The type is Gateway,
+
+202
+00:07:24,451 --> 00:07:26,153
+the status is Available,
+
+203
+00:07:26,153 --> 00:07:30,763
+and the service is com.amazonaws.us-east-1.s3.
+
+204
+00:07:33,513 --> 00:07:36,664
+A gateway endpoint works through a route table.
+
+205
+00:07:36,664 --> 00:07:40,084
+So we create a route table for our private subnets.
+
+206
+00:07:40,084 --> 00:07:40,419
+Name,
+
+207
+00:07:40,419 --> 00:07:41,089
+and VPC.
+
+208
+00:07:41,089 --> 00:07:41,961
+Press create.
+
+209
+00:07:43,711 --> 00:07:46,552
+The new route table has only the local route.
+
+210
+00:07:46,552 --> 00:07:48,257
+Now we attach the endpoint.
+
+211
+00:07:48,257 --> 00:07:49,583
+Back on the endpoint,
+
+212
+00:07:49,583 --> 00:07:51,225
+press Manage route tables,
+
+213
+00:07:51,225 --> 00:07:52,804
+and tick our route table.
+
+214
+00:07:52,804 --> 00:07:56,276
+Subnets that use it will be able to reach the endpoint.
+
+215
+00:07:58,026 --> 00:07:58,905
+Press modify.
+
+216
+00:07:58,905 --> 00:08:00,594
+Now open the route table.
+
+217
+00:08:00,594 --> 00:08:02,013
+A new route appeared.
+
+218
+00:08:02,013 --> 00:08:04,243
+The destination is a prefix list.
+
+219
+00:08:04,243 --> 00:08:06,811
+That is the list of S3 addresses.
+
+220
+00:08:06,811 --> 00:08:08,635
+The target is our endpoint.
+
+221
+00:08:08,635 --> 00:08:11,744
+So S3 traffic now takes the private door.
+
+222
+00:08:13,494 --> 00:08:15,314
+The second route is local,
+
+223
+00:08:15,314 --> 00:08:17,344
+for traffic inside the VPC.
+
+224
+00:08:17,344 --> 00:08:21,825
+Any subnet that uses this route table reaches S3 privately,
+
+225
+00:08:21,825 --> 00:08:23,926
+with no internet and no NAT.
+
+226
+00:08:26,676 --> 00:08:27,535
+Now cleanup.
+
+227
+00:08:27,535 --> 00:08:29,397
+Delete the endpoint first,
+
+228
+00:08:29,397 --> 00:08:30,471
+then the VPC.
+
+229
+00:08:30,471 --> 00:08:33,908
+Deleting the VPC also removes its route table.
+
+230
+00:08:35,458 --> 00:08:39,554
+Select the endpoint and choose delete. Type the word delete to confirm.
+
+231
+00:08:41,304 --> 00:08:44,099
+It is gone. The list says, no endpoint found.
+
+232
+00:08:45,849 --> 00:08:51,822
+Now the VPC. The dialog lists the route table that will also be deleted. Type delete.
+
+233
+00:08:53,572 --> 00:08:54,637
+Back on the list.
+
+234
+00:08:54,637 --> 00:08:56,955
+Only my own existing network remains.
+
+235
+00:08:56,955 --> 00:08:59,524
+Nothing from this lesson is left to bill.
+
+236
+00:09:02,274 --> 00:09:04,343
+Five beginner mistakes, in this lesson.
+
+237
+00:09:04,893 --> 00:09:09,821
+Serving a site over plain HTTP, with no redirect to HTTP S.
+
+238
+00:09:10,371 --> 00:09:13,102
+Using a self signed certificate on a public site.
+
+239
+00:09:13,652 --> 00:09:18,239
+Letting a certificate expire, instead of using ACM with automatic renewal.
+
+240
+00:09:18,789 --> 00:09:23,077
+Paying for a NAT gateway, when a free S3 gateway endpoint would do.
+
+241
+00:09:23,627 --> 00:09:27,360
+Creating the endpoint, and forgetting to attach it to the route table.
+
+242
+00:09:28,910 --> 00:09:29,440
+Summary.
+
+243
+00:09:29,440 --> 00:09:31,694
+A load balancer is the front door.
+
+244
+00:09:31,694 --> 00:09:33,152
+Terminate TLS there,
+
+245
+00:09:33,152 --> 00:09:35,141
+with a certificate from ACM.
+
+246
+00:09:35,141 --> 00:09:37,196
+Gateway endpoints give private,
+
+247
+00:09:37,196 --> 00:09:38,720
+free access to S3,
+
+248
+00:09:38,720 --> 00:09:40,179
+through a route table.
+
+249
+00:09:40,179 --> 00:09:42,631
+Interface endpoints use Private Link,
+
+250
+00:09:42,631 --> 00:09:43,758
+and are billable.
+
+251
+00:09:44,308 --> 00:09:45,183
+Quick check.
+
+252
+00:09:45,733 --> 00:09:47,802
+What does a browser check on a certificate?
+
+253
+00:09:48,352 --> 00:09:51,339
+Which endpoint type is free, gateway or interface?
+
+254
+00:09:51,889 --> 00:09:54,043
+Why does the endpoint need a route table?
+
+255
+00:09:54,593 --> 00:09:58,583
+Objectives covered: MC28, objectives three and four.
+
+256
+00:09:59,133 --> 00:10:01,202
+Pause the video, and answer out loud.
+
+257
+00:10:11,752 --> 00:10:17,085
+Next, least privilege access and secrets. Who may do what, and how to keep the keys safe.
+
+258
+00:10:17,635 --> 00:10:21,006
+If this helped, like, share, and subscribe, so you do not miss it.

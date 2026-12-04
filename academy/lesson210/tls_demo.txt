@@ -1,0 +1,16 @@
+$ openssl x509 -in cert.pem -noout -subject -issuer -dates -ext subjectAltName
+subject=CN = shop.lab210.test
+issuer=CN = shop.lab210.test
+notBefore=Dec  4 19:15:18 2026 GMT
+notAfter=Jan  3 19:15:18 2027 GMT
+X509v3 Subject Alternative Name:
+    DNS:shop.lab210.test
+
+$ openssl s_client -connect localhost:8443 -servername shop.lab210.test
+verify error:num=18:self-signed certificate
+Verification error: self-signed certificate
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+
+$ openssl s_client -connect localhost:8443 -CAfile cert.pem -verify_hostname shop.lab210.test
+Verification: OK
+Verify return code: 0 (ok)

@@ -1,0 +1,41 @@
+Your website needs a padlock, and your servers should not reach AWS services over the public internet. In this lesson you learn safe ingress (load balancers, listeners and TLS certificates) and private service to service access, and you build the private part for real in the AWS console: a VPC, a free S3 gateway endpoint, and the route table that makes it work. The load balancer and ACM certificate pages are look only, and we inspect a certificate with openssl in a clearly labelled local demo. Then we delete everything.
+
+What you will learn:
+• Ingress: what a load balancer does, health checks, and why you end TLS there
+• ALB vs NLB vs GWLB, and when each fits
+• Listeners, the HTTP to HTTPS redirect, TLS security policies, and mutual TLS
+• How a certificate is checked (name, date, trusted signer) and what "self-signed" means
+• ACM: public certificates, DNS validation and automatic renewal
+• VPC endpoints: gateway (free, route based) vs interface (PrivateLink, billable)
+• Creating a VPC, an S3 gateway endpoint and a route table, and reading the S3 prefix list route
+• Cleanup: deleting the endpoint and the VPC, and checking they are gone
+
+Chapters:
+0:00 Safe in, private out
+0:30 What to expect
+1:01 Ingress and load balancers
+1:32 Look only: load balancer types
+2:18 Look only: listeners and TLS
+3:39 How certificates work
+4:08 Local demo: inspect a certificate
+5:00 Look only: ACM certificates
+5:38 Private access
+6:26 Demo: create a VPC
+6:58 Demo: S3 gateway endpoint
+7:33 Demo: route table
+8:26 Cleanup
+8:35 Demo: delete everything
+9:01 Beginner mistakes
+9:28 Summary
+
+What was created and deleted: one temporary VPC, one S3 gateway endpoint and one route table. All free, all deleted on camera and checked. The load balancer and ACM pages were only viewed, never created. The certificate inspection is a local demo on my own machine, not an AWS page. Account details are hidden in every frame.
+
+Covers MC28 objectives 3 and 4 of the DevOps Engineering Bootcamp (Cloud Networking and Security).
+
+Previous: Azure Networking for Beginners (Lesson 209): https://youtu.be/wulipLGKjxg
+Next: Least Privilege and Secrets (Lesson 211).
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#AWS #VPC #TLS #LoadBalancer #DevOps #CloudEngineering #DevOpsSimplified

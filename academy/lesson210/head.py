@@ -1,0 +1,4 @@
+exec(open('/home/claude/academy/lesson184/head.py').read().replace('184', '210'))
+RB = 'REAL CAPTURE  ·  real AWS console, account details hidden'
+_SP.update({'210':'two hundred ten','209':'two hundred nine','211':'two hundred eleven','MC28':'M C twenty eight','DNS':'D N S','TLS':'T L S','SSL':'S S L','HTTP':'H T T P','HTTPS':'H T T P S','URL':'U R L','IP':'I P','VM':'V M','VMs':'V Ems','CLI':'C L I','API':'A P I','TCP':'T C P','IAM':'I A M','AI':'A I','lab210':'lab two ten','VPC':'V P C','ALB':'A L B','NLB':'N L B','ACM':'A C M','S3':'S three','mTLS':'M T L S','CA':'C A','SAN':'S A N','CIDR':'C I D R'})
+def head(title, sub, t): return [El(T('Cloud Networking and Security  ·  Lesson 210', 'b', 30, ACC), 100, 120, t), El(T(title, 'x', 64), 100, 162, t + 0.1), El(T(sub, 'm', 32, MUTED, maxw=1200), 100, 245, t + 0.4)]
