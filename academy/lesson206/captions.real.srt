@@ -1,0 +1,1019 @@
+1
+00:00:00,500 --> 00:00:01,621
+You deploy an app,
+
+2
+00:00:01,621 --> 00:00:03,115
+and nobody can reach it.
+
+3
+00:00:03,115 --> 00:00:06,665
+Or it works on a long ugly address that you cannot share.
+
+4
+00:00:06,665 --> 00:00:09,716
+Or the browser warns that the site is not secure.
+
+5
+00:00:10,266 --> 00:00:13,900
+Today you learn how traffic reaches an app on Azure.
+
+6
+00:00:13,900 --> 00:00:14,459
+Ingress,
+
+7
+00:00:14,459 --> 00:00:15,298
+DNS names,
+
+8
+00:00:15,298 --> 00:00:16,626
+TLS certificates,
+
+9
+00:00:16,626 --> 00:00:18,373
+and container registries.
+
+10
+00:00:18,923 --> 00:00:22,246
+And we build a real container app in the real Azure portal,
+
+11
+00:00:22,246 --> 00:00:23,485
+look at every setting,
+
+12
+00:00:23,485 --> 00:00:24,555
+and then delete it.
+
+13
+00:00:26,105 --> 00:00:27,621
+Here is what to expect.
+
+14
+00:00:27,621 --> 00:00:31,115
+This is lesson three of the Azure Engineering domain.
+
+15
+00:00:31,115 --> 00:00:32,697
+Objectives five and six.
+
+16
+00:00:33,247 --> 00:00:37,023
+Part one. How traffic gets in. Ingress, and the address of your app.
+
+17
+00:00:37,573 --> 00:00:41,818
+Part two. Names and trust. DNS, and TLS certificates.
+
+18
+00:00:42,368 --> 00:00:43,087
+Part three.
+
+19
+00:00:43,087 --> 00:00:45,374
+Where your container image is kept,
+
+20
+00:00:45,374 --> 00:00:46,877
+the container registry.
+
+21
+00:00:46,877 --> 00:00:48,118
+We create one real,
+
+22
+00:00:48,118 --> 00:00:49,033
+free resource,
+
+23
+00:00:49,033 --> 00:00:50,078
+a container app.
+
+24
+00:00:50,078 --> 00:00:50,928
+The registry,
+
+25
+00:00:50,928 --> 00:00:51,908
+the DNS zone,
+
+26
+00:00:51,908 --> 00:00:53,999
+and the gateway we only look at,
+
+27
+00:00:53,999 --> 00:00:55,828
+because they can cost money.
+
+28
+00:00:55,828 --> 00:00:57,984
+Everything is deleted at the end.
+
+29
+00:00:59,534 --> 00:01:00,719
+Start with ingress.
+
+30
+00:01:00,719 --> 00:01:04,273
+Ingress means traffic coming in from outside to your app.
+
+31
+00:01:04,273 --> 00:01:04,958
+By default,
+
+32
+00:01:04,958 --> 00:01:09,011
+an app that runs in the cloud is not reachable from the internet.
+
+33
+00:01:09,011 --> 00:01:10,819
+You open the door on purpose.
+
+34
+00:01:11,369 --> 00:01:13,058
+You decide who can come in.
+
+35
+00:01:13,058 --> 00:01:16,998
+External ingress accepts traffic from anywhere on the internet.
+
+36
+00:01:16,998 --> 00:01:21,439
+Internal ingress accepts traffic only from inside your own environment.
+
+37
+00:01:21,989 --> 00:01:23,932
+You also choose the target port.
+
+38
+00:01:23,932 --> 00:01:27,941
+That is the port your application listens on inside the container.
+
+39
+00:01:28,491 --> 00:01:31,324
+And Azure gives your app an address automatically,
+
+40
+00:01:31,324 --> 00:01:33,760
+so it works before you buy any domain name.
+
+41
+00:01:35,310 --> 00:01:36,473
+Now we build one,
+
+42
+00:01:36,473 --> 00:01:37,088
+for real.
+
+43
+00:01:37,088 --> 00:01:39,687
+This is the Create container app page.
+
+44
+00:01:39,687 --> 00:01:41,123
+On the Container tab,
+
+45
+00:01:41,123 --> 00:01:42,764
+notice the image source.
+
+46
+00:01:42,764 --> 00:01:44,474
+Azure Container Registry,
+
+47
+00:01:44,474 --> 00:01:46,868
+or Docker Hub and other registries.
+
+48
+00:01:46,868 --> 00:01:48,372
+And the registry says,
+
+49
+00:01:48,372 --> 00:01:49,740
+no registries found,
+
+50
+00:01:49,740 --> 00:01:51,929
+because we have not created one.
+
+51
+00:01:53,679 --> 00:01:55,789
+So we use the quickstart image,
+
+52
+00:01:55,789 --> 00:01:57,832
+a small sample from Microsoft.
+
+53
+00:01:57,832 --> 00:01:59,466
+This is the review page.
+
+54
+00:01:59,466 --> 00:02:00,147
+The image,
+
+55
+00:02:00,147 --> 00:02:01,577
+the Consumption plan,
+
+56
+00:02:01,577 --> 00:02:03,007
+a quarter of a CPU,
+
+57
+00:02:03,007 --> 00:02:05,049
+and half a gigabyte of memory.
+
+58
+00:02:06,799 --> 00:02:08,490
+Look at the last two lines.
+
+59
+00:02:08,490 --> 00:02:09,555
+Ingress settings,
+
+60
+00:02:09,555 --> 00:02:11,559
+accepting traffic from anywhere.
+
+61
+00:02:11,559 --> 00:02:11,872
+Port,
+
+62
+00:02:11,872 --> 00:02:12,311
+eighty.
+
+63
+00:02:12,311 --> 00:02:13,626
+Then we click Create.
+
+64
+00:02:15,376 --> 00:02:17,430
+And here is the container app.
+
+65
+00:02:17,430 --> 00:02:17,910
+Status,
+
+66
+00:02:17,910 --> 00:02:18,457
+running.
+
+67
+00:02:18,457 --> 00:02:19,553
+In West US 2.
+
+68
+00:02:19,553 --> 00:02:22,018
+Inside a Container Apps environment,
+
+69
+00:02:22,018 --> 00:02:25,168
+which is the shared boundary around your apps.
+
+70
+00:02:26,918 --> 00:02:27,754
+On the right,
+
+71
+00:02:27,754 --> 00:02:29,169
+the Application URL.
+
+72
+00:02:29,169 --> 00:02:31,998
+This is the free address that Azure gave us.
+
+73
+00:02:31,998 --> 00:02:33,863
+It is made from the app name,
+
+74
+00:02:33,863 --> 00:02:34,892
+the environment,
+
+75
+00:02:34,892 --> 00:02:35,857
+and the region.
+
+76
+00:02:37,607 --> 00:02:42,577
+Your subscription ID is hidden in this video. In your own portal, you will see it here.
+
+77
+00:02:44,327 --> 00:02:45,757
+Now the real settings.
+
+78
+00:02:45,757 --> 00:02:46,862
+In the left menu,
+
+79
+00:02:46,862 --> 00:02:47,967
+under Networking,
+
+80
+00:02:47,967 --> 00:02:48,942
+choose Ingress.
+
+81
+00:02:48,942 --> 00:02:50,176
+Ingress is enabled.
+
+82
+00:02:50,176 --> 00:02:53,946
+And the traffic is set to accepting traffic from anywhere.
+
+83
+00:02:53,946 --> 00:02:56,935
+The other choice limits it to the environment.
+
+84
+00:02:58,685 --> 00:03:02,269
+The ingress type is HTTP. That is for web traffic.
+
+85
+00:03:04,019 --> 00:03:04,936
+Scroll down.
+
+86
+00:03:04,936 --> 00:03:06,617
+The transport is Auto.
+
+87
+00:03:06,617 --> 00:03:09,139
+And look at insecure connections.
+
+88
+00:03:09,139 --> 00:03:10,438
+It is not ticked.
+
+89
+00:03:10,438 --> 00:03:13,265
+That means plain HTTP is not allowed,
+
+90
+00:03:13,265 --> 00:03:15,710
+and visitors are sent to HTTP S.
+
+91
+00:03:17,460 --> 00:03:19,197
+And the target port is eighty,
+
+92
+00:03:19,197 --> 00:03:21,340
+the port that this sample listens on.
+
+93
+00:03:21,340 --> 00:03:23,540
+If your app listens on three thousand,
+
+94
+00:03:23,540 --> 00:03:25,161
+this is where you change it.
+
+95
+00:03:27,911 --> 00:03:29,404
+The free address works,
+
+96
+00:03:29,404 --> 00:03:30,377
+but it is long.
+
+97
+00:03:30,377 --> 00:03:31,870
+You want your own name,
+
+98
+00:03:31,870 --> 00:03:33,752
+like app dot example dot com.
+
+99
+00:03:33,752 --> 00:03:35,634
+That is where DNS comes in.
+
+100
+00:03:36,184 --> 00:03:40,792
+DNS is the phone book of the internet. It turns a name into an address.
+
+101
+00:03:41,342 --> 00:03:43,182
+Two record types matter here.
+
+102
+00:03:43,182 --> 00:03:45,974
+An A record points a name to an IP address.
+
+103
+00:03:45,974 --> 00:03:48,894
+A CNAME record points a name to another name.
+
+104
+00:03:49,444 --> 00:03:50,059
+On Azure,
+
+105
+00:03:50,059 --> 00:03:52,793
+you can host your DNS in a DNS zone.
+
+106
+00:03:52,793 --> 00:03:55,801
+A zone holds all the records for one domain.
+
+107
+00:03:56,351 --> 00:03:58,314
+To prove that you own a domain,
+
+108
+00:03:58,314 --> 00:04:02,239
+Azure asks you to add a TXT record with a verification code.
+
+109
+00:04:03,789 --> 00:04:07,480
+Here is the real Custom domains page of our container app.
+
+110
+00:04:09,230 --> 00:04:09,996
+At the top,
+
+111
+00:04:09,996 --> 00:04:11,879
+the IP address of the app,
+
+112
+00:04:11,879 --> 00:04:14,597
+and the Custom Domain Verification ID.
+
+113
+00:04:14,597 --> 00:04:18,083
+You copy these two values into your DNS records.
+
+114
+00:04:19,833 --> 00:04:23,268
+There are no custom domains yet. We click Add custom domain.
+
+115
+00:04:25,018 --> 00:04:26,886
+This pane asks for the domain,
+
+116
+00:04:26,886 --> 00:04:28,382
+and for the certificate.
+
+117
+00:04:28,382 --> 00:04:29,503
+We do not add one,
+
+118
+00:04:29,503 --> 00:04:32,244
+because we do not own a domain for this lab.
+
+119
+00:04:32,244 --> 00:04:34,486
+But look at the certificate choices.
+
+120
+00:04:34,486 --> 00:04:35,919
+That is the next topic.
+
+121
+00:04:38,669 --> 00:04:41,891
+TLS is what puts the padlock in the browser,
+
+122
+00:04:41,891 --> 00:04:43,291
+and the S in HTTP S.
+
+123
+00:04:43,291 --> 00:04:44,972
+It encrypts the traffic,
+
+124
+00:04:44,972 --> 00:04:49,314
+and it proves that the site is really the one it claims to be.
+
+125
+00:04:49,864 --> 00:04:50,429
+For that,
+
+126
+00:04:50,429 --> 00:04:52,247
+the site needs a certificate.
+
+127
+00:04:52,247 --> 00:04:54,691
+A certificate is tied to a domain name,
+
+128
+00:04:54,691 --> 00:04:55,632
+and it expires,
+
+129
+00:04:55,632 --> 00:04:57,011
+so it must be renewed.
+
+130
+00:04:57,561 --> 00:04:59,646
+In Azure you have three choices.
+
+131
+00:04:59,646 --> 00:05:01,079
+A managed certificate.
+
+132
+00:05:01,079 --> 00:05:02,187
+Azure creates it,
+
+133
+00:05:02,187 --> 00:05:03,620
+and renews it for you.
+
+134
+00:05:03,620 --> 00:05:04,923
+This is the easiest.
+
+135
+00:05:04,923 --> 00:05:06,682
+Bring your own certificate,
+
+136
+00:05:06,682 --> 00:05:08,962
+when your company must use its own.
+
+137
+00:05:08,962 --> 00:05:10,852
+Or add the certificate later.
+
+138
+00:05:11,402 --> 00:05:12,319
+A good rule.
+
+139
+00:05:12,319 --> 00:05:14,155
+Redirect HTTP to HTTP S,
+
+140
+00:05:14,155 --> 00:05:17,519
+so that nobody uses the unencrypted version.
+
+141
+00:05:17,519 --> 00:05:22,260
+And never let a certificate expire without a plan to renew it.
+
+142
+00:05:23,810 --> 00:05:27,023
+Container Apps and web apps give you ingress for free.
+
+143
+00:05:27,023 --> 00:05:29,999
+But sometimes you need more in front of your apps.
+
+144
+00:05:29,999 --> 00:05:31,725
+That is the job of a gateway.
+
+145
+00:05:32,275 --> 00:05:35,457
+An application gateway works inside one region.
+
+146
+00:05:35,457 --> 00:05:37,218
+It routes traffic by path,
+
+147
+00:05:37,218 --> 00:05:40,333
+and it can include a web application firewall,
+
+148
+00:05:40,333 --> 00:05:40,875
+a WAF,
+
+149
+00:05:40,875 --> 00:05:42,771
+which blocks common attacks.
+
+150
+00:05:43,321 --> 00:05:45,437
+Front Door works across the world.
+
+151
+00:05:45,437 --> 00:05:47,242
+It adds a global entry point,
+
+152
+00:05:47,242 --> 00:05:47,989
+and caching,
+
+153
+00:05:47,989 --> 00:05:50,105
+and fast failover between regions.
+
+154
+00:05:50,655 --> 00:05:51,608
+A simple rule.
+
+155
+00:05:51,608 --> 00:05:52,153
+One app,
+
+156
+00:05:52,153 --> 00:05:52,902
+one region?
+
+157
+00:05:52,902 --> 00:05:54,604
+Use the built in ingress.
+
+158
+00:05:54,604 --> 00:05:57,056
+Several apps behind one entry point?
+
+159
+00:05:57,056 --> 00:05:58,622
+An application gateway.
+
+160
+00:05:58,622 --> 00:06:00,188
+Users around the world?
+
+161
+00:06:00,188 --> 00:06:00,937
+Front Door.
+
+162
+00:06:02,487 --> 00:06:05,734
+Here is the real Create application gateway page.
+
+163
+00:06:05,734 --> 00:06:06,330
+The tier,
+
+164
+00:06:06,330 --> 00:06:07,324
+Standard V2.
+
+165
+00:06:07,324 --> 00:06:09,577
+We stop here and do not create it,
+
+166
+00:06:09,577 --> 00:06:12,492
+because a gateway costs money while it runs.
+
+167
+00:06:15,242 --> 00:06:16,817
+Now the container image.
+
+168
+00:06:16,817 --> 00:06:18,393
+Where does it come from?
+
+169
+00:06:18,393 --> 00:06:19,443
+From a registry.
+
+170
+00:06:19,443 --> 00:06:21,412
+A registry stores your images,
+
+171
+00:06:21,412 --> 00:06:23,775
+like a library for container images.
+
+172
+00:06:24,325 --> 00:06:30,512
+Docker Hub is public. Azure Container Registry, ACR, is your private registry in Azure.
+
+173
+00:06:31,062 --> 00:06:32,166
+The flow is simple.
+
+174
+00:06:32,166 --> 00:06:33,269
+You build an image.
+
+175
+00:06:33,269 --> 00:06:34,896
+You push it to the registry.
+
+176
+00:06:34,896 --> 00:06:36,232
+Then your app pulls it,
+
+177
+00:06:36,232 --> 00:06:36,929
+and runs it.
+
+178
+00:06:37,479 --> 00:06:40,479
+Azure can even build the image for you in the cloud,
+
+179
+00:06:40,479 --> 00:06:41,459
+with ACR Tasks,
+
+180
+00:06:41,459 --> 00:06:44,113
+so you do not need Docker on your own machine.
+
+181
+00:06:44,663 --> 00:06:45,779
+Access matters too.
+
+182
+00:06:45,779 --> 00:06:49,478
+Your app should pull from the registry with a managed identity,
+
+183
+00:06:49,478 --> 00:06:51,298
+and not with a shared password.
+
+184
+00:06:52,848 --> 00:06:56,035
+This is the real Create container registry page.
+
+185
+00:06:56,035 --> 00:06:57,429
+We do not create one,
+
+186
+00:06:57,429 --> 00:06:59,952
+because a registry has a monthly cost.
+
+187
+00:07:01,702 --> 00:07:03,547
+You pick the resource group,
+
+188
+00:07:03,547 --> 00:07:04,997
+and the registry name.
+
+189
+00:07:04,997 --> 00:07:06,975
+The name becomes your address,
+
+190
+00:07:06,975 --> 00:07:08,425
+.azurecr.io,
+
+191
+00:07:08,425 --> 00:07:09,809
+so it must be unique.
+
+192
+00:07:11,559 --> 00:07:12,905
+And the pricing plan.
+
+193
+00:07:12,905 --> 00:07:14,764
+Standard is the default here.
+
+194
+00:07:14,764 --> 00:07:16,367
+Basic is the lowest tier,
+
+195
+00:07:16,367 --> 00:07:18,226
+which is enough for learning.
+
+196
+00:07:18,226 --> 00:07:19,957
+Premium adds more features,
+
+197
+00:07:19,957 --> 00:07:20,983
+for large teams.
+
+198
+00:07:20,983 --> 00:07:23,996
+Always check the price before you click Create.
+
+199
+00:07:26,746 --> 00:07:32,079
+Now the most important step. Cleanup. We created a real container app, so we delete it.
+
+200
+00:07:32,629 --> 00:07:37,472
+Because we used one resource group, one delete removes the app and its environment.
+
+201
+00:07:38,022 --> 00:07:38,838
+And remember.
+
+202
+00:07:38,838 --> 00:07:40,908
+The pages that we only looked at,
+
+203
+00:07:40,908 --> 00:07:41,724
+the registry,
+
+204
+00:07:41,724 --> 00:07:42,665
+the DNS zone,
+
+205
+00:07:42,665 --> 00:07:43,669
+and the gateway,
+
+206
+00:07:43,669 --> 00:07:44,673
+created nothing,
+
+207
+00:07:44,673 --> 00:07:46,555
+so there is nothing to delete.
+
+208
+00:07:48,105 --> 00:07:50,211
+Here is the demo resource group.
+
+209
+00:07:50,211 --> 00:07:51,593
+Two resources inside.
+
+210
+00:07:51,593 --> 00:07:52,778
+The container app,
+
+211
+00:07:52,778 --> 00:07:55,081
+and its Container Apps environment.
+
+212
+00:07:55,631 --> 00:07:57,542
+We choose Delete resource group.
+
+213
+00:07:57,542 --> 00:08:00,171
+Azure lists everything that will be deleted.
+
+214
+00:08:00,171 --> 00:08:02,202
+Read this list before you confirm.
+
+215
+00:08:03,952 --> 00:08:04,542
+To confirm,
+
+216
+00:08:04,542 --> 00:08:06,475
+you must type the name of the group.
+
+217
+00:08:06,475 --> 00:08:08,944
+This protects you from deleting the wrong one.
+
+218
+00:08:10,694 --> 00:08:15,835
+Then a second confirmation. This is permanent, and it cannot be undone. We click Delete.
+
+219
+00:08:17,585 --> 00:08:18,589
+After some time,
+
+220
+00:08:18,589 --> 00:08:19,719
+the group is gone.
+
+221
+00:08:19,719 --> 00:08:22,354
+Deleting the environment can take a while,
+
+222
+00:08:22,354 --> 00:08:23,233
+so be patient.
+
+223
+00:08:23,233 --> 00:08:27,249
+The only group left is one that was already in the subscription.
+
+224
+00:08:28,999 --> 00:08:34,332
+Always check after a lab. A resource group that you forgot can quietly keep costing money.
+
+225
+00:08:37,082 --> 00:08:39,151
+Five beginner mistakes, in this lesson.
+
+226
+00:08:39,701 --> 00:08:43,435
+Forgetting that the target port must match the port your app listens on.
+
+227
+00:08:43,985 --> 00:08:48,465
+Allowing plain HTTP, and not redirecting to HTTP S.
+
+228
+00:08:49,015 --> 00:08:52,599
+Letting a certificate expire, because nobody owns the renewal.
+
+229
+00:08:53,149 --> 00:08:56,733
+Using a registry password, instead of a managed identity.
+
+230
+00:08:57,283 --> 00:09:00,781
+And leaving a paid registry or gateway running after the lab.
+
+231
+00:09:02,331 --> 00:09:02,852
+Summary.
+
+232
+00:09:02,852 --> 00:09:05,132
+Ingress lets traffic into your app.
+
+233
+00:09:05,132 --> 00:09:07,085
+External accepts the internet,
+
+234
+00:09:07,085 --> 00:09:08,518
+internal stays inside,
+
+235
+00:09:08,518 --> 00:09:11,514
+and the target port is where your app listens.
+
+236
+00:09:11,514 --> 00:09:13,273
+Azure gives a free address,
+
+237
+00:09:13,273 --> 00:09:15,487
+and DNS gives you your own name,
+
+238
+00:09:15,487 --> 00:09:16,464
+with A records,
+
+239
+00:09:16,464 --> 00:09:17,441
+CNAME records,
+
+240
+00:09:17,441 --> 00:09:19,785
+and a TXT record for verification.
+
+241
+00:09:19,785 --> 00:09:21,544
+TLS encrypts the traffic,
+
+242
+00:09:21,544 --> 00:09:25,191
+and a managed certificate is the easiest way to get one.
+
+243
+00:09:25,191 --> 00:09:30,010
+A gateway or Front Door adds routing and protection in front of your apps.
+
+244
+00:09:30,010 --> 00:09:32,876
+And a container registry stores your images,
+
+245
+00:09:32,876 --> 00:09:33,983
+so push an image,
+
+246
+00:09:33,983 --> 00:09:35,546
+and let the app pull it.
+
+247
+00:09:35,546 --> 00:09:38,933
+Then delete the resource group when the lab is over.
+
+248
+00:09:39,483 --> 00:09:40,358
+Quick check.
+
+249
+00:09:40,908 --> 00:09:42,486
+What does the target port mean?
+
+250
+00:09:43,036 --> 00:09:46,620
+Which DNS record type points a name to an IP address?
+
+251
+00:09:47,170 --> 00:09:50,605
+What is the easiest way to get a TLS certificate on Azure?
+
+252
+00:09:51,155 --> 00:09:55,443
+Objectives covered: MC27, objectives five and six.
+
+253
+00:09:55,993 --> 00:09:58,062
+Pause the video, and answer out loud.
+
+254
+00:10:08,612 --> 00:10:14,479
+Next: lesson 207. Azure Monitor, Key Vault, managed identities, and Bicep.
+
+255
+00:10:15,029 --> 00:10:18,400
+If this helped, like, share, and subscribe, so you do not miss it.

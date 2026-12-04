@@ -1,0 +1,38 @@
+How does traffic reach your app on Azure, how do you give it your own name, and how do you secure it? In this lesson you learn ingress, DNS, TLS certificates, gateways and container registries, and you build a real container app in the Azure portal, then delete it. Everything is shown in the real portal.
+
+What you will learn:
+• Ingress: external and internal, the target port, and the free application URL
+• DNS: A records, CNAME records, DNS zones and the TXT record that proves you own a domain
+• TLS certificates: managed certificates, bring your own, and redirecting HTTP to HTTPS
+• Gateways: built-in ingress, Application Gateway and Front Door, and when to use each
+• Container registries: build, push, pull, Azure Container Registry and pricing plans
+• Cleanup: delete the resource group and check it is gone
+
+Chapters:
+0:00 Getting traffic to your app
+0:26 What to expect
+0:59 Ingress
+1:35 Demo: create a container app
+3:27 DNS
+4:03 Demo: custom domains
+4:38 TLS certificates
+5:23 Gateways and Front Door
+6:02 Demo: the gateway page
+6:15 Container registries
+6:52 Demo: the registry page
+7:26 Cleanup
+7:48 Demo: delete the resource group
+8:37 Beginner mistakes
+9:02 Summary
+
+What was created and deleted: a container app and its Container Apps environment, inside one temporary resource group that was deleted at the end (the deletion took about half an hour to finish). The container registry, DNS zone and application gateway are shown on their create pages only, because they can cost money, and no custom domain or certificate was added. Account and tenant details are hidden in every frame.
+
+Covers MC27 objectives 5 and 6 of the DevOps Engineering Bootcamp (Microsoft Azure Engineering).
+
+Previous: Azure VMs, App Service, Disks, Storage Accounts and Backup for Beginners (Lesson 205): https://youtu.be/WrOMwoVOgDQ
+Next: Lesson 207, Azure Monitor, Key Vault, managed identities and Bicep.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#Azure #AzureContainerApps #DNS #TLS #DevOps #CloudEngineering #DevOpsSimplified
