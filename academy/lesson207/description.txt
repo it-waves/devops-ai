@@ -1,0 +1,41 @@
+Your app is running in Azure. Is it healthy? Who can read its database password? And how do you build the same setup again without clicking through the portal? In this lesson you learn Azure Monitor, Key Vault, managed identities, and ARM and Bicep templates, and you build real, free resources in the Azure portal, then delete them. Everything is shown in the real portal.
+
+What you will learn:
+• Azure Monitor: metrics, logs, alert rules and action groups
+• Log Analytics: a workspace, diagnostic settings and an introduction to KQL
+• Key Vault: secrets, keys, certificates, Azure RBAC, soft delete and purge protection
+• Managed identities: user assigned and system assigned, and giving one the least privilege role
+• ARM templates and Bicep: what they are, and deploying a real template from the portal
+• Cleanup: delete the resource group, then purge the lab key vault
+
+Chapters:
+0:00 Run it, secure it, build it again
+0:26 What to expect
+0:57 Azure Monitor
+1:48 Demo: the Monitor page
+2:12 Key Vault
+3:00 Demo: create a key vault and a secret
+5:32 Managed identities
+6:15 Demo: identity and role
+7:37 Logs and KQL
+8:14 Demo: workspace, diagnostics, metrics
+10:22 ARM and Bicep
+11:12 Demo: the template
+11:56 Bicep
+12:10 Demo: deploy a template
+12:51 Cleanup
+13:20 Demo: delete and purge
+14:16 Beginner mistakes
+14:43 Summary
+
+What was created and deleted: a key vault with one fake secret, a user assigned managed identity with a Key Vault Secrets User role, a Log Analytics workspace with a diagnostic setting, and a storage account deployed from a custom ARM template, all inside one temporary resource group. The group was deleted, and the soft-deleted vault was purged. The alert rule and action group are shown on their create pages only, because an alert has a small monthly cost. Bicep is shown as code only and was not deployed in this lesson. Account and tenant details are hidden in every frame.
+
+Covers MC27 objectives 7 and 8 of the DevOps Engineering Bootcamp (Microsoft Azure Engineering).
+
+Previous: Azure Ingress, DNS, TLS and Container Registries for Beginners (Lesson 206): https://youtu.be/xsJmS-nqMUA
+Next: Lesson 208, the Azure Engineering mastery lab.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#Azure #AzureKeyVault #AzureMonitor #ManagedIdentity #Bicep #DevOps #CloudEngineering #DevOpsSimplified

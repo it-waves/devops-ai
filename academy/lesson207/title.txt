@@ -1,0 +1,1 @@
+Azure Monitor, Key Vault, Managed Identities and Bicep for Beginners | Lesson 207
