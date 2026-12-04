@@ -1,0 +1,28 @@
+Learn how to operate AWS safely. We cover CloudWatch (metrics, logs and alarms), CloudTrail (the audit trail of who did what), Secrets Manager and KMS (keeping passwords and encryption keys safe), and CloudFormation (building and deleting an environment from a template so it is repeatable). You see the real console pages for creating an alarm, reading the CloudTrail event history, storing a secret, creating a KMS key and creating a stack. Nothing is created.
+
+This is lesson 202 of the DevOps Engineering Bootcamp, the fourth lesson of the AWS Cloud Engineering domain (objectives 7 and 8).
+
+Chapters
+0:00 Introduction
+0:24 What to expect
+0:57 CloudWatch
+1:31 Live: create an alarm
+2:00 CloudTrail
+2:31 Live: event history
+3:00 Secrets Manager
+3:28 Live: store a secret
+4:05 KMS keys
+4:36 Live: create a key
+5:07 Reproducible provisioning
+5:47 Live: create a stack
+6:20 Beginner mistakes
+6:44 Summary
+
+Real AWS pages are shown with account details hidden. Nothing is created in this lesson.
+
+Next: Lesson 203, the AWS mastery lab.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#aws #cloudwatch #cloudtrail #secretsmanager #kms #cloudformation #devops #devopsbootcamp

@@ -1,0 +1,783 @@
+1
+00:00:00,500 --> 00:00:01,938
+Your application is live.
+
+2
+00:00:01,938 --> 00:00:02,225
+Then,
+
+3
+00:00:02,225 --> 00:00:03,606
+at three in the morning,
+
+4
+00:00:03,606 --> 00:00:04,181
+it breaks.
+
+5
+00:00:04,181 --> 00:00:05,561
+How would you ever know?
+
+6
+00:00:05,561 --> 00:00:06,769
+And who changed what,
+
+7
+00:00:06,769 --> 00:00:07,689
+before it broke?
+
+8
+00:00:08,239 --> 00:00:10,429
+This lesson answers both questions.
+
+9
+00:00:10,429 --> 00:00:11,805
+Watching your systems,
+
+10
+00:00:11,805 --> 00:00:12,868
+with CloudWatch.
+
+11
+00:00:12,868 --> 00:00:14,557
+And recording every action,
+
+12
+00:00:14,557 --> 00:00:15,621
+with CloudTrail.
+
+13
+00:00:16,171 --> 00:00:18,404
+Then we protect passwords and keys,
+
+14
+00:00:18,404 --> 00:00:21,915
+and learn to rebuild an entire environment from a file.
+
+15
+00:00:21,915 --> 00:00:23,893
+This is lesson 200 two.
+
+16
+00:00:25,443 --> 00:00:30,307
+Here is what to expect. Objectives seven and eight of the AWS domain.
+
+17
+00:00:30,857 --> 00:00:32,639
+Seven: operating safely.
+
+18
+00:00:32,639 --> 00:00:34,421
+CloudWatch for metrics,
+
+19
+00:00:34,421 --> 00:00:35,609
+logs and alarms.
+
+20
+00:00:35,609 --> 00:00:37,985
+CloudTrail for the audit trail.
+
+21
+00:00:37,985 --> 00:00:39,916
+Secrets Manager and KMS,
+
+22
+00:00:39,916 --> 00:00:42,292
+for secrets and encryption keys.
+
+23
+00:00:42,842 --> 00:00:45,004
+Eight: reproducible provisioning.
+
+24
+00:00:45,004 --> 00:00:48,608
+Building and destroying an environment from a template,
+
+25
+00:00:48,608 --> 00:00:49,460
+the same way,
+
+26
+00:00:49,460 --> 00:00:50,180
+every time.
+
+27
+00:00:50,730 --> 00:00:51,384
+As before,
+
+28
+00:00:51,384 --> 00:00:52,953
+we use the real console,
+
+29
+00:00:52,953 --> 00:00:54,064
+and we only look.
+
+30
+00:00:54,064 --> 00:00:55,306
+Nothing is created,
+
+31
+00:00:55,306 --> 00:00:56,874
+and nothing costs money.
+
+32
+00:00:58,424 --> 00:01:02,328
+First, CloudWatch. It is the eyes of your AWS account.
+
+33
+00:01:02,878 --> 00:01:04,988
+It collects three kinds of data.
+
+34
+00:01:04,988 --> 00:01:06,966
+Metrics are numbers over time,
+
+35
+00:01:06,966 --> 00:01:07,955
+like CPU use.
+
+36
+00:01:07,955 --> 00:01:10,725
+Logs are the text your applications write.
+
+37
+00:01:10,725 --> 00:01:12,439
+And alarms watch a metric,
+
+38
+00:01:12,439 --> 00:01:14,483
+and act when it crosses a line.
+
+39
+00:01:15,033 --> 00:01:16,116
+A simple example.
+
+40
+00:01:16,116 --> 00:01:19,491
+If CPU stays above 80% for five minutes,
+
+41
+00:01:19,491 --> 00:01:21,846
+the alarm changes to the alarm state,
+
+42
+00:01:21,846 --> 00:01:23,375
+and sends you a message.
+
+43
+00:01:23,925 --> 00:01:26,442
+That message usually goes through SNS,
+
+44
+00:01:26,442 --> 00:01:28,455
+the Simple Notification Service,
+
+45
+00:01:28,455 --> 00:01:30,154
+to your email or your chat.
+
+46
+00:01:31,704 --> 00:01:36,205
+Now the real console. This is the Create alarm page, in CloudWatch.
+
+47
+00:01:36,755 --> 00:01:42,409
+On the left, four steps. Specify the metric, configure actions, add a name, then review.
+
+48
+00:01:44,159 --> 00:01:50,132
+First, the data source. Metrics, logs, or other alarms. Most alarms start from a metric.
+
+49
+00:01:51,882 --> 00:01:53,597
+Then you press Select metric,
+
+50
+00:01:53,597 --> 00:01:55,017
+and browse the services,
+
+51
+00:01:55,017 --> 00:01:56,496
+to pick the one to watch.
+
+52
+00:01:56,496 --> 00:01:57,265
+We stop here,
+
+53
+00:01:57,265 --> 00:01:58,389
+and create nothing.
+
+54
+00:02:01,139 --> 00:02:04,958
+CloudWatch tells you what is happening. CloudTrail tells you who did it.
+
+55
+00:02:05,508 --> 00:02:07,434
+Every action in your account,
+
+56
+00:02:07,434 --> 00:02:08,563
+from the console,
+
+57
+00:02:08,563 --> 00:02:09,692
+the command line,
+
+58
+00:02:09,692 --> 00:02:10,223
+or code,
+
+59
+00:02:10,223 --> 00:02:11,219
+is an API call.
+
+60
+00:02:11,219 --> 00:02:13,145
+CloudTrail records each one.
+
+61
+00:02:13,695 --> 00:02:15,803
+Each record says who made the call,
+
+62
+00:02:15,803 --> 00:02:16,466
+from where,
+
+63
+00:02:16,466 --> 00:02:16,767
+when,
+
+64
+00:02:16,767 --> 00:02:17,731
+and what it was.
+
+65
+00:02:17,731 --> 00:02:18,695
+Delete a bucket,
+
+66
+00:02:18,695 --> 00:02:19,658
+launch a server,
+
+67
+00:02:19,658 --> 00:02:20,502
+change a rule.
+
+68
+00:02:20,502 --> 00:02:21,887
+It is all written down.
+
+69
+00:02:22,437 --> 00:02:24,833
+The last ninety days are kept for free,
+
+70
+00:02:24,833 --> 00:02:26,123
+in the event history.
+
+71
+00:02:26,123 --> 00:02:26,799
+For longer,
+
+72
+00:02:26,799 --> 00:02:27,967
+you create a trail,
+
+73
+00:02:27,967 --> 00:02:30,117
+which saves the records in S3.
+
+74
+00:02:31,667 --> 00:02:33,758
+Here is the real event history page.
+
+75
+00:02:34,308 --> 00:02:35,805
+Each row is one action.
+
+76
+00:02:35,805 --> 00:02:38,018
+The event name says what happened,
+
+77
+00:02:38,018 --> 00:02:39,255
+like RunInstances,
+
+78
+00:02:39,255 --> 00:02:40,622
+or StartEnvironment.
+
+79
+00:02:42,372 --> 00:02:44,111
+The user name says who did it.
+
+80
+00:02:44,111 --> 00:02:45,966
+Here it is hidden in this video,
+
+81
+00:02:45,966 --> 00:02:48,111
+but you would see a person or a role.
+
+82
+00:02:49,861 --> 00:02:52,562
+The event source says which service was called.
+
+83
+00:02:52,562 --> 00:02:54,630
+And the time tells you exactly when.
+
+84
+00:02:54,630 --> 00:02:57,733
+This is how you answer the question: who changed that?
+
+85
+00:03:00,483 --> 00:03:05,027
+Next, secrets. A password written in your code is a leak waiting to happen.
+
+86
+00:03:05,577 --> 00:03:07,759
+Secrets Manager stores passwords,
+
+87
+00:03:07,759 --> 00:03:09,280
+tokens and keys safely.
+
+88
+00:03:09,280 --> 00:03:12,852
+Your application asks for the secret when it needs it,
+
+89
+00:03:12,852 --> 00:03:15,497
+and IAM decides who is allowed to ask.
+
+90
+00:03:16,047 --> 00:03:18,772
+It can also rotate a password automatically,
+
+91
+00:03:18,772 --> 00:03:19,639
+on a schedule,
+
+92
+00:03:19,639 --> 00:03:21,807
+so a stolen password stops working.
+
+93
+00:03:22,357 --> 00:03:27,349
+And every secret is encrypted with a key from KMS, the Key Management Service.
+
+94
+00:03:28,899 --> 00:03:31,374
+Here is the real store a new secret page.
+
+95
+00:03:31,924 --> 00:03:32,354
+First,
+
+96
+00:03:32,354 --> 00:03:33,503
+the secret type.
+
+97
+00:03:33,503 --> 00:03:35,010
+Database credentials,
+
+98
+00:03:35,010 --> 00:03:36,876
+or another type of secret,
+
+99
+00:03:36,876 --> 00:03:38,814
+like an API key or a token.
+
+100
+00:03:40,564 --> 00:03:42,067
+Then the secret itself.
+
+101
+00:03:42,067 --> 00:03:43,832
+A user name and a password.
+
+102
+00:03:43,832 --> 00:03:45,465
+They are saved encrypted,
+
+103
+00:03:45,465 --> 00:03:46,772
+never as plain text.
+
+104
+00:03:48,522 --> 00:03:48,984
+Below,
+
+105
+00:03:48,984 --> 00:03:50,444
+the encryption key.
+
+106
+00:03:50,444 --> 00:03:51,290
+By default,
+
+107
+00:03:51,290 --> 00:03:52,827
+the AWS managed key,
+
+108
+00:03:52,827 --> 00:03:55,287
+named aws/secretsmanager.
+
+109
+00:03:55,287 --> 00:03:57,824
+You can also choose your own key.
+
+110
+00:03:59,574 --> 00:04:03,414
+The Add new key link takes you to KMS, which is our next page.
+
+111
+00:04:06,164 --> 00:04:09,258
+KMS creates and guards encryption keys.
+
+112
+00:04:09,258 --> 00:04:11,824
+The key itself never leaves KMS.
+
+113
+00:04:11,824 --> 00:04:13,107
+You send data in,
+
+114
+00:04:13,107 --> 00:04:16,276
+and KMS sends back the encrypted result.
+
+115
+00:04:16,826 --> 00:04:18,663
+There are two kinds of key.
+
+116
+00:04:18,663 --> 00:04:19,820
+AWS managed keys,
+
+117
+00:04:19,820 --> 00:04:21,793
+which are free and automatic.
+
+118
+00:04:21,793 --> 00:04:23,562
+And customer managed keys,
+
+119
+00:04:23,562 --> 00:04:24,719
+which you create,
+
+120
+00:04:24,719 --> 00:04:28,325
+so you control who can use them and when they rotate.
+
+121
+00:04:28,875 --> 00:04:29,954
+Remember the rule.
+
+122
+00:04:29,954 --> 00:04:33,972
+Access to a secret needs two permissions: permission on the secret,
+
+123
+00:04:33,972 --> 00:04:35,531
+and permission on its key.
+
+124
+00:04:37,081 --> 00:04:39,022
+Here is the real create key page.
+
+125
+00:04:39,572 --> 00:04:40,219
+Key type.
+
+126
+00:04:40,219 --> 00:04:43,957
+Symmetric is one key for both locking and unlocking.
+
+127
+00:04:43,957 --> 00:04:45,683
+It is the normal choice,
+
+128
+00:04:45,683 --> 00:04:48,127
+and the one most AWS services use.
+
+129
+00:04:49,877 --> 00:04:55,082
+Asymmetric is a public and private pair, for signing, or for sharing with other systems.
+
+130
+00:04:56,832 --> 00:04:57,530
+Key usage.
+
+131
+00:04:57,530 --> 00:04:58,924
+Encrypt and decrypt,
+
+132
+00:04:58,924 --> 00:05:00,319
+for protecting data.
+
+133
+00:05:00,319 --> 00:05:03,735
+A customer managed key costs a small monthly fee,
+
+134
+00:05:03,735 --> 00:05:05,408
+so we do not create one.
+
+135
+00:05:08,158 --> 00:05:08,826
+Last topic.
+
+136
+00:05:08,826 --> 00:05:10,769
+How do you build an environment,
+
+137
+00:05:10,769 --> 00:05:12,651
+so that you can build it again,
+
+138
+00:05:12,651 --> 00:05:13,683
+exactly the same?
+
+139
+00:05:14,233 --> 00:05:15,315
+Not by clicking.
+
+140
+00:05:15,315 --> 00:05:17,208
+Clicking cannot be repeated,
+
+141
+00:05:17,208 --> 00:05:17,817
+reviewed,
+
+142
+00:05:17,817 --> 00:05:19,034
+or undone cleanly.
+
+143
+00:05:19,034 --> 00:05:19,575
+Instead,
+
+144
+00:05:19,575 --> 00:05:22,212
+you describe the environment in a file.
+
+145
+00:05:22,762 --> 00:05:23,251
+In AWS,
+
+146
+00:05:23,251 --> 00:05:25,834
+the built in tool is CloudFormation.
+
+147
+00:05:25,834 --> 00:05:27,440
+The file is a template.
+
+148
+00:05:27,440 --> 00:05:29,674
+A running copy of it is a stack.
+
+149
+00:05:30,224 --> 00:05:31,237
+Create the stack,
+
+150
+00:05:31,237 --> 00:05:33,560
+and everything in the template appears.
+
+151
+00:05:33,560 --> 00:05:34,751
+Change the template,
+
+152
+00:05:34,751 --> 00:05:37,610
+and CloudFormation applies only the difference.
+
+153
+00:05:37,610 --> 00:05:38,623
+Delete the stack,
+
+154
+00:05:38,623 --> 00:05:40,827
+and everything it made is cleaned up.
+
+155
+00:05:41,377 --> 00:05:46,326
+Terraform does the same job, across many clouds. You will meet it in its own domain.
+
+156
+00:05:47,876 --> 00:05:49,903
+Here is the real create stack page.
+
+157
+00:05:50,453 --> 00:05:51,004
+Step one,
+
+158
+00:05:51,004 --> 00:05:52,292
+prepare the template.
+
+159
+00:05:52,292 --> 00:05:54,008
+Choose an existing template,
+
+160
+00:05:54,008 --> 00:05:55,357
+or build one visually,
+
+161
+00:05:55,357 --> 00:05:56,767
+in the template studio.
+
+162
+00:05:58,517 --> 00:06:00,087
+Then the template source.
+
+163
+00:06:00,087 --> 00:06:01,845
+A link to a file in S3,
+
+164
+00:06:01,845 --> 00:06:04,169
+a file you upload from your computer,
+
+165
+00:06:04,169 --> 00:06:05,425
+or a Git repository,
+
+166
+00:06:05,425 --> 00:06:08,501
+which keeps your templates under version control.
+
+167
+00:06:10,251 --> 00:06:12,205
+After this come the stack name,
+
+168
+00:06:12,205 --> 00:06:13,024
+its settings,
+
+169
+00:06:13,024 --> 00:06:13,844
+and a review.
+
+170
+00:06:13,844 --> 00:06:14,600
+Then create.
+
+171
+00:06:14,600 --> 00:06:15,230
+And later,
+
+172
+00:06:15,230 --> 00:06:15,671
+delete,
+
+173
+00:06:15,671 --> 00:06:16,428
+to clean up.
+
+174
+00:06:16,428 --> 00:06:18,507
+We stop before creating anything.
+
+175
+00:06:21,257 --> 00:06:23,326
+Five beginner mistakes, in this lesson.
+
+176
+00:06:23,876 --> 00:06:26,671
+No alarms at all. You find out from your users.
+
+177
+00:06:27,221 --> 00:06:31,445
+Passwords inside code, or in a settings file. Use Secrets Manager.
+
+178
+00:06:31,995 --> 00:06:35,963
+Never turning on a trail, so history older than ninety days is gone.
+
+179
+00:06:36,513 --> 00:06:40,033
+Building by hand, so nobody can repeat it. Use a template.
+
+180
+00:06:40,583 --> 00:06:43,292
+Forgetting to delete the stack when the lab is over.
+
+181
+00:06:44,842 --> 00:06:45,388
+Summary.
+
+182
+00:06:45,388 --> 00:06:47,984
+CloudWatch collects metrics and logs,
+
+183
+00:06:47,984 --> 00:06:49,555
+and alarms act on them.
+
+184
+00:06:49,555 --> 00:06:51,809
+CloudTrail records who did what.
+
+185
+00:06:51,809 --> 00:06:54,336
+Secrets Manager keeps passwords safe,
+
+186
+00:06:54,336 --> 00:06:56,043
+and KMS holds the keys.
+
+187
+00:06:56,043 --> 00:06:59,868
+CloudFormation rebuilds an environment from a template,
+
+188
+00:06:59,868 --> 00:07:01,439
+and deletes it cleanly.
+
+189
+00:07:01,989 --> 00:07:02,864
+Quick check.
+
+190
+00:07:03,414 --> 00:07:05,782
+Which service tells you who deleted a resource?
+
+191
+00:07:06,332 --> 00:07:09,489
+Why keep a password in Secrets Manager, not in code?
+
+192
+00:07:10,039 --> 00:07:12,941
+What do you gain by using a template, instead of clicking?
+
+193
+00:07:13,491 --> 00:07:17,629
+Objectives covered: MC26, objectives seven and eight.
+
+194
+00:07:18,179 --> 00:07:20,249
+Pause the video, and answer out loud.
+
+195
+00:07:30,799 --> 00:07:35,471
+Next: lesson 203. Your mastery lab, to build all of this yourself.
+
+196
+00:07:36,021 --> 00:07:39,391
+If this helped, like, share, and subscribe, so you do not miss it.
