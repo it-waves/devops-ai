@@ -1,0 +1,38 @@
+One leaked access key can hand your whole cloud account to a stranger. In this lesson you learn least privilege and how applications prove who they are without passwords, and you build it for real in the AWS console: a policy that allows one action on one bucket, an EC2 role with its trust policy, and an encrypted SecureString secret in Parameter Store. The KMS and Secrets Manager pages are look only because they are billable. Then we delete everything.
+
+What you will learn:
+• Authentication vs authorization, and the four parts of an IAM policy statement
+• Least privilege: only the needed actions on only the needed resources, and why AdministratorAccess is a trap
+• Building a customer managed policy (GetObject on one bucket ARN) and reading its JSON
+• Roles: the trust policy (who may assume it) vs the permissions policy (what it may do)
+• Workload identities: EC2 roles, service accounts and Azure managed identities, with temporary credentials and no keys in code
+• Secrets: Parameter Store SecureString (free), Secrets Manager and KMS customer keys (billable, look only)
+• Cleanup: deleting the parameter, role and policy, and checking they are gone
+
+Chapters:
+0:00 One leaked key
+0:32 What to expect
+0:58 Identity and permissions
+1:41 Demo: a least privilege policy
+2:54 Roles and trust
+3:21 Demo: create a role
+4:42 Workload identities
+5:10 Secrets and encryption
+5:53 Demo: encrypted parameter
+7:08 Look only: KMS and Secrets Manager
+7:37 Cleanup
+7:47 Demo: delete everything
+8:24 Beginner mistakes
+8:48 Summary
+
+What was created and deleted: one customer managed IAM policy, one IAM role and one SSM parameter (a dummy value, never a real password). All free, all deleted on camera and checked. The KMS and Secrets Manager pages were only viewed, never created. Account details are hidden in every frame.
+
+Covers MC28 objectives 5 and 6 of the DevOps Engineering Bootcamp (Cloud Networking and Security).
+
+Previous: Load Balancer, TLS and Private S3 Endpoint on AWS (Lesson 210): https://youtu.be/lGmKHf4ysa4
+Next: Troubleshoot and Review a Deployment (Lesson 212).
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#AWS #IAM #LeastPrivilege #Secrets #DevOps #CloudEngineering #DevOpsSimplified

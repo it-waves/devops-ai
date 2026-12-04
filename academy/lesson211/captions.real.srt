@@ -1,0 +1,1111 @@
+1
+00:00:00,500 --> 00:00:03,297
+Here is a story that happens every month.
+
+2
+00:00:03,297 --> 00:00:06,504
+A developer pushes code to a public repository.
+
+3
+00:00:06,504 --> 00:00:08,756
+Inside the code is an access key.
+
+4
+00:00:09,306 --> 00:00:10,187
+Within minutes,
+
+5
+00:00:10,187 --> 00:00:11,067
+a bot finds it.
+
+6
+00:00:11,067 --> 00:00:13,592
+And that key had full administrator rights.
+
+7
+00:00:13,592 --> 00:00:16,645
+Now someone else is running servers in your account.
+
+8
+00:00:17,195 --> 00:00:19,018
+Two mistakes made that possible.
+
+9
+00:00:19,018 --> 00:00:20,157
+Too much permission.
+
+10
+00:00:20,157 --> 00:00:22,379
+And a secret stored in the wrong place.
+
+11
+00:00:22,929 --> 00:00:24,273
+Today you fix both.
+
+12
+00:00:24,273 --> 00:00:25,404
+Least privilege,
+
+13
+00:00:25,404 --> 00:00:26,819
+workload identities,
+
+14
+00:00:26,819 --> 00:00:27,668
+and secrets.
+
+15
+00:00:27,668 --> 00:00:29,649
+And you build them for real,
+
+16
+00:00:29,649 --> 00:00:30,993
+in the AWS console.
+
+17
+00:00:32,543 --> 00:00:34,114
+Here is what to expect.
+
+18
+00:00:34,114 --> 00:00:35,344
+Lesson two eleven,
+
+19
+00:00:35,344 --> 00:00:38,349
+in the Cloud Networking and Security domain.
+
+20
+00:00:38,349 --> 00:00:39,988
+Objectives five and six.
+
+21
+00:00:40,538 --> 00:00:40,919
+First,
+
+22
+00:00:40,919 --> 00:00:41,364
+access.
+
+23
+00:00:41,364 --> 00:00:42,381
+Who may do what,
+
+24
+00:00:42,381 --> 00:00:44,922
+and how an application proves who it is,
+
+25
+00:00:44,922 --> 00:00:46,256
+without any password.
+
+26
+00:00:46,806 --> 00:00:52,352
+Then a real demo. A policy, a role, and a secret, all free. Then we delete everything.
+
+27
+00:00:52,902 --> 00:00:57,190
+Some pages are billable. For those we only look, and I say so plainly.
+
+28
+00:00:58,740 --> 00:01:00,258
+Start with two questions.
+
+29
+00:01:00,258 --> 00:01:00,987
+Who are you?
+
+30
+00:01:00,987 --> 00:01:02,870
+And what are you allowed to do?
+
+31
+00:01:02,870 --> 00:01:04,388
+Those are authentication,
+
+32
+00:01:04,388 --> 00:01:05,481
+and authorization.
+
+33
+00:01:06,031 --> 00:01:06,580
+In AWS,
+
+34
+00:01:06,580 --> 00:01:08,070
+IAM answers both.
+
+35
+00:01:08,070 --> 00:01:09,795
+An identity is a user,
+
+36
+00:01:09,795 --> 00:01:10,580
+or a role.
+
+37
+00:01:10,580 --> 00:01:14,501
+A policy is the list of what that identity may do.
+
+38
+00:01:15,051 --> 00:01:17,690
+Every policy statement has four parts.
+
+39
+00:01:17,690 --> 00:01:18,176
+Effect,
+
+40
+00:01:18,176 --> 00:01:19,148
+allow or deny.
+
+41
+00:01:19,148 --> 00:01:19,634
+Action,
+
+42
+00:01:19,634 --> 00:01:20,537
+what is done.
+
+43
+00:01:20,537 --> 00:01:21,162
+Resource,
+
+44
+00:01:21,162 --> 00:01:22,968
+which thing it is done to.
+
+45
+00:01:22,968 --> 00:01:24,009
+And optionally,
+
+46
+00:01:24,009 --> 00:01:24,843
+a condition.
+
+47
+00:01:25,393 --> 00:01:29,103
+Least privilege means giving only the actions that are needed,
+
+48
+00:01:29,103 --> 00:01:31,377
+on only the resources that are needed.
+
+49
+00:01:31,377 --> 00:01:32,155
+Nothing more.
+
+50
+00:01:32,705 --> 00:01:34,245
+The opposite is a star.
+
+51
+00:01:34,245 --> 00:01:35,049
+Action star,
+
+52
+00:01:35,049 --> 00:01:35,986
+resource star,
+
+53
+00:01:35,986 --> 00:01:37,124
+means everything,
+
+54
+00:01:37,124 --> 00:01:37,860
+everywhere.
+
+55
+00:01:37,860 --> 00:01:40,940
+That is how one leaked key becomes a disaster.
+
+56
+00:01:42,490 --> 00:01:45,272
+Let us build a least privilege policy.
+
+57
+00:01:45,272 --> 00:01:45,931
+In IAM,
+
+58
+00:01:45,931 --> 00:01:46,590
+Policies,
+
+59
+00:01:46,590 --> 00:01:48,054
+press Create policy.
+
+60
+00:01:48,054 --> 00:01:49,958
+This is the Visual editor.
+
+61
+00:01:49,958 --> 00:01:50,397
+First,
+
+62
+00:01:50,397 --> 00:01:51,642
+choose a service.
+
+63
+00:01:53,392 --> 00:01:54,560
+I choose S3,
+
+64
+00:01:54,560 --> 00:01:57,103
+and search for the action GetObject.
+
+65
+00:01:57,103 --> 00:01:58,546
+I tick only that one.
+
+66
+00:01:58,546 --> 00:01:59,165
+It means,
+
+67
+00:01:59,165 --> 00:02:00,264
+download a file.
+
+68
+00:02:00,264 --> 00:02:01,020
+Not upload,
+
+69
+00:02:01,020 --> 00:02:01,776
+not delete,
+
+70
+00:02:01,776 --> 00:02:02,395
+not list.
+
+71
+00:02:04,145 --> 00:02:05,278
+Now the resource.
+
+72
+00:02:05,278 --> 00:02:06,344
+Choose Specific,
+
+73
+00:02:06,344 --> 00:02:06,877
+not All.
+
+74
+00:02:06,877 --> 00:02:11,276
+The yellow warning says the actions need an object resource ARN,
+
+75
+00:02:11,276 --> 00:02:12,209
+so we add one.
+
+76
+00:02:13,959 --> 00:02:17,170
+An ARN is the full name of a thing in AWS.
+
+77
+00:02:17,170 --> 00:02:17,534
+Here,
+
+78
+00:02:17,534 --> 00:02:20,234
+the bucket is lab211-reports,
+
+79
+00:02:20,234 --> 00:02:23,153
+and the star means any object inside it.
+
+80
+00:02:24,903 --> 00:02:26,915
+Switch to the JSON view.
+
+81
+00:02:26,915 --> 00:02:28,703
+This is the real policy.
+
+82
+00:02:28,703 --> 00:02:29,672
+Effect Allow.
+
+83
+00:02:29,672 --> 00:02:30,194
+Action,
+
+84
+00:02:30,194 --> 00:02:31,609
+S3 GetObject.
+
+85
+00:02:31,609 --> 00:02:32,280
+Resource,
+
+86
+00:02:32,280 --> 00:02:33,472
+that one bucket.
+
+87
+00:02:33,472 --> 00:02:35,186
+Four lines that matter.
+
+88
+00:02:36,936 --> 00:02:39,927
+Name it policy lab211-reports.
+
+89
+00:02:39,927 --> 00:02:41,109
+The summary says,
+
+90
+00:02:41,109 --> 00:02:41,665
+Limited,
+
+91
+00:02:41,665 --> 00:02:42,013
+read,
+
+92
+00:02:42,013 --> 00:02:42,987
+on one bucket.
+
+93
+00:02:42,987 --> 00:02:43,891
+Press create.
+
+94
+00:02:45,641 --> 00:02:46,162
+Created.
+
+95
+00:02:46,162 --> 00:02:48,379
+This is a customer managed policy.
+
+96
+00:02:48,379 --> 00:02:49,162
+It is yours,
+
+97
+00:02:49,162 --> 00:02:50,205
+you can edit it,
+
+98
+00:02:50,205 --> 00:02:52,553
+and you can attach it to many roles.
+
+99
+00:02:55,303 --> 00:02:57,090
+A policy does nothing alone.
+
+100
+00:02:57,090 --> 00:02:59,323
+It must be attached to an identity.
+
+101
+00:02:59,323 --> 00:03:00,535
+For an application,
+
+102
+00:03:00,535 --> 00:03:02,386
+the right identity is a role.
+
+103
+00:03:02,936 --> 00:03:05,845
+A role has no password and no long term keys.
+
+104
+00:03:05,845 --> 00:03:07,590
+Something assumes the role,
+
+105
+00:03:07,590 --> 00:03:09,852
+and receives temporary credentials.
+
+106
+00:03:09,852 --> 00:03:11,533
+They expire by themselves.
+
+107
+00:03:12,083 --> 00:03:13,856
+Every role has two policies.
+
+108
+00:03:13,856 --> 00:03:16,262
+A trust policy says who may assume it.
+
+109
+00:03:16,262 --> 00:03:18,859
+A permissions policy says what it may do.
+
+110
+00:03:18,859 --> 00:03:20,062
+Do not mix them up.
+
+111
+00:03:21,612 --> 00:03:22,317
+In Roles,
+
+112
+00:03:22,317 --> 00:03:23,726
+press Create role.
+
+113
+00:03:23,726 --> 00:03:24,196
+First,
+
+114
+00:03:24,196 --> 00:03:25,683
+the trusted entity.
+
+115
+00:03:25,683 --> 00:03:28,110
+The choices are an AWS service,
+
+116
+00:03:28,110 --> 00:03:29,363
+another account,
+
+117
+00:03:29,363 --> 00:03:30,381
+web identity,
+
+118
+00:03:30,381 --> 00:03:31,007
+SAML,
+
+119
+00:03:31,007 --> 00:03:32,965
+or a custom trust policy.
+
+120
+00:03:32,965 --> 00:03:35,548
+Our application runs on a server,
+
+121
+00:03:35,548 --> 00:03:37,271
+so choose AWS service.
+
+122
+00:03:39,021 --> 00:03:44,759
+For the use case, I choose EC2. This means, an EC2 server may assume this role.
+
+123
+00:03:46,509 --> 00:03:47,565
+Now permissions.
+
+124
+00:03:47,565 --> 00:03:48,752
+Look at this list.
+
+125
+00:03:48,752 --> 00:03:51,193
+Near the top is AdministratorAccess.
+
+126
+00:03:51,193 --> 00:03:52,578
+It allows everything.
+
+127
+00:03:52,578 --> 00:03:53,568
+It is tempting,
+
+128
+00:03:53,568 --> 00:03:54,623
+and it is wrong.
+
+129
+00:03:54,623 --> 00:03:55,811
+We do not tick it.
+
+130
+00:03:57,561 --> 00:04:03,363
+I search for lab211, and tick our own policy. One policy, one bucket, one action.
+
+131
+00:04:05,113 --> 00:04:08,437
+Here is the trust policy that was generated.
+
+132
+00:04:08,437 --> 00:04:10,854
+The action is STS assume role.
+
+133
+00:04:10,854 --> 00:04:13,044
+The principal is the service,
+
+134
+00:04:13,044 --> 00:04:15,310
+ec2.amazonaws.com.
+
+135
+00:04:15,310 --> 00:04:18,255
+Only EC2 servers may use this role.
+
+136
+00:04:18,255 --> 00:04:20,068
+Nobody can log in as it.
+
+137
+00:04:21,818 --> 00:04:22,670
+Role created.
+
+138
+00:04:22,670 --> 00:04:24,768
+Name it role-lab211-app.
+
+139
+00:04:24,768 --> 00:04:26,997
+The list shows my other roles too,
+
+140
+00:04:26,997 --> 00:04:28,111
+and this new one.
+
+141
+00:04:29,861 --> 00:04:30,829
+Open the role.
+
+142
+00:04:30,829 --> 00:04:33,938
+The Permissions tab shows exactly one policy,
+
+143
+00:04:33,938 --> 00:04:34,283
+ours.
+
+144
+00:04:34,283 --> 00:04:37,254
+The summary also shows an instance profile.
+
+145
+00:04:37,254 --> 00:04:40,571
+That is how an EC2 server receives the role.
+
+146
+00:04:43,321 --> 00:04:44,692
+This idea has a name.
+
+147
+00:04:44,692 --> 00:04:45,998
+A workload identity.
+
+148
+00:04:45,998 --> 00:04:50,110
+The application gets its identity from the platform it runs on,
+
+149
+00:04:50,110 --> 00:04:52,004
+not from a file you paste in.
+
+150
+00:04:52,554 --> 00:04:53,085
+On AWS,
+
+151
+00:04:53,085 --> 00:04:54,299
+an EC2 role.
+
+152
+00:04:54,299 --> 00:04:55,361
+In containers,
+
+153
+00:04:55,361 --> 00:04:58,016
+a service account mapped to a role.
+
+154
+00:04:58,016 --> 00:04:58,699
+On Azure,
+
+155
+00:04:58,699 --> 00:05:01,962
+the same idea is called a managed identity.
+
+156
+00:05:02,512 --> 00:05:03,263
+The result.
+
+157
+00:05:03,263 --> 00:05:05,040
+No access key in the code.
+
+158
+00:05:05,040 --> 00:05:06,749
+No key in the repository.
+
+159
+00:05:06,749 --> 00:05:07,843
+Nothing to leak,
+
+160
+00:05:07,843 --> 00:05:09,893
+and nothing to rotate by hand.
+
+161
+00:05:11,443 --> 00:05:12,943
+Now the second half.
+
+162
+00:05:12,943 --> 00:05:13,542
+Secrets.
+
+163
+00:05:13,542 --> 00:05:15,267
+A secret is a password,
+
+164
+00:05:15,267 --> 00:05:15,867
+a token,
+
+165
+00:05:15,867 --> 00:05:17,366
+or a database login.
+
+166
+00:05:17,366 --> 00:05:19,316
+It must never sit in code,
+
+167
+00:05:19,316 --> 00:05:21,640
+or in plain text configuration.
+
+168
+00:05:22,190 --> 00:05:22,655
+Instead,
+
+169
+00:05:22,655 --> 00:05:24,338
+store it in a secret service.
+
+170
+00:05:24,338 --> 00:05:26,833
+The application asks for it when it starts,
+
+171
+00:05:26,833 --> 00:05:29,038
+and the service checks the role first.
+
+172
+00:05:29,588 --> 00:05:31,805
+Secrets are encrypted at rest,
+
+173
+00:05:31,805 --> 00:05:33,504
+using a key from KMS,
+
+174
+00:05:33,504 --> 00:05:35,498
+the Key Management Service.
+
+175
+00:05:35,498 --> 00:05:38,527
+AWS offers three places to keep a secret.
+
+176
+00:05:39,077 --> 00:05:40,823
+Parameter Store is free,
+
+177
+00:05:40,823 --> 00:05:42,570
+for standard parameters.
+
+178
+00:05:42,570 --> 00:05:45,481
+Secrets Manager adds automatic rotation,
+
+179
+00:05:45,481 --> 00:05:47,446
+and costs money per secret.
+
+180
+00:05:47,446 --> 00:05:50,647
+A KMS customer key gives you full control,
+
+181
+00:05:50,647 --> 00:05:52,176
+and also costs money.
+
+182
+00:05:53,726 --> 00:05:56,238
+Let us use Parameter Store for real.
+
+183
+00:05:56,238 --> 00:05:57,564
+In Systems Manager,
+
+184
+00:05:57,564 --> 00:05:59,169
+press Create parameter.
+
+185
+00:05:59,169 --> 00:06:00,774
+We name it with a path,
+
+186
+00:06:00,774 --> 00:06:03,845
+/lab211/db-password.
+
+187
+00:06:03,845 --> 00:06:06,078
+Paths keep parameters organized.
+
+188
+00:06:07,828 --> 00:06:09,372
+The tier is Standard,
+
+189
+00:06:09,372 --> 00:06:10,401
+which is free.
+
+190
+00:06:10,401 --> 00:06:11,062
+The type,
+
+191
+00:06:11,062 --> 00:06:12,091
+SecureString.
+
+192
+00:06:12,091 --> 00:06:13,267
+Notice the note.
+
+193
+00:06:13,267 --> 00:06:15,473
+For real database credentials,
+
+194
+00:06:15,473 --> 00:06:17,751
+AWS recommends Secrets Manager,
+
+195
+00:06:17,751 --> 00:06:19,221
+because of rotation.
+
+196
+00:06:19,221 --> 00:06:22,676
+Today we use the free option to learn the idea.
+
+197
+00:06:24,426 --> 00:06:28,183
+Choosing SecureString shows the encryption key.
+
+198
+00:06:28,183 --> 00:06:31,000
+It is alias alias/aws/ssm,
+
+199
+00:06:31,000 --> 00:06:32,957
+the free AWS managed key.
+
+200
+00:06:32,957 --> 00:06:34,052
+For the value,
+
+201
+00:06:34,052 --> 00:06:35,618
+I type a dummy text.
+
+202
+00:06:35,618 --> 00:06:38,122
+Never a real password in a demo.
+
+203
+00:06:39,872 --> 00:06:45,056
+Press create. The parameter exists. The type is SecureString, the tier is Standard.
+
+204
+00:06:46,806 --> 00:06:47,322
+Open it.
+
+205
+00:06:47,322 --> 00:06:48,611
+The value is hidden,
+
+206
+00:06:48,611 --> 00:06:49,578
+shown as stars.
+
+207
+00:06:49,578 --> 00:06:52,479
+Anyone with permission to read the parameter,
+
+208
+00:06:52,479 --> 00:06:53,703
+and to use the key,
+
+209
+00:06:53,703 --> 00:06:55,766
+may toggle show decrypted value.
+
+210
+00:06:57,516 --> 00:06:58,032
+Toggled.
+
+211
+00:06:58,032 --> 00:06:59,578
+There is our dummy text.
+
+212
+00:06:59,578 --> 00:07:01,770
+So encryption protects it at rest.
+
+213
+00:07:01,770 --> 00:07:04,799
+And access to the value is controlled by IAM.
+
+214
+00:07:04,799 --> 00:07:06,732
+That is least privilege again.
+
+215
+00:07:09,482 --> 00:07:10,531
+Two more pages,
+
+216
+00:07:10,531 --> 00:07:11,230
+look only,
+
+217
+00:07:11,230 --> 00:07:13,049
+because they are billable.
+
+218
+00:07:13,049 --> 00:07:13,469
+First,
+
+219
+00:07:13,469 --> 00:07:13,888
+KMS.
+
+220
+00:07:13,888 --> 00:07:14,658
+Create key.
+
+221
+00:07:14,658 --> 00:07:15,777
+A symmetric key,
+
+222
+00:07:15,777 --> 00:07:17,385
+to encrypt and decrypt.
+
+223
+00:07:17,385 --> 00:07:20,672
+A customer managed key costs money every month,
+
+224
+00:07:20,672 --> 00:07:21,791
+so we only look.
+
+225
+00:07:23,541 --> 00:07:24,028
+Second,
+
+226
+00:07:24,028 --> 00:07:25,140
+Secrets Manager.
+
+227
+00:07:25,140 --> 00:07:26,460
+Store a new secret.
+
+228
+00:07:26,460 --> 00:07:28,892
+It can create database credentials,
+
+229
+00:07:28,892 --> 00:07:30,560
+with automatic rotation.
+
+230
+00:07:30,560 --> 00:07:32,228
+Each secret costs money,
+
+231
+00:07:32,228 --> 00:07:33,340
+so we only look,
+
+232
+00:07:33,340 --> 00:07:35,147
+and do not store anything.
+
+233
+00:07:37,897 --> 00:07:38,694
+Now cleanup.
+
+234
+00:07:38,694 --> 00:07:39,624
+Order matters.
+
+235
+00:07:39,624 --> 00:07:41,018
+Delete the parameter.
+
+236
+00:07:41,018 --> 00:07:41,948
+Then the role.
+
+237
+00:07:41,948 --> 00:07:43,010
+Then the policy,
+
+238
+00:07:43,010 --> 00:07:46,729
+because a policy attached to a role is harder to remove.
+
+239
+00:07:48,279 --> 00:07:51,095
+Open the parameter, and choose delete. Confirm.
+
+240
+00:07:52,845 --> 00:07:56,088
+The message says, your parameters were successfully deleted.
+
+241
+00:07:57,838 --> 00:08:03,128
+Now the role. Type the role name to confirm. This also removes the instance profile.
+
+242
+00:08:04,878 --> 00:08:06,884
+Role deleted. Back to the list.
+
+243
+00:08:08,634 --> 00:08:09,614
+Now the policy.
+
+244
+00:08:09,614 --> 00:08:11,117
+It is customer managed,
+
+245
+00:08:11,117 --> 00:08:13,208
+so it stays until you delete it.
+
+246
+00:08:13,208 --> 00:08:14,842
+Type its name to confirm.
+
+247
+00:08:16,592 --> 00:08:17,600
+Policy deleted.
+
+248
+00:08:17,600 --> 00:08:20,624
+A search for lab211 shows no matches.
+
+249
+00:08:20,624 --> 00:08:22,842
+Nothing from this lesson is left.
+
+250
+00:08:25,592 --> 00:08:27,661
+Five beginner mistakes, in this lesson.
+
+251
+00:08:28,211 --> 00:08:32,073
+Attaching AdministratorAccess, because it makes the error go away.
+
+252
+00:08:32,623 --> 00:08:35,951
+Using star as the resource, instead of a specific name.
+
+253
+00:08:36,501 --> 00:08:39,573
+Putting an access key in code, instead of using a role.
+
+254
+00:08:40,123 --> 00:08:43,237
+Mixing up the trust policy, and the permissions policy.
+
+255
+00:08:43,787 --> 00:08:47,051
+Leaving a secret as plain text, instead of encrypting it.
+
+256
+00:08:48,601 --> 00:08:49,163
+Summary.
+
+257
+00:08:49,163 --> 00:08:52,393
+Least privilege means only the needed actions,
+
+258
+00:08:52,393 --> 00:08:54,429
+on only the needed resources.
+
+259
+00:08:54,429 --> 00:08:56,044
+Applications use roles,
+
+260
+00:08:56,044 --> 00:08:57,940
+with temporary credentials,
+
+261
+00:08:57,940 --> 00:08:59,063
+instead of keys.
+
+262
+00:08:59,063 --> 00:09:01,661
+Secrets are kept in a secret service,
+
+263
+00:09:01,661 --> 00:09:02,363
+encrypted,
+
+264
+00:09:02,363 --> 00:09:04,750
+and access is controlled by IAM.
+
+265
+00:09:05,300 --> 00:09:06,175
+Quick check.
+
+266
+00:09:06,725 --> 00:09:09,008
+What are the four parts of a policy statement?
+
+267
+00:09:09,558 --> 00:09:11,734
+Which policy says who may assume a role?
+
+268
+00:09:12,284 --> 00:09:15,206
+Why use a role, instead of an access key in code?
+
+269
+00:09:15,756 --> 00:09:19,788
+Objectives covered: MC28, objectives five and six.
+
+270
+00:09:20,338 --> 00:09:22,408
+Pause the video, and answer out loud.
+
+271
+00:09:32,958 --> 00:09:33,292
+Next,
+
+272
+00:09:33,292 --> 00:09:34,627
+how to troubleshoot.
+
+273
+00:09:34,627 --> 00:09:35,362
+When DNS,
+
+274
+00:09:35,362 --> 00:09:35,896
+routing,
+
+275
+00:09:35,896 --> 00:09:36,563
+firewalls,
+
+276
+00:09:36,563 --> 00:09:38,032
+or certificates break,
+
+277
+00:09:38,032 --> 00:09:39,635
+where do you look first?
+
+278
+00:09:40,185 --> 00:09:43,556
+If this helped, like, share, and subscribe, so you do not miss it.
