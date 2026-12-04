@@ -1,0 +1,39 @@
+Your website will not load, and everyone on the call is guessing. In this lesson you learn the order to check: DNS, then routing, then the firewall, then TLS, then the application. You read real curl and openssl errors in local demos, then build and fix the problems for real in the AWS console: a VPC with no route to the internet, an internet gateway that is detached, a security group that exposes SSH to 0.0.0.0/0, and the S3 Block Public Access settings. Then we delete everything.
+
+What you will learn:
+• The five-step checking order and which tool belongs to each step
+• Reading the symptom: name not found, refused, timeout, certificate error
+• Real curl errors 6, 7 and 60, and openssl s_client (local demos, labelled)
+• Routing: the local route, internet gateway, attachment, and the 0.0.0.0/0 default route
+• Firewall: a security group rule open to the world, and tightening it to your own range
+• Reviewing a deployment for exposure: doors, data, permissions, secrets, logs
+• Cleanup order: bucket, security group, gateway (detach then delete), VPC
+
+Chapters:
+0:00 The site will not load
+0:32 What to expect
+1:01 The checking order
+1:48 Read the symptom
+2:18 Local demo: DNS and refused
+3:10 Demo: routing and internet gateway
+4:42 Demo: firewall exposure
+5:54 Local demo: TLS errors
+6:48 Review for exposure
+7:30 Demo: Block Public Access
+7:55 Look only: two analyzers
+8:24 Cleanup
+8:43 Demo: delete everything
+9:09 Beginner mistakes
+9:29 Summary
+
+What was created and deleted: one VPC, one internet gateway, one route, one security group and one empty S3 bucket, all free and deleted and checked. The existing VPC in the account was never touched. IAM Access Analyzer and VPC Reachability Analyzer were not run (Reachability Analyzer is billed per analysis; the Access Analyzer page returned an error). A timeout could not be reproduced honestly on a local machine, so it is explained and diagnosed in the console. Account details are hidden in every frame.
+
+Covers MC28 objectives 7 and 8 of the DevOps Engineering Bootcamp (Cloud Networking and Security).
+
+Previous: Least Privilege IAM Roles and Secrets on AWS (Lesson 211): https://youtu.be/xrG0ZVxWNYs
+Next: Mastery lab for Cloud Networking and Security (Lesson 213).
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#AWS #Troubleshooting #DNS #TLS #SecurityGroups #DevOps #CloudEngineering #DevOpsSimplified

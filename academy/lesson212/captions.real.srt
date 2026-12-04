@@ -1,0 +1,1267 @@
+1
+00:00:00,500 --> 00:00:01,551
+Friday afternoon.
+
+2
+00:00:01,551 --> 00:00:03,282
+The new website is deployed,
+
+3
+00:00:03,282 --> 00:00:04,580
+and it will not load.
+
+4
+00:00:04,580 --> 00:00:06,187
+Four people join the call,
+
+5
+00:00:06,187 --> 00:00:08,351
+and each one has a different guess.
+
+6
+00:00:08,901 --> 00:00:09,564
+One says,
+
+7
+00:00:09,564 --> 00:00:10,448
+it is DNS.
+
+8
+00:00:10,448 --> 00:00:11,111
+One says,
+
+9
+00:00:11,111 --> 00:00:12,511
+it is the firewall.
+
+10
+00:00:12,511 --> 00:00:13,174
+One says,
+
+11
+00:00:13,174 --> 00:00:14,794
+it is the certificate.
+
+12
+00:00:14,794 --> 00:00:15,752
+And one says,
+
+13
+00:00:15,752 --> 00:00:16,931
+just restart it.
+
+14
+00:00:16,931 --> 00:00:18,331
+Nobody is checking.
+
+15
+00:00:18,331 --> 00:00:19,951
+Everybody is guessing.
+
+16
+00:00:20,501 --> 00:00:24,299
+Guessing is slow. Checking is fast, if you check in the right order.
+
+17
+00:00:24,849 --> 00:00:26,447
+Today you learn that order,
+
+18
+00:00:26,447 --> 00:00:27,868
+and you use it for real.
+
+19
+00:00:27,868 --> 00:00:29,939
+Then you review a small deployment,
+
+20
+00:00:29,939 --> 00:00:31,419
+and find what is exposed.
+
+21
+00:00:32,969 --> 00:00:34,476
+Here is what to expect.
+
+22
+00:00:34,476 --> 00:00:35,655
+Lesson two twelve,
+
+23
+00:00:35,655 --> 00:00:38,539
+in the Cloud Networking and Security domain.
+
+24
+00:00:38,539 --> 00:00:40,308
+Objectives seven and eight.
+
+25
+00:00:40,858 --> 00:00:42,975
+Seven is diagnosing problems.
+
+26
+00:00:42,975 --> 00:00:43,413
+DNS,
+
+27
+00:00:43,413 --> 00:00:43,997
+routing,
+
+28
+00:00:43,997 --> 00:00:44,727
+firewalls,
+
+29
+00:00:44,727 --> 00:00:45,968
+and certificates.
+
+30
+00:00:45,968 --> 00:00:48,304
+Eight is reviewing a deployment,
+
+31
+00:00:48,304 --> 00:00:50,202
+for exposure and mistakes.
+
+32
+00:00:50,752 --> 00:00:53,145
+Some demos run on my own machine,
+
+33
+00:00:53,145 --> 00:00:55,176
+and are labelled local demo.
+
+34
+00:00:55,176 --> 00:00:57,570
+The rest is the real AWS console.
+
+35
+00:00:57,570 --> 00:00:58,223
+All free,
+
+36
+00:00:58,223 --> 00:01:00,181
+and all deleted at the end.
+
+37
+00:01:01,731 --> 00:01:03,320
+A request takes a journey.
+
+38
+00:01:03,320 --> 00:01:04,481
+If any step breaks,
+
+39
+00:01:04,481 --> 00:01:05,398
+the page fails.
+
+40
+00:01:05,398 --> 00:01:07,293
+So we check the steps in order,
+
+41
+00:01:07,293 --> 00:01:08,515
+from the outside in.
+
+42
+00:01:09,065 --> 00:01:09,734
+Step one,
+
+43
+00:01:09,734 --> 00:01:10,180
+DNS.
+
+44
+00:01:10,180 --> 00:01:13,078
+Does the name turn into an IP address?
+
+45
+00:01:13,078 --> 00:01:14,416
+The tools are dig,
+
+46
+00:01:14,416 --> 00:01:15,233
+nslookup,
+
+47
+00:01:15,233 --> 00:01:15,828
+or curl.
+
+48
+00:01:16,378 --> 00:01:16,958
+Step two,
+
+49
+00:01:16,958 --> 00:01:17,474
+routing.
+
+50
+00:01:17,474 --> 00:01:20,571
+Is there a path from the client to that address?
+
+51
+00:01:20,571 --> 00:01:21,023
+In AWS,
+
+52
+00:01:21,023 --> 00:01:22,765
+that means the route table,
+
+53
+00:01:22,765 --> 00:01:24,378
+and the internet gateway.
+
+54
+00:01:24,928 --> 00:01:25,682
+Step three,
+
+55
+00:01:25,682 --> 00:01:26,573
+the firewall.
+
+56
+00:01:26,573 --> 00:01:27,944
+Is the port allowed?
+
+57
+00:01:27,944 --> 00:01:28,424
+In AWS,
+
+58
+00:01:28,424 --> 00:01:30,481
+that means the security group,
+
+59
+00:01:30,481 --> 00:01:31,989
+and the network ACL.
+
+60
+00:01:32,539 --> 00:01:33,256
+Step four,
+
+61
+00:01:33,256 --> 00:01:33,686
+TLS.
+
+62
+00:01:33,686 --> 00:01:35,478
+Is the certificate valid,
+
+63
+00:01:35,478 --> 00:01:36,051
+trusted,
+
+64
+00:01:36,051 --> 00:01:38,058
+and made for the right name?
+
+65
+00:01:38,058 --> 00:01:39,707
+The tool is openssl.
+
+66
+00:01:40,257 --> 00:01:40,905
+Step five,
+
+67
+00:01:40,905 --> 00:01:42,396
+the application itself.
+
+68
+00:01:42,396 --> 00:01:46,092
+Only after the first four are healthy do we open the app,
+
+69
+00:01:46,092 --> 00:01:46,934
+and its logs.
+
+70
+00:01:48,484 --> 00:01:51,855
+Learn to read the symptom, because the symptom points to the layer.
+
+71
+00:01:52,405 --> 00:01:56,117
+Could not resolve host, or name not found. That is DNS.
+
+72
+00:01:56,667 --> 00:01:57,782
+Connection refused.
+
+73
+00:01:57,782 --> 00:01:58,839
+The address works,
+
+74
+00:01:58,839 --> 00:02:01,070
+but nothing is listening on that port.
+
+75
+00:02:01,070 --> 00:02:02,362
+Check the application,
+
+76
+00:02:02,362 --> 00:02:03,536
+and the port number.
+
+77
+00:02:04,086 --> 00:02:04,735
+A timeout.
+
+78
+00:02:04,735 --> 00:02:05,253
+Silence.
+
+79
+00:02:05,253 --> 00:02:05,967
+A firewall,
+
+80
+00:02:05,967 --> 00:02:07,199
+or a missing route,
+
+81
+00:02:07,199 --> 00:02:09,274
+is dropping the traffic quietly.
+
+82
+00:02:09,274 --> 00:02:10,896
+Check the security group,
+
+83
+00:02:10,896 --> 00:02:12,193
+and the route table.
+
+84
+00:02:12,743 --> 00:02:17,265
+A certificate error. The connection works, but trust fails. That is TLS.
+
+85
+00:02:18,815 --> 00:02:20,586
+Let us see real errors.
+
+86
+00:02:20,586 --> 00:02:22,203
+This is a local demo,
+
+87
+00:02:22,203 --> 00:02:23,589
+on my own machine,
+
+88
+00:02:23,589 --> 00:02:24,204
+not AWS.
+
+89
+00:02:24,204 --> 00:02:29,055
+I run curl against a website name that does not exist in DNS.
+
+90
+00:02:29,605 --> 00:02:30,271
+Error 6.
+
+91
+00:02:30,271 --> 00:02:31,804
+Could not resolve host.
+
+92
+00:02:31,804 --> 00:02:33,403
+The name has no address.
+
+93
+00:02:33,403 --> 00:02:35,001
+That is a DNS problem,
+
+94
+00:02:35,001 --> 00:02:37,733
+and nothing after this step can work yet.
+
+95
+00:02:38,283 --> 00:02:39,722
+Now a name that works,
+
+96
+00:02:39,722 --> 00:02:41,358
+but nothing is listening.
+
+97
+00:02:41,358 --> 00:02:42,012
+Localhost,
+
+98
+00:02:42,012 --> 00:02:43,255
+port 8080.
+
+99
+00:02:43,255 --> 00:02:44,040
+Error 7.
+
+100
+00:02:44,040 --> 00:02:45,807
+Couldn't connect to server.
+
+101
+00:02:45,807 --> 00:02:46,853
+This is refused.
+
+102
+00:02:46,853 --> 00:02:48,162
+The address is fine,
+
+103
+00:02:48,162 --> 00:02:50,059
+the application is not there.
+
+104
+00:02:50,609 --> 00:02:52,375
+I start a small web server,
+
+105
+00:02:52,375 --> 00:02:55,122
+and tell curl which address the name uses.
+
+106
+00:02:55,122 --> 00:02:56,496
+Now the page answers,
+
+107
+00:02:56,496 --> 00:02:57,477
+with a heading,
+
+108
+00:02:57,477 --> 00:02:58,786
+lab212 shop.
+
+109
+00:02:58,786 --> 00:02:59,832
+One layer fixed,
+
+110
+00:02:59,832 --> 00:03:00,486
+at a time.
+
+111
+00:03:01,036 --> 00:03:02,665
+A timeout is different,
+
+112
+00:03:02,665 --> 00:03:05,922
+and I cannot fake it honestly on this machine.
+
+113
+00:03:05,922 --> 00:03:08,896
+So we diagnose it in the real AWS console,
+
+114
+00:03:08,896 --> 00:03:09,250
+next.
+
+115
+00:03:10,800 --> 00:03:12,667
+Here is the real console.
+
+116
+00:03:12,667 --> 00:03:16,549
+I created an empty VPC named vpc-lab212,
+
+117
+00:03:16,549 --> 00:03:21,179
+with the range 10.30.0.0/16.
+
+118
+00:03:21,179 --> 00:03:25,435
+I never touch the VPC that was already in this account.
+
+119
+00:03:27,185 --> 00:03:28,801
+Open its route table.
+
+120
+00:03:28,801 --> 00:03:30,032
+This is routing,
+
+121
+00:03:30,032 --> 00:03:30,724
+step two.
+
+122
+00:03:30,724 --> 00:03:32,802
+There is exactly one route.
+
+123
+00:03:32,802 --> 00:03:36,419
+Ten dot thirty dot zero dot zero slash sixteen,
+
+124
+00:03:36,419 --> 00:03:37,419
+target local.
+
+125
+00:03:37,419 --> 00:03:38,343
+Local means,
+
+126
+00:03:38,343 --> 00:03:40,113
+inside this VPC only.
+
+127
+00:03:41,863 --> 00:03:43,908
+There is no route to the internet.
+
+128
+00:03:43,908 --> 00:03:46,616
+Anything outside the range has nowhere to go.
+
+129
+00:03:46,616 --> 00:03:47,820
+A client would wait,
+
+130
+00:03:47,820 --> 00:03:48,903
+and then time out.
+
+131
+00:03:50,653 --> 00:03:52,424
+The fix has three parts.
+
+132
+00:03:52,424 --> 00:03:52,867
+First,
+
+133
+00:03:52,867 --> 00:03:54,344
+an internet gateway.
+
+134
+00:03:54,344 --> 00:03:56,558
+Press Create internet gateway,
+
+135
+00:03:56,558 --> 00:03:58,994
+and name it igw-lab212.
+
+136
+00:04:00,744 --> 00:04:01,250
+Created.
+
+137
+00:04:01,250 --> 00:04:02,642
+But look at the state.
+
+138
+00:04:02,642 --> 00:04:03,212
+Detached.
+
+139
+00:04:03,212 --> 00:04:05,995
+A gateway that is not attached does nothing.
+
+140
+00:04:05,995 --> 00:04:08,147
+That is the second common mistake.
+
+141
+00:04:09,897 --> 00:04:15,166
+Attach it to the VPC. Now the state is Attached, to vpc-lab212.
+
+142
+00:04:16,916 --> 00:04:18,128
+Still not enough.
+
+143
+00:04:18,128 --> 00:04:19,339
+Open Edit routes,
+
+144
+00:04:19,339 --> 00:04:20,765
+and press Add route.
+
+145
+00:04:20,765 --> 00:04:25,183
+The destination is 0.0.0.0/0,
+
+146
+00:04:25,183 --> 00:04:26,039
+which means,
+
+147
+00:04:26,039 --> 00:04:27,179
+everywhere else.
+
+148
+00:04:27,179 --> 00:04:29,673
+The target is the internet gateway.
+
+149
+00:04:31,423 --> 00:04:31,743
+Save.
+
+150
+00:04:31,743 --> 00:04:33,599
+Now the table has two routes.
+
+151
+00:04:33,599 --> 00:04:37,119
+The default route sends everything else to the gateway.
+
+152
+00:04:37,119 --> 00:04:37,631
+Gateway,
+
+153
+00:04:37,631 --> 00:04:38,335
+attachment,
+
+154
+00:04:38,335 --> 00:04:38,719
+route.
+
+155
+00:04:38,719 --> 00:04:39,359
+All three,
+
+156
+00:04:39,359 --> 00:04:40,511
+or it still fails.
+
+157
+00:04:43,261 --> 00:04:44,101
+Step three,
+
+158
+00:04:44,101 --> 00:04:45,094
+the firewall.
+
+159
+00:04:45,094 --> 00:04:48,683
+A security group is a firewall around a server.
+
+160
+00:04:48,683 --> 00:04:51,890
+I create one named lab212-web-sg.
+
+161
+00:04:51,890 --> 00:04:53,570
+Check the VPC field.
+
+162
+00:04:53,570 --> 00:04:56,624
+The form picks the old VPC by default,
+
+163
+00:04:56,624 --> 00:04:59,602
+so I change it to vpc-lab212.
+
+164
+00:05:01,352 --> 00:05:04,797
+Here is a mistake you will see in real reviews.
+
+165
+00:05:04,797 --> 00:05:05,970
+An inbound rule.
+
+166
+00:05:05,970 --> 00:05:07,142
+Port twenty two,
+
+167
+00:05:07,142 --> 00:05:08,242
+which is SSH,
+
+168
+00:05:08,242 --> 00:05:09,268
+from anywhere.
+
+169
+00:05:09,268 --> 00:05:12,419
+Zero dot zero dot zero dot zero slash zero.
+
+170
+00:05:12,419 --> 00:05:14,984
+The console itself shows a warning.
+
+171
+00:05:16,734 --> 00:05:17,337
+Created.
+
+172
+00:05:17,337 --> 00:05:18,616
+In the rule list,
+
+173
+00:05:18,616 --> 00:05:19,068
+SSH,
+
+174
+00:05:19,068 --> 00:05:20,273
+port 22,
+
+175
+00:05:20,273 --> 00:05:24,037
+source 0.0.0.0/0.
+
+176
+00:05:24,037 --> 00:05:27,124
+Anyone on the internet may try to log in.
+
+177
+00:05:27,124 --> 00:05:28,404
+That is exposure.
+
+178
+00:05:30,154 --> 00:05:30,719
+The fix.
+
+179
+00:05:30,719 --> 00:05:32,063
+Edit inbound rules.
+
+180
+00:05:32,063 --> 00:05:33,265
+Remove the world,
+
+181
+00:05:33,265 --> 00:05:34,962
+and enter our own range,
+
+182
+00:05:34,962 --> 00:05:38,286
+10.30.0.0/16.
+
+183
+00:05:38,286 --> 00:05:39,205
+In real life,
+
+184
+00:05:39,205 --> 00:05:41,610
+this would be your office address.
+
+185
+00:05:43,360 --> 00:05:43,695
+Save.
+
+186
+00:05:43,695 --> 00:05:47,378
+The rule now allows SSH only from inside our network,
+
+187
+00:05:47,378 --> 00:05:48,986
+and the warning is gone.
+
+188
+00:05:48,986 --> 00:05:50,124
+One small change,
+
+189
+00:05:50,124 --> 00:05:51,999
+and the world is locked out.
+
+190
+00:05:54,750 --> 00:05:55,468
+Step four,
+
+191
+00:05:55,468 --> 00:05:55,899
+TLS.
+
+192
+00:05:55,899 --> 00:05:57,265
+Another local demo.
+
+193
+00:05:57,265 --> 00:06:02,294
+I made a self signed certificate for shop.lab212.test,
+
+194
+00:06:02,294 --> 00:06:04,521
+and I run a tiny secure server.
+
+195
+00:06:05,071 --> 00:06:06,498
+Curl says error 60.
+
+196
+00:06:06,498 --> 00:06:07,795
+Certificate problem,
+
+197
+00:06:07,795 --> 00:06:09,352
+self signed certificate.
+
+198
+00:06:09,352 --> 00:06:10,779
+We reached the server,
+
+199
+00:06:10,779 --> 00:06:13,049
+but the certificate is not trusted.
+
+200
+00:06:13,599 --> 00:06:16,428
+openssl s_client shows the same.
+
+201
+00:06:16,428 --> 00:06:17,422
+Verify error,
+
+202
+00:06:17,422 --> 00:06:18,339
+self signed.
+
+203
+00:06:18,339 --> 00:06:19,180
+But notice,
+
+204
+00:06:19,180 --> 00:06:22,390
+it still negotiated TLS 1.3,
+
+205
+00:06:22,390 --> 00:06:23,996
+with a strong cipher.
+
+206
+00:06:23,996 --> 00:06:25,372
+Encryption worked.
+
+207
+00:06:25,372 --> 00:06:26,442
+Trust did not.
+
+208
+00:06:26,992 --> 00:06:29,637
+I tell curl to trust this one certificate.
+
+209
+00:06:29,637 --> 00:06:31,148
+Now the page comes back.
+
+210
+00:06:31,148 --> 00:06:32,470
+So the fix was trust,
+
+211
+00:06:32,470 --> 00:06:33,477
+not the network.
+
+212
+00:06:34,027 --> 00:06:34,624
+Last one.
+
+213
+00:06:34,624 --> 00:06:36,081
+The right certificate,
+
+214
+00:06:36,081 --> 00:06:38,136
+but I ask for a different name,
+
+215
+00:06:38,136 --> 00:06:40,389
+other.lab212.test.
+
+216
+00:06:40,389 --> 00:06:41,581
+error 60 again.
+
+217
+00:06:41,581 --> 00:06:44,762
+No alternative certificate subject name matches.
+
+218
+00:06:44,762 --> 00:06:47,147
+The name must match the certificate.
+
+219
+00:06:48,697 --> 00:06:49,665
+Objective eight.
+
+220
+00:06:49,665 --> 00:06:51,056
+Reviewing a deployment.
+
+221
+00:06:51,056 --> 00:06:52,568
+You are not hunting bugs.
+
+222
+00:06:52,568 --> 00:06:54,080
+You are hunting exposure.
+
+223
+00:06:54,080 --> 00:06:54,322
+Ask,
+
+224
+00:06:54,322 --> 00:06:56,016
+what can the internet reach,
+
+225
+00:06:56,016 --> 00:06:57,407
+who has too much power,
+
+226
+00:06:57,407 --> 00:06:58,980
+and where are the secrets?
+
+227
+00:06:59,530 --> 00:06:59,984
+Doors.
+
+228
+00:06:59,984 --> 00:07:04,752
+Is any port open to 0.0.0.0/0,
+
+229
+00:07:04,752 --> 00:07:07,703
+other than 80 and 443?
+
+230
+00:07:07,703 --> 00:07:09,066
+We just saw SSH.
+
+231
+00:07:09,616 --> 00:07:13,306
+Data. Is any storage bucket public? Is the data encrypted?
+
+232
+00:07:13,856 --> 00:07:14,629
+Permissions.
+
+233
+00:07:14,629 --> 00:07:17,142
+Does anything use AdministratorAccess,
+
+234
+00:07:17,142 --> 00:07:18,688
+or a star on a resource?
+
+235
+00:07:18,688 --> 00:07:20,427
+That was lesson two eleven.
+
+236
+00:07:20,977 --> 00:07:25,265
+Secrets. Is any password in code, or in plain text configuration?
+
+237
+00:07:25,815 --> 00:07:29,548
+Visibility. Are logs switched on, so that you can see what happened?
+
+238
+00:07:31,098 --> 00:07:32,287
+Let us check data.
+
+239
+00:07:32,287 --> 00:07:34,665
+I create a temporary S3 bucket.
+
+240
+00:07:34,665 --> 00:07:36,514
+Look at Block Public Access.
+
+241
+00:07:36,514 --> 00:07:38,892
+All four settings are on by default.
+
+242
+00:07:38,892 --> 00:07:40,015
+Keep it that way.
+
+243
+00:07:41,765 --> 00:07:43,302
+On the Permissions tab,
+
+244
+00:07:43,302 --> 00:07:45,440
+Block all public access says On.
+
+245
+00:07:45,440 --> 00:07:46,576
+The console adds,
+
+246
+00:07:46,576 --> 00:07:48,246
+public access is blocked.
+
+247
+00:07:48,246 --> 00:07:50,451
+A public policy would be ignored.
+
+248
+00:07:50,451 --> 00:07:52,923
+A reviewer confirms this is still on.
+
+249
+00:07:55,673 --> 00:07:57,376
+Two tools help reviewers,
+
+250
+00:07:57,376 --> 00:07:59,283
+and we only talk about them.
+
+251
+00:07:59,283 --> 00:08:03,779
+IAM Access Analyzer finds resources shared outside your account,
+
+252
+00:08:03,779 --> 00:08:05,413
+such as a public bucket.
+
+253
+00:08:05,413 --> 00:08:08,206
+On my console it returned an error today,
+
+254
+00:08:08,206 --> 00:08:09,432
+so I show no page,
+
+255
+00:08:09,432 --> 00:08:10,862
+and I do not pretend.
+
+256
+00:08:11,412 --> 00:08:14,867
+VPC Reachability Analyzer answers one question.
+
+257
+00:08:14,867 --> 00:08:17,616
+Can this source reach that destination,
+
+258
+00:08:17,616 --> 00:08:18,392
+and if not,
+
+259
+00:08:18,392 --> 00:08:20,225
+which component blocks it?
+
+260
+00:08:20,225 --> 00:08:22,340
+It charges for every analysis,
+
+261
+00:08:22,340 --> 00:08:23,679
+so it is look only.
+
+262
+00:08:25,229 --> 00:08:26,065
+Now cleanup.
+
+263
+00:08:26,065 --> 00:08:27,458
+Order matters again.
+
+264
+00:08:27,458 --> 00:08:28,642
+The bucket first.
+
+265
+00:08:28,642 --> 00:08:30,314
+Then the security group.
+
+266
+00:08:30,314 --> 00:08:31,150
+Then detach,
+
+267
+00:08:31,150 --> 00:08:31,916
+and delete,
+
+268
+00:08:31,916 --> 00:08:33,379
+the internet gateway.
+
+269
+00:08:33,379 --> 00:08:34,424
+Then the VPC.
+
+270
+00:08:34,974 --> 00:08:38,272
+A gateway must be detached before it can be deleted.
+
+271
+00:08:38,272 --> 00:08:42,206
+And a VPC cannot be deleted while things still depend on it.
+
+272
+00:08:43,756 --> 00:08:44,888
+Delete the bucket.
+
+273
+00:08:44,888 --> 00:08:46,461
+Type its name to confirm.
+
+274
+00:08:46,461 --> 00:08:47,468
+The banner says,
+
+275
+00:08:47,468 --> 00:08:49,230
+successfully deleted bucket.
+
+276
+00:08:49,230 --> 00:08:51,180
+My other buckets are untouched.
+
+277
+00:08:52,930 --> 00:08:55,002
+I deleted the security group,
+
+278
+00:08:55,002 --> 00:08:57,718
+then detached and deleted the gateway,
+
+279
+00:08:57,718 --> 00:08:58,790
+then the VPC.
+
+280
+00:08:58,790 --> 00:09:02,006
+The list shows vpc-lab212 deleting,
+
+281
+00:09:02,006 --> 00:09:03,649
+and the original VPC,
+
+282
+00:09:03,649 --> 00:09:04,364
+available,
+
+283
+00:09:04,364 --> 00:09:05,078
+untouched.
+
+284
+00:09:05,078 --> 00:09:07,437
+Nothing from this lesson is left.
+
+285
+00:09:10,187 --> 00:09:12,256
+Five beginner mistakes, in this lesson.
+
+286
+00:09:12,806 --> 00:09:15,857
+Creating an internet gateway, but never attaching it.
+
+287
+00:09:16,407 --> 00:09:18,732
+Attaching it, but forgetting the default route.
+
+288
+00:09:19,282 --> 00:09:21,458
+Opening SSH to the whole internet.
+
+289
+00:09:22,008 --> 00:09:24,355
+Using a certificate made for a different name.
+
+290
+00:09:24,905 --> 00:09:28,212
+Turning off Block Public Access, to make an error go away.
+
+291
+00:09:29,762 --> 00:09:30,341
+Summary.
+
+292
+00:09:30,341 --> 00:09:31,428
+Check in order.
+
+293
+00:09:31,428 --> 00:09:31,862
+DNS,
+
+294
+00:09:31,862 --> 00:09:32,297
+route,
+
+295
+00:09:32,297 --> 00:09:32,949
+firewall,
+
+296
+00:09:32,949 --> 00:09:33,383
+TLS,
+
+297
+00:09:33,383 --> 00:09:34,904
+then the application.
+
+298
+00:09:34,904 --> 00:09:36,136
+Read the symptom,
+
+299
+00:09:36,136 --> 00:09:38,381
+because it points to the layer.
+
+300
+00:09:38,381 --> 00:09:41,350
+And review every deployment for exposure.
+
+301
+00:09:41,350 --> 00:09:41,785
+Doors,
+
+302
+00:09:41,785 --> 00:09:42,147
+data,
+
+303
+00:09:42,147 --> 00:09:43,016
+permissions,
+
+304
+00:09:43,016 --> 00:09:43,595
+secrets,
+
+305
+00:09:43,595 --> 00:09:44,247
+and logs.
+
+306
+00:09:44,797 --> 00:09:45,672
+Quick check.
+
+307
+00:09:46,222 --> 00:09:49,017
+Which error means, nothing is listening on the port?
+
+308
+00:09:49,567 --> 00:09:54,111
+What three things does an internet gateway need, before a server can reach the internet?
+
+309
+00:09:54,661 --> 00:10:00,485
+Why is SSH from 0.0.0.0/0 a problem?
+
+310
+00:10:01,035 --> 00:10:05,109
+Objectives covered: MC28, objectives seven and eight.
+
+311
+00:10:05,659 --> 00:10:07,729
+Pause the video, and answer out loud.
+
+312
+00:10:18,279 --> 00:10:18,572
+Next,
+
+313
+00:10:18,572 --> 00:10:20,451
+the mastery lab for this domain.
+
+314
+00:10:20,451 --> 00:10:21,626
+You build a private,
+
+315
+00:10:21,626 --> 00:10:22,565
+secured network,
+
+316
+00:10:22,565 --> 00:10:23,975
+and prove that it works.
+
+317
+00:10:24,525 --> 00:10:27,895
+If this helped, like, share, and subscribe, so you do not miss it.

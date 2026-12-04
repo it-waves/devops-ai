@@ -1,0 +1,10 @@
+REAL local output (sandbox, 2026-12-04):
+$ curl shop.lab212.test:8080        -> curl: (6) Could not resolve host: shop.lab212.test   (DNS)
+$ curl localhost:8080 (no server)   -> curl: (7) Failed to connect to localhost port 8080 ... Couldn't connect to server (refused)
+$ curl --resolve shop.lab212.test:8080:127.0.0.1 http://shop.lab212.test:8080/  -> <h1>lab212 shop</h1>  exit 0
+$ curl -v ...  -> * Trying 127.0.0.1:8080... * Connected to shop.lab212.test (127.0.0.1) port 8080 > GET / HTTP/1.1 < HTTP/1.0 200 OK
+$ curl https://shop.lab212.test:8443/ (self-signed) -> curl: (60) SSL certificate problem: self-signed certificate
+$ openssl s_client -connect localhost:8443 -> verify error:num=18:self-signed certificate ; New, TLSv1.3, TLS_AES_256_GCM_SHA384 ; Verify return code: 18
+$ curl --cacert cert.pem https://shop.lab212.test:8443/ -> page returned (trusted)
+$ curl --cacert cert.pem https://other.lab212.test:8443/ -> curl: (60) SSL: no alternative certificate subject name matches target host name 'other.lab212.test'
+NOTE: blackhole timeout NOT reproducible in sandbox (refused instantly) -> explain as concept only, no fake output.

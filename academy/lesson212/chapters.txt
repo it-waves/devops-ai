@@ -1,0 +1,15 @@
+0:00 The site will not load
+0:32 What to expect
+1:01 The checking order
+1:48 Read the symptom
+2:18 Local demo: DNS and refused
+3:10 Demo: routing and internet gateway
+4:42 Demo: firewall exposure
+5:54 Local demo: TLS errors
+6:48 Review for exposure
+7:30 Demo: Block Public Access
+7:55 Look only: two analyzers
+8:24 Cleanup
+8:43 Demo: delete everything
+9:09 Beginner mistakes
+9:29 Summary
