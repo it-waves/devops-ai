@@ -1,0 +1,1391 @@
+1
+00:00:00,500 --> 00:00:03,117
+A virtual machine that you forget to stop.
+
+2
+00:00:03,117 --> 00:00:06,543
+A website that goes down because nobody planned for it.
+
+3
+00:00:06,543 --> 00:00:09,097
+Data that disappears with one datacenter.
+
+4
+00:00:09,647 --> 00:00:12,383
+Today you learn where your workloads run on Azure,
+
+5
+00:00:12,383 --> 00:00:13,860
+where their data is stored,
+
+6
+00:00:13,860 --> 00:00:15,173
+and how to protect both.
+
+7
+00:00:15,723 --> 00:00:16,789
+Virtual machines,
+
+8
+00:00:16,789 --> 00:00:17,541
+App Service,
+
+9
+00:00:17,541 --> 00:00:17,917
+disks,
+
+10
+00:00:17,917 --> 00:00:18,983
+storage accounts,
+
+11
+00:00:18,983 --> 00:00:19,673
+and backup.
+
+12
+00:00:19,673 --> 00:00:21,115
+And we build real ones,
+
+13
+00:00:21,115 --> 00:00:22,683
+in the real Azure portal,
+
+14
+00:00:22,683 --> 00:00:24,000
+and then delete them.
+
+15
+00:00:25,550 --> 00:00:27,007
+Here is what to expect.
+
+16
+00:00:27,007 --> 00:00:30,239
+This is lesson two of the Azure Engineering domain.
+
+17
+00:00:30,239 --> 00:00:31,886
+Objectives three and four.
+
+18
+00:00:32,436 --> 00:00:35,892
+Part one. Compute. Virtual machines, and App Service.
+
+19
+00:00:36,442 --> 00:00:40,410
+Part two. Data. Managed disks, storage accounts, and backup.
+
+20
+00:00:40,960 --> 00:00:42,976
+We create three real resources,
+
+21
+00:00:42,976 --> 00:00:44,016
+all free to run.
+
+22
+00:00:44,016 --> 00:00:45,187
+A storage account,
+
+23
+00:00:45,187 --> 00:00:46,943
+a web app on the free plan,
+
+24
+00:00:46,943 --> 00:00:48,893
+and a Recovery Services vault.
+
+25
+00:00:48,893 --> 00:00:50,844
+All inside one resource group,
+
+26
+00:00:50,844 --> 00:00:52,600
+which we delete at the end.
+
+27
+00:00:52,600 --> 00:00:54,941
+The virtual machine we only look at,
+
+28
+00:00:54,941 --> 00:00:57,152
+because a running one costs money.
+
+29
+00:00:58,702 --> 00:01:00,614
+Start with the virtual machine,
+
+30
+00:01:00,614 --> 00:01:00,985
+a VM.
+
+31
+00:01:00,985 --> 00:01:03,205
+This is infrastructure as a service.
+
+32
+00:01:03,205 --> 00:01:04,994
+Azure gives you the hardware,
+
+33
+00:01:04,994 --> 00:01:08,387
+and you manage everything from the operating system up.
+
+34
+00:01:08,937 --> 00:01:10,310
+When you create one,
+
+35
+00:01:10,310 --> 00:01:12,163
+you make four main choices.
+
+36
+00:01:12,163 --> 00:01:12,849
+The image,
+
+37
+00:01:12,849 --> 00:01:14,908
+which is the operating system.
+
+38
+00:01:14,908 --> 00:01:15,526
+The size,
+
+39
+00:01:15,526 --> 00:01:17,585
+which is the CPU and memory.
+
+40
+00:01:17,585 --> 00:01:18,271
+The disks.
+
+41
+00:01:18,271 --> 00:01:19,369
+And the network.
+
+42
+00:01:19,919 --> 00:01:21,067
+Use a Linux image,
+
+43
+00:01:21,067 --> 00:01:21,832
+like Ubuntu,
+
+44
+00:01:21,832 --> 00:01:22,533
+if you can.
+
+45
+00:01:22,533 --> 00:01:23,426
+It is cheaper,
+
+46
+00:01:23,426 --> 00:01:25,466
+and it is what most servers run.
+
+47
+00:01:26,016 --> 00:01:30,645
+You choose how to sign in. For Linux, use an SSH key, not a password.
+
+48
+00:01:31,195 --> 00:01:34,547
+And here is the cost rule that surprises beginners.
+
+49
+00:01:34,547 --> 00:01:37,832
+If you shut down from inside the operating system,
+
+50
+00:01:37,832 --> 00:01:39,081
+the VM is stopped,
+
+51
+00:01:39,081 --> 00:01:41,710
+but Azure still charges for the compute.
+
+52
+00:01:41,710 --> 00:01:43,681
+Only the state called Stopped,
+
+53
+00:01:43,681 --> 00:01:44,470
+deallocated,
+
+54
+00:01:44,470 --> 00:01:45,915
+stops compute charges.
+
+55
+00:01:47,465 --> 00:01:50,110
+Here is the real Create a virtual machine page.
+
+56
+00:01:50,660 --> 00:01:51,015
+First,
+
+57
+00:01:51,015 --> 00:01:52,195
+the project details.
+
+58
+00:01:52,195 --> 00:01:53,199
+The subscription,
+
+59
+00:01:53,199 --> 00:01:54,556
+and the resource group,
+
+60
+00:01:54,556 --> 00:01:56,740
+the folder that will hold everything.
+
+61
+00:01:58,490 --> 00:02:00,675
+These tabs are the whole journey.
+
+62
+00:02:00,675 --> 00:02:01,138
+Basics,
+
+63
+00:02:01,138 --> 00:02:01,536
+Disks,
+
+64
+00:02:01,536 --> 00:02:02,264
+Networking,
+
+65
+00:02:02,264 --> 00:02:02,992
+Management,
+
+66
+00:02:02,992 --> 00:02:03,720
+Monitoring,
+
+67
+00:02:03,720 --> 00:02:04,316
+Advanced,
+
+68
+00:02:04,316 --> 00:02:04,912
+and Tags.
+
+69
+00:02:06,662 --> 00:02:12,678
+Scrolling down. The image. Ubuntu Server 24.04, a long term support release.
+
+70
+00:02:14,428 --> 00:02:15,959
+The VM architecture.
+
+71
+00:02:15,959 --> 00:02:18,365
+x64 is the usual choice.
+
+72
+00:02:18,365 --> 00:02:20,260
+Arm64 is cheaper,
+
+73
+00:02:20,260 --> 00:02:22,812
+but not every software supports it.
+
+74
+00:02:24,562 --> 00:02:28,999
+And the size. It shows the CPU count, the memory, and a monthly price.
+
+75
+00:02:30,749 --> 00:02:32,337
+Notice this red message.
+
+76
+00:02:32,337 --> 00:02:35,711
+Not available for this subscription in this region.
+
+77
+00:02:35,711 --> 00:02:36,571
+That happens.
+
+78
+00:02:36,571 --> 00:02:38,689
+The fix is to pick another size,
+
+79
+00:02:38,689 --> 00:02:39,880
+or another region.
+
+80
+00:02:41,630 --> 00:02:44,413
+We stop here and we do not create this one,
+
+81
+00:02:44,413 --> 00:02:46,613
+because a running VM costs money.
+
+82
+00:02:46,613 --> 00:02:48,166
+The next demos are free,
+
+83
+00:02:48,166 --> 00:02:49,331
+and they are real.
+
+84
+00:02:52,081 --> 00:02:52,742
+Now disks.
+
+85
+00:02:52,742 --> 00:02:54,395
+Azure uses managed disks,
+
+86
+00:02:54,395 --> 00:02:58,097
+which means Azure takes care of the storage behind them.
+
+87
+00:02:58,647 --> 00:03:01,323
+Every VM has an operating system disk.
+
+88
+00:03:01,323 --> 00:03:03,655
+It can also have a temporary disk,
+
+89
+00:03:03,655 --> 00:03:05,508
+which is fast but not safe.
+
+90
+00:03:05,508 --> 00:03:08,252
+Its data can be lost when the VM moves.
+
+91
+00:03:08,252 --> 00:03:10,722
+Never keep anything important there.
+
+92
+00:03:11,272 --> 00:03:12,808
+For your important data,
+
+93
+00:03:12,808 --> 00:03:13,960
+attach data disks.
+
+94
+00:03:13,960 --> 00:03:15,368
+They survive restarts,
+
+95
+00:03:15,368 --> 00:03:17,736
+and you can detach and reattach them.
+
+96
+00:03:18,286 --> 00:03:19,130
+Disk types.
+
+97
+00:03:19,130 --> 00:03:21,511
+Standard HDD is the cheapest,
+
+98
+00:03:21,511 --> 00:03:24,046
+for backups and rarely used data.
+
+99
+00:03:24,046 --> 00:03:26,580
+Standard SSD is a good default.
+
+100
+00:03:26,580 --> 00:03:31,342
+Premium SSD is for production and databases that need speed.
+
+101
+00:03:31,892 --> 00:03:35,796
+And encryption. Managed disks are encrypted at rest by default.
+
+102
+00:03:37,346 --> 00:03:38,967
+Here is the real Disks tab.
+
+103
+00:03:39,517 --> 00:03:40,800
+It says it plainly.
+
+104
+00:03:40,800 --> 00:03:43,231
+A VM has one operating system disk,
+
+105
+00:03:43,231 --> 00:03:44,649
+and a temporary disk,
+
+106
+00:03:44,649 --> 00:03:46,472
+and you can add data disks.
+
+107
+00:03:48,222 --> 00:03:51,933
+The size of the VM decides which storage types you can use,
+
+108
+00:03:51,933 --> 00:03:54,345
+and how many data disks you can attach.
+
+109
+00:03:56,095 --> 00:03:57,064
+And a reminder,
+
+110
+00:03:57,064 --> 00:03:59,973
+there is a charge for the underlying storage.
+
+111
+00:03:59,973 --> 00:04:02,495
+A stopped VM still pays for its disks.
+
+112
+00:04:04,245 --> 00:04:05,305
+Disk encryption.
+
+113
+00:04:05,305 --> 00:04:06,034
+By default,
+
+114
+00:04:06,034 --> 00:04:09,216
+your data is encrypted at rest on managed disks.
+
+115
+00:04:09,216 --> 00:04:11,734
+Encryption at host is an extra option,
+
+116
+00:04:11,734 --> 00:04:14,783
+and it is not registered in this subscription.
+
+117
+00:04:17,533 --> 00:04:17,865
+Next,
+
+118
+00:04:17,865 --> 00:04:18,993
+storage accounts.
+
+119
+00:04:18,993 --> 00:04:22,710
+A storage account is a container for your data services,
+
+120
+00:04:22,710 --> 00:04:24,104
+with one unique name.
+
+121
+00:04:24,654 --> 00:04:26,332
+Inside it you get blobs,
+
+122
+00:04:26,332 --> 00:04:27,870
+for files and objects.
+
+123
+00:04:27,870 --> 00:04:28,709
+File shares,
+
+124
+00:04:28,709 --> 00:04:30,038
+for a shared drive.
+
+125
+00:04:30,038 --> 00:04:30,527
+Queues,
+
+126
+00:04:30,527 --> 00:04:31,436
+for messages.
+
+127
+00:04:31,436 --> 00:04:32,206
+And tables.
+
+128
+00:04:32,756 --> 00:04:35,766
+The storage account name must be globally unique.
+
+129
+00:04:35,766 --> 00:04:37,731
+Three to twenty four characters,
+
+130
+00:04:37,731 --> 00:04:39,881
+lowercase letters and numbers only.
+
+131
+00:04:40,431 --> 00:04:42,037
+Blobs have access tiers.
+
+132
+00:04:42,037 --> 00:04:42,305
+Hot,
+
+133
+00:04:42,305 --> 00:04:43,844
+for data you use often.
+
+134
+00:04:43,844 --> 00:04:44,179
+Cool,
+
+135
+00:04:44,179 --> 00:04:45,918
+for data you rarely touch.
+
+136
+00:04:45,918 --> 00:04:46,722
+And archive,
+
+137
+00:04:46,722 --> 00:04:47,592
+the cheapest,
+
+138
+00:04:47,592 --> 00:04:49,465
+for data you keep for years,
+
+139
+00:04:49,465 --> 00:04:51,674
+but it takes hours to bring back.
+
+140
+00:04:52,224 --> 00:04:54,547
+And the most important choice,
+
+141
+00:04:54,547 --> 00:04:55,399
+redundancy.
+
+142
+00:04:55,399 --> 00:04:58,729
+LRS keeps three copies in one datacenter.
+
+143
+00:04:58,729 --> 00:05:02,291
+ZRS spreads them across zones in one region.
+
+144
+00:05:02,291 --> 00:05:05,853
+GRS also copies the data to a second region,
+
+145
+00:05:05,853 --> 00:05:07,635
+hundreds of miles away.
+
+146
+00:05:07,635 --> 00:05:11,274
+And GZRS combines zones and a second region.
+
+147
+00:05:12,824 --> 00:05:13,902
+Now we build one,
+
+148
+00:05:13,902 --> 00:05:14,472
+for real.
+
+149
+00:05:14,472 --> 00:05:17,135
+This is the Create a storage account page,
+
+150
+00:05:17,135 --> 00:05:19,544
+and we are in the demo resource group.
+
+151
+00:05:20,094 --> 00:05:21,753
+The redundancy list.
+
+152
+00:05:21,753 --> 00:05:22,251
+LRS,
+
+153
+00:05:22,251 --> 00:05:23,578
+the lowest cost.
+
+154
+00:05:23,578 --> 00:05:24,075
+GRS,
+
+155
+00:05:24,075 --> 00:05:25,486
+the default here,
+
+156
+00:05:25,486 --> 00:05:28,057
+with a copy in a second region.
+
+157
+00:05:28,057 --> 00:05:28,555
+ZRS,
+
+158
+00:05:28,555 --> 00:05:30,545
+protection across zones.
+
+159
+00:05:30,545 --> 00:05:31,541
+And GZRS,
+
+160
+00:05:31,541 --> 00:05:31,955
+both.
+
+161
+00:05:33,705 --> 00:05:34,353
+For a lab,
+
+162
+00:05:34,353 --> 00:05:35,388
+we choose LRS.
+
+163
+00:05:35,388 --> 00:05:37,200
+We do not need extra copies,
+
+164
+00:05:37,200 --> 00:05:39,465
+and we do not want to pay for them.
+
+165
+00:05:41,215 --> 00:05:42,278
+The review page.
+
+166
+00:05:42,278 --> 00:05:43,541
+The resource group,
+
+167
+00:05:43,541 --> 00:05:45,002
+the location East US,
+
+168
+00:05:45,002 --> 00:05:46,663
+the performance Standard,
+
+169
+00:05:46,663 --> 00:05:47,992
+and the replication,
+
+170
+00:05:47,992 --> 00:05:49,719
+locally redundant storage.
+
+171
+00:05:49,719 --> 00:05:51,114
+Then we click Create.
+
+172
+00:05:52,864 --> 00:05:55,680
+A few seconds later. Your deployment is complete.
+
+173
+00:05:57,430 --> 00:05:59,511
+The storage account overview.
+
+174
+00:05:59,511 --> 00:06:00,372
+Replication,
+
+175
+00:06:00,372 --> 00:06:00,803
+LRS.
+
+176
+00:06:00,803 --> 00:06:01,735
+Account kind,
+
+177
+00:06:01,735 --> 00:06:02,740
+StorageV2,
+
+178
+00:06:02,740 --> 00:06:04,534
+the general purpose type.
+
+179
+00:06:04,534 --> 00:06:06,184
+And provisioning state,
+
+180
+00:06:06,184 --> 00:06:06,902
+Succeeded.
+
+181
+00:06:08,652 --> 00:06:13,623
+Your subscription ID is hidden in this video. In your own portal, you will see it here.
+
+182
+00:06:16,373 --> 00:06:18,419
+Blobs are stored in containers,
+
+183
+00:06:18,419 --> 00:06:19,277
+like folders.
+
+184
+00:06:19,277 --> 00:06:20,399
+In the left menu,
+
+185
+00:06:20,399 --> 00:06:21,653
+under Data storage,
+
+186
+00:06:21,653 --> 00:06:22,842
+choose Containers,
+
+187
+00:06:22,842 --> 00:06:24,096
+then Add container.
+
+188
+00:06:24,646 --> 00:06:25,606
+Give it a name,
+
+189
+00:06:25,606 --> 00:06:27,398
+and notice the access level.
+
+190
+00:06:27,398 --> 00:06:28,294
+It is private,
+
+191
+00:06:28,294 --> 00:06:31,686
+because anonymous access is disabled on this account.
+
+192
+00:06:31,686 --> 00:06:33,286
+That is the safe default.
+
+193
+00:06:35,036 --> 00:06:36,729
+Our container is created.
+
+194
+00:06:36,729 --> 00:06:37,474
+Here it is,
+
+195
+00:06:37,474 --> 00:06:38,557
+demo-files,
+
+196
+00:06:38,557 --> 00:06:39,099
+private.
+
+197
+00:06:39,099 --> 00:06:42,417
+And the $logs container was added by Azure.
+
+198
+00:06:44,167 --> 00:06:44,977
+To add a file,
+
+199
+00:06:44,977 --> 00:06:46,019
+you choose Upload.
+
+200
+00:06:46,019 --> 00:06:47,987
+This pane is where you drop files,
+
+201
+00:06:47,987 --> 00:06:50,012
+and where you choose the container.
+
+202
+00:06:51,762 --> 00:06:54,023
+We do not upload a file in this video,
+
+203
+00:06:54,023 --> 00:06:57,056
+because the file picker is outside the portal page.
+
+204
+00:06:57,056 --> 00:06:58,187
+In your own portal,
+
+205
+00:06:58,187 --> 00:06:59,912
+you simply browse and upload.
+
+206
+00:07:01,662 --> 00:07:03,444
+And here is the access tier.
+
+207
+00:07:03,444 --> 00:07:04,654
+Hot is the default.
+
+208
+00:07:04,654 --> 00:07:06,309
+For data you rarely touch,
+
+209
+00:07:06,309 --> 00:07:07,073
+choose Cool.
+
+210
+00:07:07,073 --> 00:07:08,856
+For data you keep for years,
+
+211
+00:07:08,856 --> 00:07:09,811
+choose Archive.
+
+212
+00:07:12,561 --> 00:07:13,920
+Now a different model.
+
+213
+00:07:13,920 --> 00:07:16,206
+App Service is platform as a service.
+
+214
+00:07:16,206 --> 00:07:17,442
+You bring your code,
+
+215
+00:07:17,442 --> 00:07:19,110
+and Azure runs the servers,
+
+216
+00:07:19,110 --> 00:07:19,914
+the patching,
+
+217
+00:07:19,914 --> 00:07:20,902
+and the scaling.
+
+218
+00:07:21,452 --> 00:07:22,662
+Two things to know.
+
+219
+00:07:22,662 --> 00:07:24,698
+The web app is your application.
+
+220
+00:07:24,698 --> 00:07:27,626
+The App Service plan is the compute behind it.
+
+221
+00:07:27,626 --> 00:07:29,217
+The plan sets the region,
+
+222
+00:07:29,217 --> 00:07:29,790
+the size,
+
+223
+00:07:29,790 --> 00:07:30,681
+and the price,
+
+224
+00:07:30,681 --> 00:07:32,972
+and several apps can share one plan.
+
+225
+00:07:33,522 --> 00:07:39,496
+You pick a runtime stack, like .NET, Node, Python, or Java. Or you publish a container.
+
+226
+00:07:40,046 --> 00:07:41,509
+Higher tiers add scaling,
+
+227
+00:07:41,509 --> 00:07:42,738
+and deployment slots,
+
+228
+00:07:42,738 --> 00:07:44,493
+so you can test a new version,
+
+229
+00:07:44,493 --> 00:07:46,424
+and then swap it into production.
+
+230
+00:07:46,974 --> 00:07:48,548
+When do you choose a VM,
+
+231
+00:07:48,548 --> 00:07:49,869
+and when App Service?
+
+232
+00:07:49,869 --> 00:07:52,638
+If you just need to run a web app or an API,
+
+233
+00:07:52,638 --> 00:07:54,903
+App Service saves you a lot of work.
+
+234
+00:07:54,903 --> 00:07:57,420
+If you need full control of the machine,
+
+235
+00:07:57,420 --> 00:07:58,238
+choose a VM.
+
+236
+00:07:59,788 --> 00:08:01,478
+Now we create a web app,
+
+237
+00:08:01,478 --> 00:08:02,112
+for real.
+
+238
+00:08:02,112 --> 00:08:04,296
+This is the runtime stack list.
+
+239
+00:08:04,296 --> 00:08:04,859
+Dot net,
+
+240
+00:08:04,859 --> 00:08:05,212
+Java,
+
+241
+00:08:05,212 --> 00:08:06,268
+and more below.
+
+242
+00:08:06,268 --> 00:08:07,325
+We choose Node,
+
+243
+00:08:07,325 --> 00:08:07,959
+on Linux.
+
+244
+00:08:09,709 --> 00:08:10,612
+Further down,
+
+245
+00:08:10,612 --> 00:08:11,863
+the pricing plans.
+
+246
+00:08:11,863 --> 00:08:14,989
+This is where the App Service plan is chosen.
+
+247
+00:08:14,989 --> 00:08:17,073
+Free F1 costs $0.
+
+248
+00:08:17,073 --> 00:08:20,131
+Basic B1 is about $12 a month.
+
+249
+00:08:20,131 --> 00:08:22,423
+The Premium plans cost much more.
+
+250
+00:08:24,173 --> 00:08:25,034
+For learning,
+
+251
+00:08:25,034 --> 00:08:27,020
+we choose the Free F1 plan.
+
+252
+00:08:27,020 --> 00:08:28,609
+Look at the review page.
+
+253
+00:08:28,609 --> 00:08:29,204
+Free sku.
+
+254
+00:08:29,204 --> 00:08:30,264
+Estimated price,
+
+255
+00:08:30,264 --> 00:08:30,595
+free.
+
+256
+00:08:32,345 --> 00:08:36,654
+The resource group, and the web app name. And Publish, Code. We click Create.
+
+257
+00:08:38,404 --> 00:08:40,286
+And the web app is created.
+
+258
+00:08:40,286 --> 00:08:40,774
+Status,
+
+259
+00:08:40,774 --> 00:08:41,332
+running.
+
+260
+00:08:41,332 --> 00:08:42,239
+The location,
+
+261
+00:08:42,239 --> 00:08:43,284
+West US 3.
+
+262
+00:08:43,284 --> 00:08:44,748
+The operating system,
+
+263
+00:08:44,748 --> 00:08:45,167
+Linux.
+
+264
+00:08:46,917 --> 00:08:47,713
+On the right,
+
+265
+00:08:47,713 --> 00:08:48,877
+the default domain,
+
+266
+00:08:48,877 --> 00:08:50,469
+which is your web address.
+
+267
+00:08:50,469 --> 00:08:52,000
+And the App Service plan,
+
+268
+00:08:52,000 --> 00:08:52,368
+F1.
+
+269
+00:08:52,368 --> 00:08:54,511
+That is the compute behind the app.
+
+270
+00:08:57,261 --> 00:09:00,077
+Redundancy protects you from hardware failure.
+
+271
+00:09:00,077 --> 00:09:03,688
+It does not protect you from deleting something by mistake.
+
+272
+00:09:03,688 --> 00:09:04,239
+For that,
+
+273
+00:09:04,239 --> 00:09:05,218
+you need backup.
+
+274
+00:09:05,768 --> 00:09:06,300
+In Azure,
+
+275
+00:09:06,300 --> 00:09:09,138
+backups are stored in a Recovery Services vault.
+
+276
+00:09:09,138 --> 00:09:11,976
+It is a protected place that holds your backups.
+
+277
+00:09:12,526 --> 00:09:17,177
+A backup policy decides how often you back up, and how long you keep each backup.
+
+278
+00:09:17,727 --> 00:09:23,103
+Then, a restore. A backup you have never tested is only a hope. So test a restore.
+
+279
+00:09:23,653 --> 00:09:28,560
+And remember the rule. One copy is no backup. Keep copies in more than one place.
+
+280
+00:09:30,110 --> 00:09:31,258
+We create a vault,
+
+281
+00:09:31,258 --> 00:09:31,832
+for real.
+
+282
+00:09:31,832 --> 00:09:34,254
+A vault with no backups costs nothing.
+
+283
+00:09:34,254 --> 00:09:35,785
+This is the create form.
+
+284
+00:09:36,335 --> 00:09:38,721
+The resource group is our demo group.
+
+285
+00:09:38,721 --> 00:09:39,689
+The vault name,
+
+286
+00:09:39,689 --> 00:09:40,656
+and the region.
+
+287
+00:09:40,656 --> 00:09:44,527
+Put a vault in the same region as the VMs that it protects.
+
+288
+00:09:46,277 --> 00:09:47,564
+On the review page,
+
+289
+00:09:47,564 --> 00:09:50,071
+notice the backup storage redundancy.
+
+290
+00:09:50,071 --> 00:09:52,036
+Geo redundant is the default.
+
+291
+00:09:52,036 --> 00:09:54,746
+That is the safest choice for real data.
+
+292
+00:09:56,496 --> 00:09:59,376
+We click Create, and the vault is ready in seconds.
+
+293
+00:10:02,126 --> 00:10:07,374
+Now the most important step. Cleanup. We created real resources, so we delete them.
+
+294
+00:10:07,924 --> 00:10:12,191
+Because we put everything in one resource group, one delete removes all of it.
+
+295
+00:10:12,741 --> 00:10:14,040
+And in your own labs,
+
+296
+00:10:14,040 --> 00:10:17,383
+if you keep a VM but want to stop paying for compute,
+
+297
+00:10:17,383 --> 00:10:18,249
+deallocate it.
+
+298
+00:10:18,249 --> 00:10:21,530
+Do not just shut it down inside the operating system.
+
+299
+00:10:23,080 --> 00:10:25,105
+Here is the demo resource group.
+
+300
+00:10:25,105 --> 00:10:26,498
+Four resources inside.
+
+301
+00:10:26,498 --> 00:10:27,257
+The web app,
+
+302
+00:10:27,257 --> 00:10:28,587
+its App Service plan,
+
+303
+00:10:28,587 --> 00:10:29,220
+the vault,
+
+304
+00:10:29,220 --> 00:10:30,739
+and the storage account.
+
+305
+00:10:31,289 --> 00:10:33,200
+We choose Delete resource group.
+
+306
+00:10:33,200 --> 00:10:35,828
+Azure lists everything that will be deleted.
+
+307
+00:10:35,828 --> 00:10:37,859
+Read this list before you confirm.
+
+308
+00:10:39,609 --> 00:10:40,200
+To confirm,
+
+309
+00:10:40,200 --> 00:10:42,132
+you must type the name of the group.
+
+310
+00:10:42,132 --> 00:10:44,601
+This protects you from deleting the wrong one.
+
+311
+00:10:46,351 --> 00:10:51,493
+Then a second confirmation. This is permanent, and it cannot be undone. We click Delete.
+
+312
+00:10:53,243 --> 00:10:54,502
+After a minute or two,
+
+313
+00:10:54,502 --> 00:10:55,532
+the group is gone.
+
+314
+00:10:55,532 --> 00:10:59,195
+The only group left is one that was already in the subscription.
+
+315
+00:11:00,945 --> 00:11:06,278
+Always check after a lab. A resource group that you forgot can quietly keep costing money.
+
+316
+00:11:09,028 --> 00:11:11,097
+Five beginner mistakes, in this lesson.
+
+317
+00:11:11,647 --> 00:11:15,722
+Shutting down inside the operating system, and believing the billing stopped.
+
+318
+00:11:16,272 --> 00:11:19,088
+Storing important files on the temporary disk.
+
+319
+00:11:19,638 --> 00:11:22,625
+Using a password for SSH, instead of a key.
+
+320
+00:11:23,175 --> 00:11:28,167
+Picking geo redundant storage for a lab, and paying for copies that you do not need.
+
+321
+00:11:28,717 --> 00:11:30,381
+And never testing a restore.
+
+322
+00:11:31,931 --> 00:11:32,485
+Summary.
+
+323
+00:11:32,485 --> 00:11:35,048
+A VM is infrastructure as a service.
+
+324
+00:11:35,048 --> 00:11:36,502
+You choose the image,
+
+325
+00:11:36,502 --> 00:11:37,126
+the size,
+
+326
+00:11:37,126 --> 00:11:37,818
+the disks,
+
+327
+00:11:37,818 --> 00:11:38,927
+and the network,
+
+328
+00:11:38,927 --> 00:11:42,113
+and you deallocate it to stop compute charges.
+
+329
+00:11:42,113 --> 00:11:44,676
+App Service is platform as a service,
+
+330
+00:11:44,676 --> 00:11:47,792
+with an App Service plan behind your web app.
+
+331
+00:11:47,792 --> 00:11:49,732
+Managed disks come as HDD,
+
+332
+00:11:49,732 --> 00:11:50,147
+SSD,
+
+333
+00:11:50,147 --> 00:11:51,394
+and Premium SSD.
+
+334
+00:11:51,394 --> 00:11:53,749
+A storage account gives you blobs,
+
+335
+00:11:53,749 --> 00:11:54,165
+files,
+
+336
+00:11:54,165 --> 00:11:54,649
+queues,
+
+337
+00:11:54,649 --> 00:11:55,411
+and tables,
+
+338
+00:11:55,411 --> 00:11:57,489
+and you choose the redundancy.
+
+339
+00:11:57,489 --> 00:12:00,606
+A Recovery Services vault holds your backups.
+
+340
+00:12:00,606 --> 00:12:04,416
+And you delete the resource group when the lab is over.
+
+341
+00:12:04,966 --> 00:12:05,840
+Quick check.
+
+342
+00:12:06,390 --> 00:12:09,100
+Which state stops the compute charges of a VM?
+
+343
+00:12:09,650 --> 00:12:11,548
+What does the App Service plan decide?
+
+344
+00:12:12,098 --> 00:12:15,320
+Which redundancy copies your data to a second region?
+
+345
+00:12:15,870 --> 00:12:20,008
+Objectives covered: MC27, objectives three and four.
+
+346
+00:12:20,558 --> 00:12:22,628
+Pause the video, and answer out loud.
+
+347
+00:12:33,178 --> 00:12:39,834
+Next: lesson 206. Ingress, DNS, TLS, and container registries on Azure.
+
+348
+00:12:40,384 --> 00:12:43,754
+If this helped, like, share, and subscribe, so you do not miss it.

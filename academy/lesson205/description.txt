@@ -1,0 +1,40 @@
+Where do your workloads run on Azure, where is their data stored, and how do you protect both? In this lesson you learn virtual machines, App Service, managed disks, storage accounts and backup, and you build real free resources in the Azure portal, then delete them. Everything is shown in the real portal.
+
+What you will learn:
+• Virtual machines: image, size, disks, network, SSH keys, and why only "Stopped (deallocated)" stops compute charges
+• Managed disks: OS disk, temporary disk, data disks, HDD, SSD and Premium SSD
+• Storage accounts: blobs, files, queues and tables; Hot, Cool and Archive tiers; LRS, ZRS, GRS and GZRS
+• App Service: the web app, the App Service plan, runtime stacks and the Free F1 plan
+• Backup: the Recovery Services vault, policies and restore tests
+• Cleanup: delete the resource group and check it is gone
+
+Chapters:
+0:00 Where it runs, where it is stored
+0:25 What to expect
+0:58 Virtual machines
+1:47 Demo: the VM create page
+2:51 Managed disks
+3:37 Demo: the Disks tab
+4:17 Storage accounts
+5:12 Demo: create a storage account
+6:16 Demo: containers and access tiers
+7:12 App Service
+8:00 Demo: create a web app
+8:57 Backup
+9:30 Demo: Recovery Services vault
+10:02 Cleanup
+10:23 Demo: delete the resource group
+11:08 Beginner mistakes
+11:31 Summary
+
+What was created and deleted: a storage account with a container, a web app on the Free F1 plan, and a Recovery Services vault with no backups, all inside one temporary resource group that was deleted at the end. The virtual machine is shown on its create page only, because a running one costs money, and no file was uploaded to the container. Account and tenant details are hidden in every frame.
+
+Covers MC27 objectives 3 and 4 of the DevOps Engineering Bootcamp (Microsoft Azure Engineering).
+
+Previous: Azure Subscriptions, RBAC, Budgets, VNets and NSGs (Lesson 204): https://youtu.be/DOje81Solz4
+Next: Lesson 206, ingress, DNS, TLS and container registries on Azure.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#Azure #AzureVirtualMachines #AzureAppService #AzureStorage #DevOps #CloudEngineering #DevOpsSimplified
