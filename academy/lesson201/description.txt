@@ -1,0 +1,26 @@
+Learn how users reach an application on AWS and how container images get there. We cover the Application Load Balancer (listeners, target groups, health checks), Route 53 DNS (hosted zones, A, alias and CNAME records, TTL), free HTTPS certificates from AWS Certificate Manager, and Amazon ECR for storing container images (tag mutability, encryption, image scanning). You see the real console pages for choosing a load balancer, creating a hosted zone, requesting a certificate and creating a repository. Nothing is created.
+
+This is lesson 201 of the DevOps Engineering Bootcamp, the third lesson of the AWS Cloud Engineering domain (objectives 5 and 6).
+
+Chapters
+0:00 Introduction
+0:28 What to expect
+0:56 The load balancer
+1:28 Live: choosing a load balancer type
+2:10 DNS and Route 53
+2:49 Live: create a hosted zone
+3:20 TLS certificates
+3:58 Live: request a certificate
+4:23 Containers and ECR
+4:59 Live: create a repository
+5:43 Beginner mistakes
+6:13 Summary
+
+Real AWS pages are shown with account details hidden. Nothing is created in this lesson.
+
+Next: Lesson 202, monitoring, logging, and protecting secrets.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#aws #loadbalancer #route53 #acm #ecr #devops #devopsbootcamp
