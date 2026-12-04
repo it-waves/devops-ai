@@ -1,0 +1,33 @@
+Learn how to diagnose and fix AWS failures like a professional. You get a five step method (read the error, find the layer, check the evidence, change one thing, test and write it down) and use it on four layers: IAM (access denied), network (security groups and timeouts), compute (instance size and launch templates) and deployment (S3 versioning and rollback). You see the real console pages for the IAM policy simulator, a security group, a launch template and S3 bucket versioning, plus the alarm page. Nothing is created in the real account.
+
+Then comes the AWS mastery lab, lab203: a deliberately broken app with five faults, scored by check.sh from 0 of 5 to 5 of 5, with clean.sh to delete everything. Files: https://github.com/it-waves/devops-ai/tree/work/academy/lab/lab203 (run it in AWS CloudShell, free). Note: I validated the scripts on a local AWS emulator, because my own account is still being verified, so tell us in the comments if anything differs in your CloudShell.
+
+This is lesson 203 of the DevOps Engineering Bootcamp, the last lesson of the AWS Cloud Engineering domain (objective 9 and the domain mastery evidence).
+
+Chapters
+0:00 Introduction
+0:25 What to expect
+0:52 The five step method
+1:26 Layer 1: IAM
+1:58 Live: policy simulator
+2:29 Layer 2: network
+3:04 Live: security group
+3:35 Layer 3: compute
+4:03 Live: instance type
+4:30 Layer 4: deployment
+4:58 Live: bucket versioning
+5:18 Monitoring
+5:31 Live: alarm
+5:49 Your mastery lab
+6:55 Mastery evidence
+7:30 Beginner mistakes
+7:52 Summary
+
+Real AWS pages are shown with account details hidden. Nothing is created in this lesson.
+
+Next: the Microsoft Azure Engineering domain.
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#aws #troubleshooting #iam #securitygroup #s3 #devops #devopsbootcamp

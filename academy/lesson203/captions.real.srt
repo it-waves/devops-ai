@@ -1,0 +1,931 @@
+1
+00:00:00,500 --> 00:00:01,720
+A deployment fails.
+
+2
+00:00:01,720 --> 00:00:02,748
+The app is down,
+
+3
+00:00:02,748 --> 00:00:04,610
+a message says access denied,
+
+4
+00:00:04,610 --> 00:00:06,601
+and everyone is looking at you.
+
+5
+00:00:07,151 --> 00:00:08,075
+Beginners panic,
+
+6
+00:00:08,075 --> 00:00:09,863
+and change five things at once.
+
+7
+00:00:09,863 --> 00:00:11,998
+Professionals do something different.
+
+8
+00:00:11,998 --> 00:00:13,210
+They follow a method.
+
+9
+00:00:13,760 --> 00:00:15,438
+Today you learn that method,
+
+10
+00:00:15,438 --> 00:00:17,836
+and you use it on four kinds of failure,
+
+11
+00:00:17,836 --> 00:00:18,195
+IAM,
+
+12
+00:00:18,195 --> 00:00:18,675
+network,
+
+13
+00:00:18,675 --> 00:00:19,154
+compute,
+
+14
+00:00:19,154 --> 00:00:20,053
+and deployment.
+
+15
+00:00:20,603 --> 00:00:24,401
+Then comes the mastery lab, with a score, so you can prove you can do it.
+
+16
+00:00:25,951 --> 00:00:27,630
+Here is what to expect.
+
+17
+00:00:27,630 --> 00:00:31,427
+The last lesson of the AWS Cloud Engineering domain.
+
+18
+00:00:31,427 --> 00:00:32,522
+Objective nine.
+
+19
+00:00:33,072 --> 00:00:39,194
+First, a five step method for any failure. Then four live checks, on real AWS pages.
+
+20
+00:00:39,744 --> 00:00:44,310
+Then your mastery lab, where to find it, what is inside, and how to prove your result.
+
+21
+00:00:44,860 --> 00:00:45,485
+As always,
+
+22
+00:00:45,485 --> 00:00:46,298
+we only look.
+
+23
+00:00:46,298 --> 00:00:48,736
+Nothing is created in the real account,
+
+24
+00:00:48,736 --> 00:00:51,174
+and the lab is deleted when you finish.
+
+25
+00:00:52,724 --> 00:00:56,457
+Every failure, in every cloud, yields to the same five steps.
+
+26
+00:00:57,007 --> 00:00:57,266
+One.
+
+27
+00:00:57,266 --> 00:00:58,238
+Read the error.
+
+28
+00:00:58,238 --> 00:00:59,015
+Not skim it,
+
+29
+00:00:59,015 --> 00:00:59,534
+read it.
+
+30
+00:00:59,534 --> 00:01:04,133
+It usually names the exact action and the exact thing that was refused.
+
+31
+00:01:04,683 --> 00:01:09,717
+Two. Find the layer. Is it permissions, network, compute, or the deployment itself?
+
+32
+00:01:10,267 --> 00:01:10,605
+Three.
+
+33
+00:01:10,605 --> 00:01:12,515
+Check the evidence for that layer.
+
+34
+00:01:12,515 --> 00:01:13,246
+Do not guess.
+
+35
+00:01:13,246 --> 00:01:14,370
+Look at the setting,
+
+36
+00:01:14,370 --> 00:01:14,876
+the rule,
+
+37
+00:01:14,876 --> 00:01:15,494
+or the log.
+
+38
+00:01:16,044 --> 00:01:18,199
+Four. Change one thing, and only one.
+
+39
+00:01:18,749 --> 00:01:19,050
+Five.
+
+40
+00:01:19,050 --> 00:01:19,712
+Test again,
+
+41
+00:01:19,712 --> 00:01:21,518
+and write down what you found.
+
+42
+00:01:21,518 --> 00:01:22,843
+If it is still broken,
+
+43
+00:01:22,843 --> 00:01:25,191
+you know exactly which change to blame.
+
+44
+00:01:26,741 --> 00:01:32,309
+Layer one, IAM. The classic sign is the words access denied, or not authorized.
+
+45
+00:01:32,859 --> 00:01:34,668
+The error names the action,
+
+46
+00:01:34,668 --> 00:01:36,478
+such as s3:GetObject,
+
+47
+00:01:36,478 --> 00:01:37,416
+and who asked.
+
+48
+00:01:37,416 --> 00:01:38,689
+Your job is to ask,
+
+49
+00:01:38,689 --> 00:01:42,576
+does that identity have a policy that allows exactly that,
+
+50
+00:01:42,576 --> 00:01:44,251
+on exactly that resource?
+
+51
+00:01:44,801 --> 00:01:48,916
+The most common cause is a policy that is right for the wrong thing.
+
+52
+00:01:48,916 --> 00:01:50,066
+The correct action,
+
+53
+00:01:50,066 --> 00:01:51,761
+but a different bucket name,
+
+54
+00:01:51,761 --> 00:01:53,334
+or a typo in the resource.
+
+55
+00:01:53,884 --> 00:01:57,532
+And remember, an explicit deny always wins over any allow.
+
+56
+00:01:59,082 --> 00:02:01,584
+Here is the real IAM policy simulator.
+
+57
+00:02:01,584 --> 00:02:03,898
+It is the safest tool for this layer,
+
+58
+00:02:03,898 --> 00:02:07,338
+because it tests permissions without changing anything.
+
+59
+00:02:07,888 --> 00:02:10,448
+You add an identity, a user or a role.
+
+60
+00:02:12,198 --> 00:02:14,088
+You choose the actions to test,
+
+61
+00:02:14,088 --> 00:02:15,979
+for example s3:GetObject,
+
+62
+00:02:15,979 --> 00:02:17,016
+and the resource,
+
+63
+00:02:17,016 --> 00:02:18,235
+then press Simulate.
+
+64
+00:02:19,985 --> 00:02:22,123
+Each row says allowed or denied,
+
+65
+00:02:22,123 --> 00:02:23,794
+and which policy decided.
+
+66
+00:02:23,794 --> 00:02:24,796
+Fix the policy,
+
+67
+00:02:24,796 --> 00:02:25,798
+simulate again,
+
+68
+00:02:25,798 --> 00:02:27,068
+and you have proof.
+
+69
+00:02:29,818 --> 00:02:30,480
+Layer two,
+
+70
+00:02:30,480 --> 00:02:31,010
+network.
+
+71
+00:02:31,010 --> 00:02:32,467
+The sign is different.
+
+72
+00:02:32,467 --> 00:02:33,660
+Not access denied,
+
+73
+00:02:33,660 --> 00:02:34,587
+but a timeout.
+
+74
+00:02:34,587 --> 00:02:36,773
+The request simply never answers.
+
+75
+00:02:37,323 --> 00:02:38,160
+Walk the path,
+
+76
+00:02:38,160 --> 00:02:39,356
+from the outside in.
+
+77
+00:02:39,356 --> 00:02:41,809
+Is there a route to the internet gateway?
+
+78
+00:02:41,809 --> 00:02:43,065
+Is the subnet public?
+
+79
+00:02:43,065 --> 00:02:45,458
+Does the security group allow this port,
+
+80
+00:02:45,458 --> 00:02:46,475
+from this source?
+
+81
+00:02:47,025 --> 00:02:49,337
+Security groups are the usual culprit.
+
+82
+00:02:49,337 --> 00:02:50,311
+They only allow,
+
+83
+00:02:50,311 --> 00:02:52,806
+and they start with nothing open inbound.
+
+84
+00:02:53,356 --> 00:02:54,748
+Two classic mistakes.
+
+85
+00:02:54,748 --> 00:02:56,472
+The right port is missing.
+
+86
+00:02:56,472 --> 00:02:59,455
+Or the wrong port is open to the whole world,
+
+87
+00:02:59,455 --> 00:03:01,112
+like SSH from anywhere.
+
+88
+00:03:01,112 --> 00:03:03,233
+Both are findable in one screen.
+
+89
+00:03:04,783 --> 00:03:07,066
+Here is the real security group page.
+
+90
+00:03:07,616 --> 00:03:12,202
+These are the inbound rules. Each one has a type, a port range, and a source.
+
+91
+00:03:13,952 --> 00:03:16,522
+The source is the part to inspect.
+
+92
+00:03:16,522 --> 00:03:21,738
+0.0.0.0/0 means the entire internet.
+
+93
+00:03:21,738 --> 00:03:24,232
+For web traffic that is expected.
+
+94
+00:03:24,232 --> 00:03:24,988
+For SSH,
+
+95
+00:03:24,988 --> 00:03:26,198
+it is a mistake.
+
+96
+00:03:27,948 --> 00:03:32,940
+The outbound rules below usually allow everything, so most network faults are inbound.
+
+97
+00:03:35,690 --> 00:03:36,422
+Layer three,
+
+98
+00:03:36,422 --> 00:03:36,911
+compute.
+
+99
+00:03:36,911 --> 00:03:38,376
+Is the instance running?
+
+100
+00:03:38,376 --> 00:03:40,268
+Did it pass both status checks?
+
+101
+00:03:40,268 --> 00:03:42,282
+Is it the right size for the job?
+
+102
+00:03:42,832 --> 00:03:44,501
+Wrong size cuts two ways.
+
+103
+00:03:44,501 --> 00:03:45,169
+Too small,
+
+104
+00:03:45,169 --> 00:03:47,239
+and the app is slow or crashes.
+
+105
+00:03:47,239 --> 00:03:47,773
+Too big,
+
+106
+00:03:47,773 --> 00:03:49,241
+and the bill is large,
+
+107
+00:03:49,241 --> 00:03:50,043
+for nothing.
+
+108
+00:03:50,593 --> 00:03:51,947
+For labs and learning,
+
+109
+00:03:51,947 --> 00:03:53,179
+choose a small type,
+
+110
+00:03:53,179 --> 00:03:54,349
+like t3.micro,
+
+111
+00:03:54,349 --> 00:03:56,011
+which the free tier covers.
+
+112
+00:03:56,561 --> 00:03:58,912
+And when you launch from a launch template,
+
+113
+00:03:58,912 --> 00:04:01,973
+a template with the wrong size makes every server wrong,
+
+114
+00:04:01,973 --> 00:04:02,684
+the same way.
+
+115
+00:04:04,234 --> 00:04:09,055
+Here is the real create launch template page. We stop before creating anything.
+
+116
+00:04:09,605 --> 00:04:14,192
+This is the instance type section, the exact setting that decides size and cost.
+
+117
+00:04:15,942 --> 00:04:18,230
+Compare instance types shows memory,
+
+118
+00:04:18,230 --> 00:04:18,929
+processors,
+
+119
+00:04:18,929 --> 00:04:20,391
+and price side by side,
+
+120
+00:04:20,391 --> 00:04:22,043
+so you choose by evidence.
+
+121
+00:04:23,793 --> 00:04:28,316
+The summary on the right repeats the choice, so you can double check before you create.
+
+122
+00:04:31,066 --> 00:04:31,762
+Layer four,
+
+123
+00:04:31,762 --> 00:04:33,153
+the deployment itself.
+
+124
+00:04:33,153 --> 00:04:34,355
+A release goes out,
+
+125
+00:04:34,355 --> 00:04:35,683
+and something breaks.
+
+126
+00:04:35,683 --> 00:04:36,695
+The question is,
+
+127
+00:04:36,695 --> 00:04:38,277
+how fast can you go back?
+
+128
+00:04:38,827 --> 00:04:40,051
+Version everything.
+
+129
+00:04:40,051 --> 00:04:41,146
+Templates in Git,
+
+130
+00:04:41,146 --> 00:04:42,242
+images with tags,
+
+131
+00:04:42,242 --> 00:04:45,205
+and S3 buckets with versioning turned on.
+
+132
+00:04:45,755 --> 00:04:46,793
+With versioning,
+
+133
+00:04:46,793 --> 00:04:49,580
+an overwritten or deleted file is not lost.
+
+134
+00:04:49,580 --> 00:04:52,433
+You restore the previous version in seconds.
+
+135
+00:04:52,983 --> 00:04:57,697
+A rollback plan is not pessimism. It is what lets you release with confidence.
+
+136
+00:04:59,247 --> 00:05:03,108
+Here is the real create bucket page, scrolled to bucket versioning.
+
+137
+00:05:03,658 --> 00:05:08,565
+It is disabled by default. That means an overwrite replaces the file for good.
+
+138
+00:05:10,315 --> 00:05:11,201
+Choose enable,
+
+139
+00:05:11,201 --> 00:05:13,227
+and S3 keeps every version.
+
+140
+00:05:13,227 --> 00:05:14,366
+The cost is small,
+
+141
+00:05:14,366 --> 00:05:16,139
+and the protection is large.
+
+142
+00:05:18,889 --> 00:05:23,433
+One more habit. Do not wait to be told. Put an alarm on the things that break.
+
+143
+00:05:23,983 --> 00:05:30,063
+An alarm that fires and tells nobody is not an alarm. Connect it to a notification topic.
+
+144
+00:05:31,613 --> 00:05:35,048
+Here is the real create alarm page, from the last lesson.
+
+145
+00:05:35,598 --> 00:05:38,478
+You choose the metric, the threshold, and the condition.
+
+146
+00:05:40,228 --> 00:05:40,537
+Then,
+
+147
+00:05:40,537 --> 00:05:41,588
+in the next step,
+
+148
+00:05:41,588 --> 00:05:42,268
+the action,
+
+149
+00:05:42,268 --> 00:05:43,875
+which is the notification.
+
+150
+00:05:43,875 --> 00:05:46,905
+That action is what turns a graph into a warning.
+
+151
+00:05:49,655 --> 00:05:53,964
+Now, your mastery lab. It is called lab 200 three, and it is free.
+
+152
+00:05:54,514 --> 00:05:57,951
+Everything lives in the channel's public repository,
+
+153
+00:05:57,951 --> 00:05:58,876
+under academy,
+
+154
+00:05:58,876 --> 00:05:59,140
+lab,
+
+155
+00:05:59,140 --> 00:06:00,594
+lab 200 three.
+
+156
+00:06:00,594 --> 00:06:02,642
+The link is in the description.
+
+157
+00:06:03,192 --> 00:06:04,369
+Open CloudShell,
+
+158
+00:06:04,369 --> 00:06:06,654
+the terminal icon in the console,
+
+159
+00:06:06,654 --> 00:06:09,976
+where the AWS command line is already signed in.
+
+160
+00:06:10,526 --> 00:06:12,098
+Download three files.
+
+161
+00:06:12,098 --> 00:06:15,466
+setup.sh builds a broken app on purpose.
+
+162
+00:06:15,466 --> 00:06:17,337
+check.sh scores you.
+
+163
+00:06:17,337 --> 00:06:19,806
+clean.sh deletes everything.
+
+164
+00:06:20,356 --> 00:06:21,892
+The app has five faults.
+
+165
+00:06:21,892 --> 00:06:22,724
+One in IAM,
+
+166
+00:06:22,724 --> 00:06:23,940
+one in the network,
+
+167
+00:06:23,940 --> 00:06:24,900
+one in compute,
+
+168
+00:06:24,900 --> 00:06:26,308
+one in the deployment,
+
+169
+00:06:26,308 --> 00:06:27,716
+and one in monitoring.
+
+170
+00:06:28,266 --> 00:06:28,923
+Run setup,
+
+171
+00:06:28,923 --> 00:06:29,645
+then check.
+
+172
+00:06:29,645 --> 00:06:31,351
+You start at zero of five.
+
+173
+00:06:31,351 --> 00:06:32,926
+Fix one fault at a time,
+
+174
+00:06:32,926 --> 00:06:34,042
+using the method,
+
+175
+00:06:34,042 --> 00:06:35,945
+and run check after each fix,
+
+176
+00:06:35,945 --> 00:06:37,717
+until it says five of five.
+
+177
+00:06:38,267 --> 00:06:39,329
+One honest note.
+
+178
+00:06:39,329 --> 00:06:42,447
+I tested these scripts on a local AWS emulator,
+
+179
+00:06:42,447 --> 00:06:45,566
+because my own account is still being verified.
+
+180
+00:06:45,566 --> 00:06:47,490
+They are simple AWS commands,
+
+181
+00:06:47,490 --> 00:06:51,006
+and they should run in your CloudShell the same way.
+
+182
+00:06:51,006 --> 00:06:52,333
+If anything differs,
+
+183
+00:06:52,333 --> 00:06:53,926
+tell me in the comments.
+
+184
+00:06:55,476 --> 00:06:58,505
+Mastery means evidence. Four things to produce.
+
+185
+00:06:59,055 --> 00:06:59,321
+One.
+
+186
+00:06:59,321 --> 00:07:01,647
+An independently verifiable result.
+
+187
+00:07:01,647 --> 00:07:02,843
+Your check output,
+
+188
+00:07:02,843 --> 00:07:03,707
+five of five,
+
+189
+00:07:03,707 --> 00:07:04,238
+is that.
+
+190
+00:07:04,238 --> 00:07:07,162
+Anyone can run check and see the same score.
+
+191
+00:07:07,712 --> 00:07:07,956
+Two.
+
+192
+00:07:07,956 --> 00:07:08,686
+Document it.
+
+193
+00:07:08,686 --> 00:07:09,600
+For each fault,
+
+194
+00:07:09,600 --> 00:07:10,330
+three lines.
+
+195
+00:07:10,330 --> 00:07:11,244
+What was wrong,
+
+196
+00:07:11,244 --> 00:07:12,279
+how you found it,
+
+197
+00:07:12,279 --> 00:07:13,557
+and how you fixed it.
+
+198
+00:07:14,107 --> 00:07:14,471
+Three.
+
+199
+00:07:14,471 --> 00:07:15,442
+Troubleshooting.
+
+200
+00:07:15,442 --> 00:07:16,777
+If a fix did not work,
+
+201
+00:07:16,777 --> 00:07:17,990
+note what you tried,
+
+202
+00:07:17,990 --> 00:07:19,628
+and what the evidence said.
+
+203
+00:07:19,628 --> 00:07:21,873
+This is the skill employers look for.
+
+204
+00:07:22,423 --> 00:07:22,748
+Four.
+
+205
+00:07:22,748 --> 00:07:23,333
+Clean up.
+
+206
+00:07:23,333 --> 00:07:24,503
+Run clean.sh,
+
+207
+00:07:24,503 --> 00:07:26,649
+then check with the clean option,
+
+208
+00:07:26,649 --> 00:07:29,249
+and it must say nothing is left to bill.
+
+209
+00:07:30,799 --> 00:07:32,868
+Five beginner mistakes, in this lesson.
+
+210
+00:07:33,418 --> 00:07:36,917
+Changing many things at once, so you never learn which one fixed it.
+
+211
+00:07:37,467 --> 00:07:40,155
+Guessing, instead of checking the evidence for the layer.
+
+212
+00:07:40,705 --> 00:07:43,585
+Opening a port to the whole world, just to make it work.
+
+213
+00:07:44,135 --> 00:07:48,082
+Giving an identity full access, instead of the one permission it needs.
+
+214
+00:07:48,632 --> 00:07:51,213
+And leaving the lab running. Always clean up.
+
+215
+00:07:52,763 --> 00:07:53,318
+Summary.
+
+216
+00:07:53,318 --> 00:07:54,359
+Read the error.
+
+217
+00:07:54,359 --> 00:07:55,400
+Find the layer.
+
+218
+00:07:55,400 --> 00:07:56,719
+Check the evidence.
+
+219
+00:07:56,719 --> 00:07:57,899
+Change one thing.
+
+220
+00:07:57,899 --> 00:07:58,246
+Test,
+
+221
+00:07:58,246 --> 00:07:59,495
+and write it down.
+
+222
+00:07:59,495 --> 00:08:01,230
+That method solves IAM,
+
+223
+00:08:01,230 --> 00:08:01,785
+network,
+
+224
+00:08:01,785 --> 00:08:02,340
+compute,
+
+225
+00:08:02,340 --> 00:08:04,006
+and deployment failures.
+
+226
+00:08:04,556 --> 00:08:05,430
+Quick check.
+
+227
+00:08:05,980 --> 00:08:08,732
+Which layer is a timeout most likely to point at?
+
+228
+00:08:09,282 --> 00:08:11,416
+Why change only one thing at a time?
+
+229
+00:08:11,966 --> 00:08:13,992
+What does the clean option of check tell you?
+
+230
+00:08:14,542 --> 00:08:20,366
+Objectives covered: MC26, objective nine, and the domain mastery evidence.
+
+231
+00:08:20,916 --> 00:08:22,986
+Pause the video, and answer out loud.
+
+232
+00:08:33,536 --> 00:08:40,042
+Congratulations, you finished the AWS Cloud Engineering domain. Next, Microsoft Azure.
+
+233
+00:08:40,592 --> 00:08:43,963
+If this helped, like, share, and subscribe, so you do not miss it.
