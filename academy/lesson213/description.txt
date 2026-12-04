@@ -1,0 +1,41 @@
+This is the mastery lab for the Cloud Networking and Security domain. A teammate built a small AWS network in a hurry, and it is broken or exposed in five ways. You fix each fault, watch a score go from 0 of 5 to 5 of 5, write your Mastery evidence, and delete everything.
+
+What you will learn:
+• Where to find the lab: github.com/it-waves/devops-ai, branch work, academy/lab/lab213 (README, setup, check, clean)
+• How to run it for free in AWS CloudShell, with every resource named lab213
+• Fault 1, routing: add the 0.0.0.0/0 default route to the internet gateway
+• Fault 2, firewall: remove SSH open to the world and allow HTTPS
+• Fault 3, exposure: turn on all four S3 Block Public Access settings
+• Fault 4, permissions: replace s3:* on * with s3:GetObject on one bucket
+• Fault 5, private access: add a free S3 gateway endpoint
+• Mastery evidence: results, troubleshooting notes and cleanup proof
+
+Chapters:
+0:00 The mastery lab
+0:28 What to expect
+0:57 The five faults
+1:46 Where to find the lab
+2:39 Local demo: setup and score
+3:21 Fix 1: routing
+3:55 Fix 2: firewall
+4:30 Fix 3: exposure
+5:03 Fix 4: permissions
+5:40 Fix 5: private access
+6:16 Score to five of five
+6:42 Mastery evidence
+7:14 Cleanup
+7:45 Honest lab status
+8:27 Beginner mistakes
+8:48 Domain summary
+
+LAB STATUS: UNVERIFIED on real AWS. The lab script logic (0 to 5, then clean) was tested on a local emulator only, which is not proof. The on-screen terminal demos in this lesson are labelled local demos. AWS CloudShell would not start on the recording account today (account verification in progress), so the scripts have not run on real AWS yet. Every fix in the lab was shown in the real AWS console in lessons 209 to 212. Run the lab in your own account, always run the clean script when you finish, and if a check disagrees with the console, trust the console and tell us in the comments.
+
+Covers the MC28 mastery evidence of the DevOps Engineering Bootcamp (Cloud Networking and Security). This completes the domain.
+
+Previous: Troubleshoot DNS, Routing, Firewall and TLS on AWS (Lesson 212): https://youtu.be/T3nWX-edtAI
+Next: Terraform (the next domain).
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#AWS #CloudSecurity #SecurityGroups #IAM #DevOps #CloudEngineering #DevOpsSimplified

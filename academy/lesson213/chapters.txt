@@ -1,0 +1,16 @@
+0:00 The mastery lab
+0:28 What to expect
+0:57 The five faults
+1:46 Where to find the lab
+2:39 Local demo: setup and score
+3:21 Fix 1: routing
+3:55 Fix 2: firewall
+4:30 Fix 3: exposure
+5:03 Fix 4: permissions
+5:40 Fix 5: private access
+6:16 Score to five of five
+6:42 Mastery evidence
+7:14 Cleanup
+7:45 Honest lab status
+8:27 Beginner mistakes
+8:48 Domain summary

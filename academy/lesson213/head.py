@@ -1,0 +1,4 @@
+exec(open('/home/claude/academy/lesson184/head.py').read().replace('184', '213'))
+RB = 'LOCAL EMULATOR  ·  not AWS'
+_SP.update({'213':'two hundred thirteen','212':'two hundred twelve','211':'two hundred eleven','210':'two hundred ten','209':'two hundred nine','MC28':'M C twenty eight','MC29':'M C twenty nine','IAM':'I A M','AI':'A I','API':'A P I','DNS':'D N S','TLS':'T L S','SSH':'S S H','VPC':'V P C','HTTP':'H T T P','HTTPS':'H T T P S','S3':'S three','VMs':'V Ems','VM':'V M','CLI':'C L I','AWS':'A W S','lab213':'lab two thirteen','IP':'I P','SG':'S G','CIDR':'C I D R','IGW':'I G W','URL':'U R L','JSON':'J S O N'})
+def head(title, sub, t): return [El(T('Cloud Networking and Security  ·  Lesson 213', 'b', 30, ACC), 100, 120, t), El(T(title, 'x', 64), 100, 162, t + 0.1), El(T(sub, 'm', 32, MUTED, maxw=1200), 100, 245, t + 0.4)]

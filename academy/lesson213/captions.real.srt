@@ -1,0 +1,1135 @@
+1
+00:00:00,500 --> 00:00:02,326
+You have learned the pieces.
+
+2
+00:00:02,326 --> 00:00:02,783
+Routes,
+
+3
+00:00:02,783 --> 00:00:03,435
+firewalls,
+
+4
+00:00:03,435 --> 00:00:04,414
+private access,
+
+5
+00:00:04,414 --> 00:00:05,196
+permissions,
+
+6
+00:00:05,196 --> 00:00:07,153
+and how to diagnose a failure.
+
+7
+00:00:07,153 --> 00:00:09,567
+Now comes the part that matters most.
+
+8
+00:00:10,117 --> 00:00:12,233
+Someone hands you a small network,
+
+9
+00:00:12,233 --> 00:00:12,793
+and says,
+
+10
+00:00:12,793 --> 00:00:13,602
+it is broken,
+
+11
+00:00:13,602 --> 00:00:14,722
+and it is exposed.
+
+12
+00:00:14,722 --> 00:00:15,158
+Fix it,
+
+13
+00:00:15,158 --> 00:00:16,901
+and prove that you fixed it.
+
+14
+00:00:17,451 --> 00:00:22,379
+That is the mastery lab for this domain. Five faults, one score, and a clean finish.
+
+15
+00:00:22,929 --> 00:00:27,003
+By the end, you will have evidence that you can do this, not just watch it.
+
+16
+00:00:28,553 --> 00:00:30,011
+Here is what to expect.
+
+17
+00:00:30,011 --> 00:00:31,278
+Lesson two thirteen,
+
+18
+00:00:31,278 --> 00:00:35,081
+the last lesson of the Cloud Networking and Security domain.
+
+19
+00:00:35,631 --> 00:00:39,194
+I show you where to find the lab, what it builds, and how it scores you.
+
+20
+00:00:39,744 --> 00:00:41,290
+Then each of the five faults,
+
+21
+00:00:41,290 --> 00:00:42,037
+where to look,
+
+22
+00:00:42,037 --> 00:00:42,677
+and the fix.
+
+23
+00:00:42,677 --> 00:00:44,117
+Then the evidence you keep,
+
+24
+00:00:44,117 --> 00:00:44,970
+and the cleanup.
+
+25
+00:00:45,520 --> 00:00:47,073
+One honest note first.
+
+26
+00:00:47,073 --> 00:00:51,165
+The lab scripts have been tested on a local emulator only,
+
+27
+00:00:51,165 --> 00:00:52,294
+not on real AWS.
+
+28
+00:00:52,294 --> 00:00:55,117
+I will show you exactly what that means,
+
+29
+00:00:55,117 --> 00:00:56,528
+later in the lesson.
+
+30
+00:00:58,078 --> 00:00:58,845
+The scenario.
+
+31
+00:00:58,845 --> 00:01:01,442
+A teammate built a small network in a hurry.
+
+32
+00:01:01,442 --> 00:01:02,563
+It has five faults,
+
+33
+00:01:02,563 --> 00:01:05,395
+and each one comes from a lesson in this domain.
+
+34
+00:01:05,945 --> 00:01:07,244
+Fault one is routing.
+
+35
+00:01:07,244 --> 00:01:10,955
+The public route table has no route to the internet gateway.
+
+36
+00:01:10,955 --> 00:01:12,687
+That was lesson two oh nine.
+
+37
+00:01:13,237 --> 00:01:14,976
+Fault two is the firewall.
+
+38
+00:01:14,976 --> 00:01:17,182
+SSH is open to the whole world,
+
+39
+00:01:17,182 --> 00:01:19,323
+and there is no secure web rule.
+
+40
+00:01:19,323 --> 00:01:21,663
+Lessons two oh nine and two twelve.
+
+41
+00:01:22,213 --> 00:01:23,744
+Fault three is exposure.
+
+42
+00:01:23,744 --> 00:01:27,316
+The storage bucket has Block Public Access switched off.
+
+43
+00:01:27,316 --> 00:01:28,464
+Lesson two twelve.
+
+44
+00:01:29,014 --> 00:01:30,719
+Fault four is permissions.
+
+45
+00:01:30,719 --> 00:01:33,998
+The application role may do everything in S3,
+
+46
+00:01:33,998 --> 00:01:34,916
+on everything.
+
+47
+00:01:34,916 --> 00:01:36,097
+Lesson two eleven.
+
+48
+00:01:36,647 --> 00:01:38,443
+Fault five is private access.
+
+49
+00:01:38,443 --> 00:01:41,725
+Traffic to S3 still leaves through the internet,
+
+50
+00:01:41,725 --> 00:01:44,016
+because there is no gateway endpoint.
+
+51
+00:01:44,016 --> 00:01:44,945
+Lesson two ten.
+
+52
+00:01:46,495 --> 00:01:47,557
+Where is the lab?
+
+53
+00:01:47,557 --> 00:01:51,180
+Everything is kept in one folder of our public repository,
+
+54
+00:01:51,180 --> 00:01:53,428
+so you never have to hunt for files.
+
+55
+00:01:53,978 --> 00:01:56,870
+The repository is called devops-ai,
+
+56
+00:01:56,870 --> 00:01:59,126
+under the account it-waves.
+
+57
+00:01:59,126 --> 00:02:01,030
+Open the branch named work,
+
+58
+00:02:01,030 --> 00:02:01,947
+then academy,
+
+59
+00:02:01,947 --> 00:02:02,582
+then lab,
+
+60
+00:02:02,582 --> 00:02:04,133
+then lab213.
+
+61
+00:02:04,683 --> 00:02:06,078
+Inside are four files.
+
+62
+00:02:06,078 --> 00:02:08,233
+A readme with the steps and hints.
+
+63
+00:02:08,233 --> 00:02:11,149
+A setup script that builds the broken network.
+
+64
+00:02:11,149 --> 00:02:13,114
+A check script that scores you.
+
+65
+00:02:13,114 --> 00:02:15,840
+And a clean script that deletes everything.
+
+66
+00:02:16,390 --> 00:02:19,467
+The easiest place to run it is AWS CloudShell,
+
+67
+00:02:19,467 --> 00:02:21,740
+the terminal icon in your console.
+
+68
+00:02:21,740 --> 00:02:23,345
+It is already signed in.
+
+69
+00:02:23,345 --> 00:02:26,622
+Download the three scripts with one curl command,
+
+70
+00:02:26,622 --> 00:02:28,294
+and make them executable.
+
+71
+00:02:28,844 --> 00:02:30,996
+Everything the lab creates is free.
+
+72
+00:02:30,996 --> 00:02:32,348
+No server is launched.
+
+73
+00:02:32,348 --> 00:02:35,361
+Every resource name starts with lab213,
+
+74
+00:02:35,361 --> 00:02:38,188
+so nothing can be confused with your own work.
+
+75
+00:02:39,738 --> 00:02:40,756
+Let us run it.
+
+76
+00:02:40,756 --> 00:02:42,283
+This is a local demo,
+
+77
+00:02:42,283 --> 00:02:44,683
+on an emulator on my own machine,
+
+78
+00:02:44,683 --> 00:02:45,629
+not real AWS.
+
+79
+00:02:45,629 --> 00:02:49,338
+The commands and the messages are the real scripts.
+
+80
+00:02:49,888 --> 00:02:50,307
+First,
+
+81
+00:02:50,307 --> 00:02:51,495
+the setup script.
+
+82
+00:02:51,495 --> 00:02:52,753
+It builds a VPC,
+
+83
+00:02:52,753 --> 00:02:53,382
+a subnet,
+
+84
+00:02:53,382 --> 00:02:54,780
+an internet gateway,
+
+85
+00:02:54,780 --> 00:02:55,759
+a route table,
+
+86
+00:02:55,759 --> 00:02:56,947
+a security group,
+
+87
+00:02:56,947 --> 00:02:57,576
+a bucket,
+
+88
+00:02:57,576 --> 00:02:58,345
+and a role.
+
+89
+00:02:58,345 --> 00:02:59,533
+And it tells you,
+
+90
+00:02:59,533 --> 00:03:00,302
+on purpose,
+
+91
+00:03:00,302 --> 00:03:01,280
+what is wrong.
+
+92
+00:03:03,030 --> 00:03:04,428
+Now the check script.
+
+93
+00:03:04,428 --> 00:03:05,161
+Five lines,
+
+94
+00:03:05,161 --> 00:03:05,893
+five fails.
+
+95
+00:03:05,893 --> 00:03:07,691
+The result is zero of five.
+
+96
+00:03:07,691 --> 00:03:09,556
+This is your starting point,
+
+97
+00:03:09,556 --> 00:03:12,353
+and every line tells you what is expected.
+
+98
+00:03:14,103 --> 00:03:15,131
+Notice the style.
+
+99
+00:03:15,131 --> 00:03:17,671
+The check does not tell you how to fix it.
+
+100
+00:03:17,671 --> 00:03:19,001
+It tells you the goal.
+
+101
+00:03:19,001 --> 00:03:20,695
+Finding the way is your job.
+
+102
+00:03:22,245 --> 00:03:22,869
+Fault one,
+
+103
+00:03:22,869 --> 00:03:23,368
+routing.
+
+104
+00:03:23,368 --> 00:03:23,868
+Symptom,
+
+105
+00:03:23,868 --> 00:03:26,988
+traffic from the subnet cannot reach the internet.
+
+106
+00:03:26,988 --> 00:03:28,112
+It would time out.
+
+107
+00:03:28,662 --> 00:03:29,524
+Where to look.
+
+108
+00:03:29,524 --> 00:03:30,818
+Open the route table,
+
+109
+00:03:30,818 --> 00:03:32,050
+and read its routes.
+
+110
+00:03:32,050 --> 00:03:33,713
+Remember lesson two twelve.
+
+111
+00:03:33,713 --> 00:03:35,499
+A gateway needs three things,
+
+112
+00:03:35,499 --> 00:03:36,238
+the gateway,
+
+113
+00:03:36,238 --> 00:03:37,162
+the attachment,
+
+114
+00:03:37,162 --> 00:03:38,518
+and the default route.
+
+115
+00:03:39,068 --> 00:03:40,715
+The gateway is attached,
+
+116
+00:03:40,715 --> 00:03:42,980
+but the default route is missing.
+
+117
+00:03:42,980 --> 00:03:43,803
+Add a route,
+
+118
+00:03:43,803 --> 00:03:47,578
+destination 0.0.0.0/0,
+
+119
+00:03:47,578 --> 00:03:49,500
+target the internet gateway.
+
+120
+00:03:50,050 --> 00:03:54,892
+Run the check. Line one turns to pass. Change one thing, then test, always.
+
+121
+00:03:56,442 --> 00:03:57,091
+Fault two,
+
+122
+00:03:57,091 --> 00:03:57,935
+the firewall.
+
+123
+00:03:57,935 --> 00:04:01,376
+The security group allows SSH from the whole world,
+
+124
+00:04:01,376 --> 00:04:03,909
+and has no rule for secure web traffic.
+
+125
+00:04:04,459 --> 00:04:05,454
+Where to look.
+
+126
+00:04:05,454 --> 00:04:06,805
+The security group,
+
+127
+00:04:06,805 --> 00:04:07,801
+inbound rules.
+
+128
+00:04:07,801 --> 00:04:09,010
+Read each source.
+
+129
+00:04:09,010 --> 00:04:14,485
+Zero dot zero dot zero dot zero slash zero on port 22 is the mistake.
+
+130
+00:04:15,035 --> 00:04:15,827
+Two changes.
+
+131
+00:04:15,827 --> 00:04:18,203
+Remove the SSH rule for the world.
+
+132
+00:04:18,203 --> 00:04:20,380
+Then allow port 443,
+
+133
+00:04:20,380 --> 00:04:21,304
+from anywhere,
+
+134
+00:04:21,304 --> 00:04:23,547
+because a public website needs it.
+
+135
+00:04:24,097 --> 00:04:25,663
+Notice what we did not do.
+
+136
+00:04:25,663 --> 00:04:27,288
+We did not open everything.
+
+137
+00:04:27,288 --> 00:04:29,516
+We fixed exactly what the goal asked.
+
+138
+00:04:31,066 --> 00:04:31,865
+Fault three,
+
+139
+00:04:31,865 --> 00:04:32,465
+exposure.
+
+140
+00:04:32,465 --> 00:04:34,997
+The bucket has no Block Public Access.
+
+141
+00:04:34,997 --> 00:04:36,129
+One wrong policy,
+
+142
+00:04:36,129 --> 00:04:37,528
+or one wrong setting,
+
+143
+00:04:37,528 --> 00:04:39,194
+and its files are public.
+
+144
+00:04:39,744 --> 00:04:44,032
+Where to look. The bucket, then the Permissions tab, then Block Public Access.
+
+145
+00:04:44,582 --> 00:04:46,456
+Switch on all four settings.
+
+146
+00:04:46,456 --> 00:04:48,463
+They block new public ACLs,
+
+147
+00:04:48,463 --> 00:04:50,538
+ignore existing public ACLs,
+
+148
+00:04:50,538 --> 00:04:52,479
+block public bucket policies,
+
+149
+00:04:52,479 --> 00:04:54,353
+and restrict public buckets.
+
+150
+00:04:54,903 --> 00:04:56,048
+A reviewer's rule.
+
+151
+00:04:56,048 --> 00:04:57,765
+If a bucket must be public,
+
+152
+00:04:57,765 --> 00:04:59,865
+that is a decision with a reason,
+
+153
+00:04:59,865 --> 00:05:00,692
+written down.
+
+154
+00:05:00,692 --> 00:05:01,964
+Never a side effect.
+
+155
+00:05:03,514 --> 00:05:04,213
+Fault four,
+
+156
+00:05:04,213 --> 00:05:04,975
+permissions.
+
+157
+00:05:04,975 --> 00:05:07,388
+The role may do everything in S3,
+
+158
+00:05:07,388 --> 00:05:08,404
+on every bucket.
+
+159
+00:05:08,404 --> 00:05:10,245
+This is the classic shortcut,
+
+160
+00:05:10,245 --> 00:05:11,706
+and the classic breach.
+
+161
+00:05:12,256 --> 00:05:13,166
+Where to look.
+
+162
+00:05:13,166 --> 00:05:13,751
+The role,
+
+163
+00:05:13,751 --> 00:05:14,791
+then its policy.
+
+164
+00:05:14,791 --> 00:05:16,156
+A star in the action,
+
+165
+00:05:16,156 --> 00:05:17,912
+and a star in the resource,
+
+166
+00:05:17,912 --> 00:05:19,147
+are both red flags.
+
+167
+00:05:19,697 --> 00:05:20,477
+Replace it.
+
+168
+00:05:20,477 --> 00:05:21,612
+One action only,
+
+169
+00:05:21,612 --> 00:05:22,959
+s3:GetObject.
+
+170
+00:05:22,959 --> 00:05:24,236
+One resource only,
+
+171
+00:05:24,236 --> 00:05:25,300
+the lab bucket,
+
+172
+00:05:25,300 --> 00:05:27,499
+with slash star after its name.
+
+173
+00:05:27,499 --> 00:05:29,201
+That is least privilege,
+
+174
+00:05:29,201 --> 00:05:30,833
+from lesson two eleven.
+
+175
+00:05:31,383 --> 00:05:31,882
+Test it,
+
+176
+00:05:31,882 --> 00:05:32,631
+if you like,
+
+177
+00:05:32,631 --> 00:05:34,504
+in the IAM policy simulator,
+
+178
+00:05:34,504 --> 00:05:36,065
+from lesson two oh three.
+
+179
+00:05:36,065 --> 00:05:38,999
+It proves the change without touching anything.
+
+180
+00:05:40,549 --> 00:05:45,306
+Fault five, private access. The network has no gateway endpoint for S3.
+
+181
+00:05:45,856 --> 00:05:51,031
+That means traffic from your subnet to S3 leaves toward the public internet,
+
+182
+00:05:51,031 --> 00:05:53,843
+when it could stay on AWS's private network.
+
+183
+00:05:53,843 --> 00:05:55,568
+A gateway endpoint is free,
+
+184
+00:05:55,568 --> 00:05:58,315
+and it also lets you restrict access later.
+
+185
+00:05:58,865 --> 00:05:59,829
+Where to look.
+
+186
+00:05:59,829 --> 00:06:00,518
+The VPC,
+
+187
+00:06:00,518 --> 00:06:01,551
+then Endpoints.
+
+188
+00:06:01,551 --> 00:06:03,136
+Create one for S3,
+
+189
+00:06:03,136 --> 00:06:04,238
+of type gateway,
+
+190
+00:06:04,238 --> 00:06:06,993
+and attach it to the public route table.
+
+191
+00:06:07,543 --> 00:06:09,059
+That was lesson two ten.
+
+192
+00:06:09,059 --> 00:06:11,838
+And this is the check that surprises people,
+
+193
+00:06:11,838 --> 00:06:13,481
+because nothing is broken.
+
+194
+00:06:13,481 --> 00:06:15,628
+The fault is a missed improvement.
+
+195
+00:06:17,178 --> 00:06:21,082
+Back to the emulator, to see the score move. Again, a local demo.
+
+196
+00:06:21,632 --> 00:06:25,536
+After fault one, the check says one of five. One pass, four to go.
+
+197
+00:06:27,286 --> 00:06:32,214
+After faults two, three and four, four of five. Only the private endpoint is left.
+
+198
+00:06:33,964 --> 00:06:35,080
+After fault five,
+
+199
+00:06:35,080 --> 00:06:35,999
+all five pass.
+
+200
+00:06:35,999 --> 00:06:36,854
+Five of five.
+
+201
+00:06:36,854 --> 00:06:37,970
+That is the goal.
+
+202
+00:06:37,970 --> 00:06:40,663
+Now comes the part that makes it mastery.
+
+203
+00:06:43,413 --> 00:06:47,893
+A score is a start. Mastery evidence is something another person can check.
+
+204
+00:06:48,443 --> 00:06:50,796
+So write three short lines for each fault.
+
+205
+00:06:50,796 --> 00:06:51,637
+What was wrong.
+
+206
+00:06:51,637 --> 00:06:52,589
+How you found it.
+
+207
+00:06:52,589 --> 00:06:53,542
+How you fixed it.
+
+208
+00:06:54,092 --> 00:06:58,657
+Keep the final check result, with the line, five of five. That is your results.
+
+209
+00:06:59,207 --> 00:07:01,434
+Keep a note of anything that confused you,
+
+210
+00:07:01,434 --> 00:07:02,653
+and what cleared it up.
+
+211
+00:07:02,653 --> 00:07:04,562
+That is your troubleshooting record.
+
+212
+00:07:05,112 --> 00:07:06,711
+And keep the cleanup proof,
+
+213
+00:07:06,711 --> 00:07:07,718
+which comes next.
+
+214
+00:07:07,718 --> 00:07:08,191
+Results,
+
+215
+00:07:08,191 --> 00:07:09,139
+troubleshooting,
+
+216
+00:07:09,139 --> 00:07:09,850
+and cleanup.
+
+217
+00:07:09,850 --> 00:07:13,581
+Those three together are your Mastery evidence for this domain.
+
+218
+00:07:15,131 --> 00:07:15,931
+Now cleanup.
+
+219
+00:07:15,931 --> 00:07:17,331
+Run the clean script.
+
+220
+00:07:17,331 --> 00:07:19,330
+It deletes in the right order.
+
+221
+00:07:19,330 --> 00:07:20,063
+The bucket,
+
+222
+00:07:20,063 --> 00:07:20,663
+the role,
+
+223
+00:07:20,663 --> 00:07:21,930
+the security group.
+
+224
+00:07:21,930 --> 00:07:24,662
+Then the gateway is detached and deleted,
+
+225
+00:07:24,662 --> 00:07:26,062
+then the route table,
+
+226
+00:07:26,062 --> 00:07:26,795
+the subnet,
+
+227
+00:07:26,795 --> 00:07:27,862
+and last of all,
+
+228
+00:07:27,862 --> 00:07:28,528
+the VPC.
+
+229
+00:07:30,278 --> 00:07:33,042
+Then run the check script with the clean option.
+
+230
+00:07:33,042 --> 00:07:34,367
+It counts what is left.
+
+231
+00:07:34,367 --> 00:07:35,921
+Zero means nothing is left,
+
+232
+00:07:35,921 --> 00:07:37,361
+and nothing can bill you.
+
+233
+00:07:39,111 --> 00:07:40,134
+Make this a habit.
+
+234
+00:07:40,134 --> 00:07:41,781
+Whatever you create in a lab,
+
+235
+00:07:41,781 --> 00:07:42,406
+you delete,
+
+236
+00:07:42,406 --> 00:07:44,338
+and you prove that you deleted it.
+
+237
+00:07:45,888 --> 00:07:51,115
+An honest status report, because you deserve one. This lab is marked unverified.
+
+238
+00:07:51,665 --> 00:07:53,596
+I tested the script logic,
+
+239
+00:07:53,596 --> 00:07:56,269
+from zero to five and back to clean,
+
+240
+00:07:56,269 --> 00:07:57,754
+on a local emulator.
+
+241
+00:07:57,754 --> 00:07:59,463
+An emulator is not AWS,
+
+242
+00:07:59,463 --> 00:08:01,542
+so it cannot count as proof.
+
+243
+00:08:02,092 --> 00:08:05,119
+I also tried to run it for real in CloudShell.
+
+244
+00:08:05,119 --> 00:08:08,211
+That account is still waiting for verification,
+
+245
+00:08:08,211 --> 00:08:10,579
+so CloudShell would not start today.
+
+246
+00:08:10,579 --> 00:08:12,027
+Every fix in this lab,
+
+247
+00:08:12,027 --> 00:08:12,553
+however,
+
+248
+00:08:12,553 --> 00:08:14,527
+was shown in the real console,
+
+249
+00:08:14,527 --> 00:08:16,961
+in lessons two oh nine to two twelve.
+
+250
+00:08:17,511 --> 00:08:18,804
+So here is your part.
+
+251
+00:08:18,804 --> 00:08:20,466
+Run it in your own account.
+
+252
+00:08:20,466 --> 00:08:23,789
+If a check line disagrees with what the console shows,
+
+253
+00:08:23,789 --> 00:08:24,897
+trust the console,
+
+254
+00:08:24,897 --> 00:08:26,621
+and tell us in the comments.
+
+255
+00:08:28,171 --> 00:08:30,176
+Five beginner mistakes in this lab.
+
+256
+00:08:30,726 --> 00:08:34,353
+Changing several things at once, then not knowing which one worked.
+
+257
+00:08:34,903 --> 00:08:36,951
+Fixing the check, instead of the network.
+
+258
+00:08:37,501 --> 00:08:40,829
+Opening a port to the world, just to make the error disappear.
+
+259
+00:08:41,379 --> 00:08:45,347
+Forgetting to fix the region, and looking for resources in the wrong place.
+
+260
+00:08:45,897 --> 00:08:47,284
+Skipping the cleanup check.
+
+261
+00:08:48,834 --> 00:08:49,914
+Domain summary.
+
+262
+00:08:49,914 --> 00:08:52,074
+Cloud Networking and Security.
+
+263
+00:08:52,074 --> 00:08:53,227
+Map the traffic,
+
+264
+00:08:53,227 --> 00:08:54,595
+public and private.
+
+265
+00:08:54,595 --> 00:08:55,963
+Understand subnets,
+
+266
+00:08:55,963 --> 00:08:56,899
+route tables,
+
+267
+00:08:56,899 --> 00:08:58,267
+and security rules.
+
+268
+00:08:58,267 --> 00:09:01,436
+Put ingress behind TLS and load balancing.
+
+269
+00:09:01,436 --> 00:09:03,020
+Use private endpoints.
+
+270
+00:09:03,020 --> 00:09:04,604
+Apply least privilege.
+
+271
+00:09:04,604 --> 00:09:05,756
+Protect secrets.
+
+272
+00:09:05,756 --> 00:09:07,052
+Diagnose in order.
+
+273
+00:09:07,052 --> 00:09:08,781
+And review for exposure.
+
+274
+00:09:09,331 --> 00:09:10,205
+Quick check.
+
+275
+00:09:10,755 --> 00:09:14,446
+Which of the five faults was not a failure, but a missed improvement?
+
+276
+00:09:14,996 --> 00:09:17,385
+What three things make up your Mastery evidence?
+
+277
+00:09:17,935 --> 00:09:20,730
+Why do we run the check after every single change?
+
+278
+00:09:21,280 --> 00:09:25,568
+Objectives covered, all eight of MC28, through the mastery lab.
+
+279
+00:09:26,118 --> 00:09:28,187
+Pause the video, and answer out loud.
+
+280
+00:09:38,737 --> 00:09:39,467
+Next domain,
+
+281
+00:09:39,467 --> 00:09:40,075
+Terraform.
+
+282
+00:09:40,075 --> 00:09:43,055
+You will describe all of this networking as code,
+
+283
+00:09:43,055 --> 00:09:45,244
+and build it again with one command.
+
+284
+00:09:45,794 --> 00:09:49,165
+If this helped, like, share, and subscribe, so you do not miss it.

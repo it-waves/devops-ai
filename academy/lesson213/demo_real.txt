@@ -1,0 +1,52 @@
+### setup
+Region: us-east-1
+created VPC vpc-XXXX, subnet, internet gateway igw-XXXX (attached), route table rtb-XXXX (no internet route)
+created security group sg-XXXX (lab213-web-sg): SSH open to the world
+created bucket lab213-93868055 (Block Public Access is OFF)
+created IAM role lab213-app (policy allows s3:* on *)
+
+Setup done. The network is exposed on purpose. Run: ./check.sh
+### check 0
+Lab 213 check
+  [FAIL] 1 route table rt-lab213-public needs 0.0.0.0/0 to the internet gateway
+  [FAIL] 2 lab213-web-sg must allow 443 and must not allow 22 from 0.0.0.0/0
+  [FAIL] 3 turn on all four Block Public Access settings for the lab213- bucket
+  [FAIL] 4 role lab213-app must allow only s3:GetObject on arn:aws:s3:::BUCKET/*
+  [FAIL] 5 vpc-lab213 needs an S3 gateway endpoint on its route table
+
+RESULT: 0 of 5
+### check 1
+  [PASS] 1 route table sends 0.0.0.0/0 to the internet gateway
+  [FAIL] 2 lab213-web-sg must allow 443 and must not allow 22 from 0.0.0.0/0
+  [FAIL] 3 turn on all four Block Public Access settings for the lab213- bucket
+  [FAIL] 4 role lab213-app must allow only s3:GetObject on arn:aws:s3:::BUCKET/*
+  [FAIL] 5 vpc-lab213 needs an S3 gateway endpoint on its route table
+
+### check 4
+  [PASS] 1 route table sends 0.0.0.0/0 to the internet gateway
+  [PASS] 2 security group: HTTPS open, SSH not open to the world
+  [PASS] 3 bucket has Block Public Access fully on
+  [PASS] 4 role lab213-app: s3:GetObject on its own bucket only
+  [FAIL] 5 vpc-lab213 needs an S3 gateway endpoint on its route table
+
+### check 5
+Lab 213 check
+  [PASS] 1 route table sends 0.0.0.0/0 to the internet gateway
+  [PASS] 2 security group: HTTPS open, SSH not open to the world
+  [PASS] 3 bucket has Block Public Access fully on
+  [PASS] 4 role lab213-app: s3:GetObject on its own bucket only
+  [PASS] 5 S3 gateway endpoint exists in vpc-lab213
+
+RESULT: 5 of 5
+### clean
+deleted bucket lab213-93868055
+deleted IAM role lab213-app
+deleted security group sg-95b304040d114a0f5
+deleted internet gateway igw-bb552f67b22583935
+deleted route table rtb-a073077cb5ba0d668
+deleted subnet subnet-74208a9e47aa9814d
+deleted VPC vpc-9d902804f4c0a4b50
+Now run: ./check.sh --clean
+### clean check
+Lab resources left over: 0
+CLEAN: nothing left.
