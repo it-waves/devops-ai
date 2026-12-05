@@ -1,0 +1,36 @@
+The Ansible mastery lab. Five CloudCart playbooks with five hidden faults: you run a check script that scores 0 of 5, find each cause from the real error message, fix it, and finish with 5 of 5. Then you clean up and keep your mastery evidence.
+
+What you will practise:
+• Fault 1: YAML indentation (conflicting action statements)
+• Fault 2: an undefined variable (a typo in the variable name)
+• Fault 3: a misspelled module name
+• Fault 4: an idempotency problem (shell that adds a line on every run, fixed with lineinfile)
+• Fault 5: a notify that does not match the handler name
+• Scoring with check.sh, cleaning with clean.sh, and the mastery evidence: results, troubleshooting notes, cleanup
+
+LAB INFO: repo devops-ai, account it-waves, branch work, folder academy/lab/lab223 (five playbooks, check.sh, clean.sh, README.md, solutions/). You only need ansible-core and a shell: the playbooks use a local connection, so there are no servers and nothing to pay for.
+
+Chapters:
+0:00 Why the lab matters
+0:17 What to expect
+0:40 Where to find the lab
+1:19 Run the check: 0 of 5
+1:48 Fault 1: YAML indentation
+2:19 Faults 2 and 3: variable and module
+3:02 Faults 4 and 5: idempotent and handler
+4:13 5 of 5 and cleanup
+4:45 Mastery evidence
+5:23 Ansible domain review
+5:59 Summary
+
+DEMO STATUS: VERIFIED. Everything shown ran with real ansible-core 2.22 on the local machine (local connection). The starting score was 0 of 5, and the supplied solutions score 5 of 5. The error messages are real outputs from the faulty files.
+
+Covers the MC30 mastery evidence of the DevOps Engineering Bootcamp (Ansible).
+
+Previous: Ansible Idempotency, Tomcat Deployment and Troubleshooting (Real Demo) (Lesson 222): https://youtu.be/eGZn2kSz6fs
+Next: Secrets and Configuration Management (MC31).
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#Ansible #DevOps #Automation #Troubleshooting #Lab #DevOpsSimplified

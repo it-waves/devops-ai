@@ -1,0 +1,12 @@
+lab223 check
+  FAIL  1 YAML structure
+        goal: p1_yaml.yml runs and writes out/p1.txt
+  FAIL  2 variable name
+        goal: p2_vars.yml writes port=8080 to out/p2.txt
+  FAIL  3 module name
+        goal: p3_module.yml writes env=lab to out/p3.txt
+  FAIL  4 idempotent
+        goal: run p4_idempotent.yml twice: the second run says changed=0 and out/p4.conf has exactly one line
+  FAIL  5 handler runs
+        goal: p5_handler.yml succeeds and the handler writes out/p5.reloaded
+Score: 0 of 5

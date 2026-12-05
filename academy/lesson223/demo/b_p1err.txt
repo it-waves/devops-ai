@@ -1,0 +1,6 @@
+[ERROR]: conflicting action statements: ansible.builtin.copy, content
+Origin: /home/claude/academy/lesson223/proj/p1_yaml.yml:12:7
+10         state: directory
+11
+12     - name: Write the banner
+         ^ column 7

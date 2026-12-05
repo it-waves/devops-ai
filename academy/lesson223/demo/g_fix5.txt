@@ -1,0 +1,7 @@
+lab223 check
+  PASS  1 YAML structure
+  PASS  2 variable name
+  PASS  3 module name
+  PASS  4 idempotent
+  PASS  5 handler runs
+Score: 5 of 5

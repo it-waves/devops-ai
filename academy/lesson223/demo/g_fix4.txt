@@ -1,0 +1,8 @@
+lab223 check
+  PASS  1 YAML structure
+  PASS  2 variable name
+  PASS  3 module name
+  PASS  4 idempotent
+  FAIL  5 handler runs
+        goal: p5_handler.yml succeeds and the handler writes out/p5.reloaded
+Score: 4 of 5

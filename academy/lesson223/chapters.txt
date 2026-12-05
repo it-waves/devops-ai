@@ -1,0 +1,11 @@
+0:00 Why the lab matters
+0:17 What to expect
+0:40 Where to find the lab
+1:19 Run the check: 0 of 5
+1:48 Fault 1: YAML indentation
+2:19 Faults 2 and 3: variable and module
+3:02 Faults 4 and 5: idempotent and handler
+4:13 5 of 5 and cleanup
+4:45 Mastery evidence
+5:23 Ansible domain review
+5:59 Summary

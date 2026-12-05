@@ -1,0 +1,2 @@
+[ERROR]: Task failed: Finalization of task args for 'ansible.builtin.copy' failed: Error while resolving value for 'content': 'app_prt' is undefined
+Error while resolving value for 'content': 'app_prt' is undefined
