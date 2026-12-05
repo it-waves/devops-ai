@@ -1,0 +1,9 @@
+$ ./check.sh
+lab228 check
+  FAIL  1 no hardcoded secret
+  FAIL  2 file permissions
+  FAIL  3 rotation order
+  FAIL  4 certificate lifetime
+  FAIL  5 safe config
+Score: 0 of 5
+exit code: 1

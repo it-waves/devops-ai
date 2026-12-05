@@ -1,0 +1,36 @@
+The Secrets and Configuration mastery lab. Five small CloudCart scripts with five hidden faults: you run a check script that scores 0 of 5, find each cause from real evidence, fix it, and finish with 5 of 5. Then you clean up and keep your mastery evidence.
+
+What you will practise:
+• Fault 1: a hardcoded secret in a start script (found with detect-secrets, fixed by taking it from the environment)
+• Fault 2: a secret file that every user can open (umask 077 and chmod 600)
+• Fault 3: a rotation that removes the old secret before the apps switch (add the new one first)
+• Fault 4: a certificate that expires in 3 days (openssl -checkend, then 90 days)
+• Fault 5: an nginx config with a missing semicolon (nginx -t, and why the error points one line late)
+• Scoring with check.sh, cleaning with clean.sh, and the mastery evidence: results, troubleshooting notes, cleanup
+
+LAB INFO: repo devops-ai, account it-waves, branch work, folder academy/lab/lab228 (five fault files, check.sh, clean.sh, README.md, solutions/). You need a shell, openssl and nginx (nginx only runs a config test, it never starts a server). All values are fake lab values, nothing leaves your machine and nothing costs money.
+
+Chapters:
+0:00 Why the lab matters
+0:18 What to expect
+0:42 Where to find the lab
+1:26 Run the check: 0 of 5
+1:51 Fault 1: a hardcoded secret
+2:28 Faults 2 and 3: permissions and rotation
+3:13 Faults 4 and 5: certificate and config
+4:08 5 of 5 and cleanup
+4:37 Mastery evidence
+5:16 Secrets domain review
+5:59 Summary
+
+DEMO STATUS: VERIFIED. Everything shown ran for real on the lab machine with openssl, nginx -t, detect-secrets and bash. The starting score was 0 of 5, the supplied solutions score 5 of 5, and clean.sh prints CLEAN. The self-signed lab certificate stands in for one signed by a certificate authority.
+
+Covers the MC31 mastery evidence of the DevOps Engineering Bootcamp (Secrets and Configuration Management).
+
+Previous: Certificates, Safe Config Changes and Leaked Password Recovery (Real Demo) (Lesson 227): https://youtu.be/BM0YqBkCzkk
+Next: Kubernetes, starting the next domain (Lesson 229).
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#Secrets #DevSecOps #OpenSSL #DevOps #DevOpsSimplified

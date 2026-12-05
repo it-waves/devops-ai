@@ -1,0 +1,11 @@
+0:00 Why the lab matters
+0:18 What to expect
+0:42 Where to find the lab
+1:26 Run the check: 0 of 5
+1:51 Fault 1: a hardcoded secret
+2:28 Faults 2 and 3: permissions and rotation
+3:13 Faults 4 and 5: certificate and config
+4:08 5 of 5 and cleanup
+4:37 Mastery evidence
+5:16 Secrets domain review
+5:59 Summary

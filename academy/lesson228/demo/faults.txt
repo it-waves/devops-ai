@@ -1,0 +1,21 @@
+--- fault 1
+$ detect-secrets scan --all-files f1_leak.sh
+f1_leak.sh line 4 Secret Keyword
+$ grep -n DB_PASSWORD f1_leak.sh
+4:DB_PASSWORD="lab-hardcoded-pw-4821"
+6:echo "password length: ${#DB_PASSWORD}" >> out/f1.txt
+--- fault 2
+$ ls -l out/db_password.txt
+-rw-r--r-- out/db_password.txt
+--- fault 3
+$ ls out/store
+v2
+--- fault 4
+$ openssl x509 -in out/app.crt -noout -enddate
+notAfter=Dec  8 14:40:16 2026 GMT
+$ openssl x509 -in out/app.crt -noout -checkend 2592000
+Certificate will expire
+--- fault 5
+$ nginx -t -p . -c f5_nginx.conf
+2026/12/05 09:40:16 [emerg] 1499#1499: invalid parameter "server_name" in ./f5_nginx.conf:7
+nginx: configuration file ./f5_nginx.conf test failed

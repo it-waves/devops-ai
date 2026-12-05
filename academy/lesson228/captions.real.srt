@@ -1,0 +1,855 @@
+1
+00:00:00,500 --> 00:00:03,903
+This is the secrets and configuration mastery lab.
+
+2
+00:00:03,903 --> 00:00:05,196
+Five small scripts,
+
+3
+00:00:05,196 --> 00:00:06,490
+five hidden faults,
+
+4
+00:00:06,490 --> 00:00:07,442
+and one score.
+
+5
+00:00:07,442 --> 00:00:08,736
+Zero of five today.
+
+6
+00:00:08,736 --> 00:00:10,505
+Your goal is 5 of 5.
+
+7
+00:00:11,055 --> 00:00:11,868
+No new theory.
+
+8
+00:00:11,868 --> 00:00:16,046
+You use what you learned in lessons 224 to 227,
+
+9
+00:00:16,046 --> 00:00:17,903
+and you prove it with real runs.
+
+10
+00:00:19,453 --> 00:00:20,989
+Lesson 228,
+
+11
+00:00:20,989 --> 00:00:24,573
+the last lesson of the Secrets and Configuration domain,
+
+12
+00:00:24,573 --> 00:00:25,533
+MC31.
+
+13
+00:00:26,083 --> 00:00:26,457
+First,
+
+14
+00:00:26,457 --> 00:00:27,830
+where to find the lab,
+
+15
+00:00:27,830 --> 00:00:28,953
+and what you need.
+
+16
+00:00:28,953 --> 00:00:31,636
+Then we run the check and see 0 of 5.
+
+17
+00:00:31,636 --> 00:00:33,134
+Then we fix every fault,
+
+18
+00:00:33,134 --> 00:00:34,382
+using real evidence.
+
+19
+00:00:34,932 --> 00:00:35,554
+At the end,
+
+20
+00:00:35,554 --> 00:00:36,120
+the score,
+
+21
+00:00:36,120 --> 00:00:36,799
+the cleanup,
+
+22
+00:00:36,799 --> 00:00:38,724
+and the mastery evidence you keep.
+
+23
+00:00:38,724 --> 00:00:41,780
+Pause whenever you want to try a fault yourself first.
+
+24
+00:00:43,330 --> 00:00:44,443
+Where is the lab?
+
+25
+00:00:44,443 --> 00:00:46,471
+It is in the course repository,
+
+26
+00:00:46,471 --> 00:00:47,911
+named devops-ai.
+
+27
+00:00:47,911 --> 00:00:49,809
+The account is it-waves.
+
+28
+00:00:49,809 --> 00:00:51,053
+The branch is work.
+
+29
+00:00:51,603 --> 00:00:53,200
+Open the folder academy,
+
+30
+00:00:53,200 --> 00:00:53,467
+lab,
+
+31
+00:00:53,467 --> 00:00:54,865
+lab228.
+
+32
+00:00:54,865 --> 00:00:56,928
+You will find five small files,
+
+33
+00:00:56,928 --> 00:00:58,193
+one for each fault,
+
+34
+00:00:58,193 --> 00:00:59,192
+a check script,
+
+35
+00:00:59,192 --> 00:01:00,191
+a clean script,
+
+36
+00:01:00,191 --> 00:01:01,322
+and a guide file.
+
+37
+00:01:01,322 --> 00:01:03,519
+The solutions are in a subfolder.
+
+38
+00:01:03,519 --> 00:01:04,851
+Try before you look.
+
+39
+00:01:05,401 --> 00:01:06,559
+What do you need?
+
+40
+00:01:06,559 --> 00:01:07,104
+A shell,
+
+41
+00:01:07,104 --> 00:01:07,854
+OpenSSL,
+
+42
+00:01:07,854 --> 00:01:08,740
+and nginx,
+
+43
+00:01:08,740 --> 00:01:11,057
+only to test a configuration file.
+
+44
+00:01:11,057 --> 00:01:12,761
+It never starts a server.
+
+45
+00:01:12,761 --> 00:01:14,124
+Every value is fake,
+
+46
+00:01:14,124 --> 00:01:16,032
+nothing leaves your machine,
+
+47
+00:01:16,032 --> 00:01:17,667
+and nothing costs money.
+
+48
+00:01:18,217 --> 00:01:20,602
+The check script runs each fix for real,
+
+49
+00:01:20,602 --> 00:01:22,391
+and gives a score out of five.
+
+50
+00:01:22,391 --> 00:01:25,492
+The clean script removes everything the lab created.
+
+51
+00:01:27,042 --> 00:01:30,007
+Copy the folder somewhere empty. Run the check script.
+
+52
+00:01:30,557 --> 00:01:31,235
+Five fail.
+
+53
+00:01:31,235 --> 00:01:31,642
+Score,
+
+54
+00:01:31,642 --> 00:01:32,523
+0 of 5.
+
+55
+00:01:32,523 --> 00:01:34,692
+Notice what the check tells you.
+
+56
+00:01:34,692 --> 00:01:35,505
+Not the fix.
+
+57
+00:01:35,505 --> 00:01:37,335
+Only the goal for each one.
+
+58
+00:01:37,335 --> 00:01:39,368
+Finding the cause is your job.
+
+59
+00:01:41,418 --> 00:01:42,631
+Here is the method.
+
+60
+00:01:42,631 --> 00:01:43,589
+For each fault,
+
+61
+00:01:43,589 --> 00:01:44,930
+run the file by hand,
+
+62
+00:01:44,930 --> 00:01:46,526
+and look at the evidence.
+
+63
+00:01:46,526 --> 00:01:47,420
+Fix one thing.
+
+64
+00:01:47,420 --> 00:01:48,697
+Run the check again.
+
+65
+00:01:48,697 --> 00:01:50,293
+The score goes up by one.
+
+66
+00:01:51,843 --> 00:01:52,469
+Fault one.
+
+67
+00:01:52,469 --> 00:01:54,159
+A start script for the app.
+
+68
+00:01:54,159 --> 00:01:55,974
+Run the secret scanner on it.
+
+69
+00:01:55,974 --> 00:01:57,601
+It finds a secret keyword,
+
+70
+00:01:57,601 --> 00:01:58,414
+on line four.
+
+71
+00:01:58,414 --> 00:01:59,478
+Look at the line.
+
+72
+00:01:59,478 --> 00:02:03,171
+The database password is written right there in the script.
+
+73
+00:02:05,221 --> 00:02:07,827
+This is the lesson from 224.
+
+74
+00:02:07,827 --> 00:02:10,172
+A secret in code is a leaked secret,
+
+75
+00:02:10,172 --> 00:02:11,996
+even if you delete it later.
+
+76
+00:02:11,996 --> 00:02:12,582
+Remember,
+
+77
+00:02:12,582 --> 00:02:13,754
+git keeps history.
+
+78
+00:02:15,804 --> 00:02:16,334
+The fix,
+
+79
+00:02:16,334 --> 00:02:18,190
+from lesson 225.
+
+80
+00:02:18,190 --> 00:02:20,642
+Take the secret from the environment.
+
+81
+00:02:20,642 --> 00:02:21,238
+One line,
+
+82
+00:02:21,238 --> 00:02:23,756
+with a clear message if it is missing.
+
+83
+00:02:23,756 --> 00:02:25,943
+Now the script holds no password.
+
+84
+00:02:25,943 --> 00:02:26,870
+Run the check.
+
+85
+00:02:26,870 --> 00:02:27,666
+1 of 5.
+
+86
+00:02:29,216 --> 00:02:30,008
+Fault two.
+
+87
+00:02:30,008 --> 00:02:32,622
+The script creates a secret file.
+
+88
+00:02:32,622 --> 00:02:33,256
+List it,
+
+89
+00:02:33,256 --> 00:02:34,444
+with ls -l.
+
+90
+00:02:34,444 --> 00:02:35,633
+The mode is rw,
+
+91
+00:02:35,633 --> 00:02:35,791
+r,
+
+92
+00:02:35,791 --> 00:02:35,949
+r.
+
+93
+00:02:35,949 --> 00:02:39,831
+That means every user on the machine can open it.
+
+94
+00:02:39,831 --> 00:02:40,544
+Not safe.
+
+95
+00:02:42,594 --> 00:02:43,131
+The fix.
+
+96
+00:02:43,131 --> 00:02:45,010
+Set the mode to 600,
+
+97
+00:02:45,010 --> 00:02:45,749
+owner only.
+
+98
+00:02:45,749 --> 00:02:47,359
+And set the umask first,
+
+99
+00:02:47,359 --> 00:02:49,306
+so the file is never visible,
+
+100
+00:02:49,306 --> 00:02:50,514
+even for a moment.
+
+101
+00:02:50,514 --> 00:02:51,319
+2 of 5.
+
+102
+00:02:51,869 --> 00:02:53,885
+Fault three is about rotation,
+
+103
+00:02:53,885 --> 00:02:55,699
+from lesson 226.
+
+104
+00:02:55,699 --> 00:02:57,177
+After the script runs,
+
+105
+00:02:57,177 --> 00:02:59,260
+the store has only version 2.
+
+106
+00:02:59,260 --> 00:03:00,872
+The old version is gone.
+
+107
+00:03:00,872 --> 00:03:03,560
+Every app still using it breaks at once.
+
+108
+00:03:05,610 --> 00:03:06,104
+The fix.
+
+109
+00:03:06,104 --> 00:03:07,650
+Add the new secret first,
+
+110
+00:03:07,650 --> 00:03:10,740
+and keep the old one until every app has switched.
+
+111
+00:03:10,740 --> 00:03:11,977
+Both versions exist.
+
+112
+00:03:11,977 --> 00:03:12,842
+3 of 5.
+
+113
+00:03:14,392 --> 00:03:15,126
+Fault four,
+
+114
+00:03:15,126 --> 00:03:17,061
+from lesson 227.
+
+115
+00:03:17,061 --> 00:03:19,130
+The script makes a certificate.
+
+116
+00:03:19,130 --> 00:03:20,398
+Check the end date.
+
+117
+00:03:20,398 --> 00:03:21,799
+Only three days away.
+
+118
+00:03:21,799 --> 00:03:23,201
+And the expiry check,
+
+119
+00:03:23,201 --> 00:03:24,335
+with thirty days,
+
+120
+00:03:24,335 --> 00:03:24,669
+says,
+
+121
+00:03:24,669 --> 00:03:25,470
+will expire.
+
+122
+00:03:25,470 --> 00:03:27,939
+Nobody wants a three day certificate.
+
+123
+00:03:29,989 --> 00:03:33,466
+Change days to ninety. Run the check again. 4 of 5.
+
+124
+00:03:34,016 --> 00:03:34,813
+Fault five.
+
+125
+00:03:34,813 --> 00:03:37,277
+A configuration file for nginx.
+
+126
+00:03:37,277 --> 00:03:38,726
+Test it with -t.
+
+127
+00:03:38,726 --> 00:03:39,378
+It fails,
+
+128
+00:03:39,378 --> 00:03:41,263
+with an invalid parameter,
+
+129
+00:03:41,263 --> 00:03:42,132
+server_name,
+
+130
+00:03:42,132 --> 00:03:43,147
+on line seven.
+
+131
+00:03:45,197 --> 00:03:46,516
+But look at line six.
+
+132
+00:03:46,516 --> 00:03:48,463
+The semicolon is missing there.
+
+133
+00:03:48,463 --> 00:03:50,410
+The error shows the line after,
+
+134
+00:03:50,410 --> 00:03:54,116
+because the parser only notices when the next word arrives.
+
+135
+00:03:54,116 --> 00:03:55,623
+That is a useful lesson.
+
+136
+00:03:55,623 --> 00:03:58,387
+When a configuration error points at a line,
+
+137
+00:03:58,387 --> 00:03:59,831
+look just above it too.
+
+138
+00:04:01,881 --> 00:04:03,017
+Add the semicolon.
+
+139
+00:04:03,017 --> 00:04:04,026
+The test passes.
+
+140
+00:04:04,026 --> 00:04:05,793
+And because we tested first,
+
+141
+00:04:05,793 --> 00:04:06,992
+nothing ever broke.
+
+142
+00:04:06,992 --> 00:04:07,812
+Five of five.
+
+143
+00:04:09,362 --> 00:04:11,231
+Run the check one last time.
+
+144
+00:04:11,231 --> 00:04:11,898
+Five pass.
+
+145
+00:04:11,898 --> 00:04:12,299
+Score,
+
+146
+00:04:12,299 --> 00:04:13,167
+5 of 5.
+
+147
+00:04:13,167 --> 00:04:14,969
+The script exits with zero,
+
+148
+00:04:14,969 --> 00:04:18,173
+which is how a pipeline would know it succeeded.
+
+149
+00:04:20,223 --> 00:04:21,218
+Now the cleanup.
+
+150
+00:04:21,218 --> 00:04:22,525
+Run the clean script.
+
+151
+00:04:22,525 --> 00:04:24,143
+It removes the out folder,
+
+152
+00:04:24,143 --> 00:04:25,823
+and then proves it is gone.
+
+153
+00:04:25,823 --> 00:04:26,943
+The word is clean.
+
+154
+00:04:28,993 --> 00:04:29,822
+Always do it,
+
+155
+00:04:29,822 --> 00:04:30,971
+and always verify.
+
+156
+00:04:30,971 --> 00:04:34,418
+That habit matters most when the resources cost money,
+
+157
+00:04:34,418 --> 00:04:36,907
+or when a leftover file holds a secret.
+
+158
+00:04:38,457 --> 00:04:43,748
+Now the mastery evidence. This is what proves you can do it, independently. Three parts.
+
+159
+00:04:44,298 --> 00:04:44,566
+One,
+
+160
+00:04:44,566 --> 00:04:45,102
+results.
+
+161
+00:04:45,102 --> 00:04:46,778
+Your 5 of 5 output,
+
+162
+00:04:46,778 --> 00:04:47,181
+saved.
+
+163
+00:04:47,181 --> 00:04:49,393
+Not a screenshot of a green mark.
+
+164
+00:04:49,393 --> 00:04:51,807
+The real output of the check script.
+
+165
+00:04:53,857 --> 00:04:54,098
+Two,
+
+166
+00:04:54,098 --> 00:04:55,060
+troubleshooting.
+
+167
+00:04:55,060 --> 00:04:55,841
+A short note,
+
+168
+00:04:55,841 --> 00:04:56,743
+for each fault.
+
+169
+00:04:56,743 --> 00:04:58,247
+What the evidence showed,
+
+170
+00:04:58,247 --> 00:04:59,750
+which line you looked at,
+
+171
+00:04:59,750 --> 00:05:01,013
+and what you changed.
+
+172
+00:05:01,013 --> 00:05:03,719
+If you can explain the cause in one sentence,
+
+173
+00:05:03,719 --> 00:05:04,801
+you understand it.
+
+174
+00:05:06,851 --> 00:05:10,371
+Three, cleanup. The clean output, showing the lab is removed.
+
+175
+00:05:10,921 --> 00:05:15,529
+Keep these three together. They are your proof, and a portfolio piece for interviews.
+
+176
+00:05:17,079 --> 00:05:19,602
+Let us look back at the whole domain.
+
+177
+00:05:19,602 --> 00:05:20,625
+MC31,
+
+178
+00:05:20,625 --> 00:05:23,147
+Secrets and Configuration Management.
+
+179
+00:05:23,147 --> 00:05:24,034
+Five lessons.
+
+180
+00:05:24,584 --> 00:05:26,080
+Lesson 224.
+
+181
+00:05:26,080 --> 00:05:28,682
+Why a secret in code is a leaked secret,
+
+182
+00:05:28,682 --> 00:05:29,984
+and how to find one.
+
+183
+00:05:29,984 --> 00:05:31,480
+Lesson 225.
+
+184
+00:05:31,480 --> 00:05:35,058
+Injecting secrets with environment variables and files,
+
+185
+00:05:35,058 --> 00:05:36,360
+and least privilege.
+
+186
+00:05:36,910 --> 00:05:38,515
+Lesson 226.
+
+187
+00:05:38,515 --> 00:05:39,172
+Rotation,
+
+188
+00:05:39,172 --> 00:05:39,975
+revocation,
+
+189
+00:05:39,975 --> 00:05:40,923
+audit trails,
+
+190
+00:05:40,923 --> 00:05:42,675
+and a real secret store.
+
+191
+00:05:42,675 --> 00:05:44,426
+Lesson 227.
+
+192
+00:05:44,426 --> 00:05:45,375
+Certificates,
+
+193
+00:05:45,375 --> 00:05:47,345
+safe configuration changes,
+
+194
+00:05:47,345 --> 00:05:49,316
+and recovering from a leak.
+
+195
+00:05:49,316 --> 00:05:50,264
+And this lab.
+
+196
+00:05:50,814 --> 00:05:53,087
+You can now keep secrets out of code,
+
+197
+00:05:53,087 --> 00:05:55,605
+give each application only what it needs,
+
+198
+00:05:55,605 --> 00:05:56,772
+change them safely,
+
+199
+00:05:56,772 --> 00:05:58,430
+and recover when one leaks.
+
+200
+00:05:59,980 --> 00:06:00,511
+Summary.
+
+201
+00:06:00,511 --> 00:06:01,707
+Find the evidence.
+
+202
+00:06:01,707 --> 00:06:03,302
+Fix one thing at a time.
+
+203
+00:06:03,302 --> 00:06:06,158
+Add the new secret before removing the old.
+
+204
+00:06:06,158 --> 00:06:07,753
+Test every change first.
+
+205
+00:06:07,753 --> 00:06:09,015
+Keep your evidence.
+
+206
+00:06:09,015 --> 00:06:09,879
+And clean up.
+
+207
+00:06:10,429 --> 00:06:11,303
+Quick check.
+
+208
+00:06:11,853 --> 00:06:15,459
+What does the check script give you at the start, and what should it give at the end?
+
+209
+00:06:16,009 --> 00:06:18,291
+Why must a secret file be owner only?
+
+210
+00:06:18,841 --> 00:06:21,743
+Why add the new secret before removing the old one?
+
+211
+00:06:22,293 --> 00:06:24,853
+MC31 mastery lab complete.
+
+212
+00:06:25,403 --> 00:06:27,472
+Pause the video, and answer out loud.
+
+213
+00:06:38,022 --> 00:06:43,419
+Next domain, MC32. Kubernetes. How teams run containers at scale.
+
+214
+00:06:43,969 --> 00:06:47,340
+If this helped, like, share, and subscribe, so you do not miss it.

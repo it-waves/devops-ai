@@ -1,0 +1,11 @@
+$ ./check.sh
+lab228 check
+  PASS  1 no hardcoded secret
+  PASS  2 file permissions
+  PASS  3 rotation order
+  PASS  4 certificate lifetime
+  PASS  5 safe config
+Score: 5 of 5
+exit code: 0
+$ ./clean.sh
+CLEAN: the out folder is gone
