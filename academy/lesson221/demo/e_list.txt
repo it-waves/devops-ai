@@ -1,0 +1,5 @@
+
+# /home/claude/academy/lesson221/proj/collections/ansible_collections
+Collection       Version
+---------------- -------
+devops.cloudcart 1.0.0  

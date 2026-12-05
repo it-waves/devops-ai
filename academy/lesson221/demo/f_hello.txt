@@ -1,0 +1,4 @@
+node1 | SUCCESS => {
+    "changed": false,
+    "msg": "hello students from devops.cloudcart"
+}

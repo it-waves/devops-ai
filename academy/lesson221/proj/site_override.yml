@@ -1,0 +1,7 @@
+---
+- name: Configure CloudCart with a role
+  hosts: servers
+  roles:
+    - role: cloudcart
+      vars:
+        app_port: 9090

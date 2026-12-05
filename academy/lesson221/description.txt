@@ -1,0 +1,36 @@
+Roles organize and reuse your tasks, collections package and share modules, become runs tasks as root, and Ansible Vault encrypts your secrets. This lesson builds a real role, a real local collection, a real privilege escalation failure and fix, and a vaulted password, all on two managed hosts.
+
+What you will learn:
+• Roles: ansible-galaxy role init, the standard folders, defaults and overriding them
+• Running a role and proving it is safe to repeat
+• Collections: namespace.collection, full module names, requirements.yml
+• Building and installing a collection from a file and calling its module
+• Privilege escalation: become, become_user, become_method, and the "Missing sudo password" failure
+• Ansible Vault: encrypt, view, edit, encrypt_string, vault password files
+• Using vaulted variables in a playbook with no_log
+• Beginner mistakes
+
+Chapters:
+0:00 Why roles, collections and Vault
+0:21 What to expect
+0:43 Roles
+1:41 Running a role
+2:22 Collections
+3:12 A real collection, built and installed
+3:48 Privilege escalation: become
+5:09 Ansible Vault: encrypt
+6:02 Ansible Vault: use it
+7:03 Beginner mistakes
+7:25 Summary
+
+DEMO STATUS: everything shown ran with real ansible-core 2.22 over real SSH on two managed hosts (two Linux accounts on separate SSH servers on one machine, not cloud servers). Ansible Galaxy is not reachable from this workspace, so the community.general install is shown as a requirements.yml example and was NOT run; the collection install demo uses a small collection built locally and installed from its package file. The Vault password and secret are fake lab values.
+
+Covers MC30 objectives 4 and 5 of the DevOps Engineering Bootcamp (Ansible).
+
+Previous: Ansible Playbooks: Variables, Templates and Handlers (Real Demo) (Lesson 220): https://youtu.be/vbG9yfVBiCs
+Next: Ansible idempotency, deploying Tomcat and diagnosing failures (Lesson 222).
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#Ansible #AnsibleVault #AnsibleRoles #DevOps #Automation #Linux #DevOpsSimplified

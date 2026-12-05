@@ -1,0 +1,6 @@
+ansible.builtin.add_host
+ansible.builtin.apt
+ansible.builtin.apt_key
+ansible.builtin.apt_repository
+ansible.builtin.assemble
+ansible.builtin.assert

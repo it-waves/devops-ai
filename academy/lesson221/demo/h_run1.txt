@@ -1,0 +1,23 @@
+
+PLAY [Configure CloudCart with a role] *****************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [node1]
+ok: [node2]
+
+TASK [cloudcart : Create the app folder] ***************************************
+ok: [node2]
+ok: [node1]
+
+TASK [cloudcart : Render the config from a template] ***************************
+changed: [node2]
+changed: [node1]
+
+RUNNING HANDLER [cloudcart : Record reload] ************************************
+changed: [node1]
+changed: [node2]
+
+PLAY RECAP *********************************************************************
+node1                      : ok=4    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+node2                      : ok=4    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

@@ -1,0 +1,16 @@
+---
+- name: Privilege escalation demo
+  hosts: servers
+  tasks:
+    - name: Who am I without become
+      ansible.builtin.command: id -un
+      register: me
+      changed_when: false
+    - name: Who am I with become
+      ansible.builtin.command: id -un
+      become: true
+      register: root_me
+      changed_when: false
+    - name: Show both
+      ansible.builtin.debug:
+        msg: "{{ me.stdout }} -> {{ root_me.stdout }}"

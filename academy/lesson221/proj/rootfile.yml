@@ -1,0 +1,11 @@
+---
+- name: Write a root-owned file
+  hosts: node1
+  become: true
+  tasks:
+    - name: Create a file owned by root
+      ansible.builtin.copy:
+        content: "managed by Ansible\n"
+        dest: /etc/cloudcart.motd
+        owner: root
+        mode: "0644"

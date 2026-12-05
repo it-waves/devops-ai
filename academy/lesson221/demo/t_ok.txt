@@ -1,0 +1,17 @@
+
+PLAY [Use a vaulted variable] **************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [node1]
+
+TASK [Write the app secret file] ***********************************************
+changed: [node1]
+
+TASK [Confirm without printing it] *********************************************
+ok: [node1] => {
+    "msg": "secret deployed, 14 characters"
+}
+
+PLAY RECAP *********************************************************************
+node1                      : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

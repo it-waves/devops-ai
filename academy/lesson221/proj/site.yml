@@ -1,0 +1,5 @@
+---
+- name: Configure CloudCart with a role
+  hosts: servers
+  roles:
+    - cloudcart

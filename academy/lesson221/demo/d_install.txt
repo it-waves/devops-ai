@@ -1,0 +1,3 @@
+Starting collection install process
+Installing 'devops.cloudcart:1.0.0' to '/home/claude/academy/lesson221/proj/collections/ansible_collections/devops/cloudcart'
+devops.cloudcart:1.0.0 was installed successfully

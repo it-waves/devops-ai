@@ -1,0 +1,17 @@
+  cloudcart
+  cloudcart/README.md
+  cloudcart/defaults
+  cloudcart/defaults/main.yml
+  cloudcart/files
+  cloudcart/handlers
+  cloudcart/handlers/main.yml
+  cloudcart/meta
+  cloudcart/meta/main.yml
+  cloudcart/tasks
+  cloudcart/tasks/main.yml
+  cloudcart/templates
+  cloudcart/tests
+  cloudcart/tests/inventory
+  cloudcart/tests/test.yml
+  cloudcart/vars
+  cloudcart/vars/main.yml

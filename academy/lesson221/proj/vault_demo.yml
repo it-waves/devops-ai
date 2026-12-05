@@ -1,0 +1,15 @@
+---
+- name: Use a vaulted variable
+  hosts: node1
+  vars_files:
+    - secrets.yml
+  tasks:
+    - name: Write the app secret file
+      ansible.builtin.copy:
+        content: "DB_PASSWORD={{ db_password }}\n"
+        dest: "/home/node1/cloudcart/db.env"
+        mode: "0600"
+      no_log: true
+    - name: Confirm without printing it
+      ansible.builtin.debug:
+        msg: "secret deployed, {{ db_password | length }} characters"

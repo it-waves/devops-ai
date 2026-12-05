@@ -1,0 +1,27 @@
+
+PLAY [Privilege escalation demo] ***********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [node1]
+ok: [node2]
+
+TASK [Who am I without become] *************************************************
+ok: [node2]
+ok: [node1]
+
+TASK [Who am I with become] ****************************************************
+ok: [node1]
+ok: [node2]
+
+TASK [Show both] ***************************************************************
+ok: [node1] => {
+    "msg": "node1 -> root"
+}
+ok: [node2] => {
+    "msg": "node2 -> root"
+}
+
+PLAY RECAP *********************************************************************
+node1                      : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+node2                      : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

@@ -1,0 +1,11 @@
+0:00 Why roles, collections and Vault
+0:21 What to expect
+0:43 Roles
+1:41 Running a role
+2:22 Collections
+3:12 A real collection, built and installed
+3:48 Privilege escalation: become
+5:09 Ansible Vault: encrypt
+6:02 Ansible Vault: use it
+7:03 Beginner mistakes
+7:25 Summary
