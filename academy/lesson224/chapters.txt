@@ -1,0 +1,11 @@
+0:00 Why deleting is not enough
+0:16 What to expect
+0:43 Four kinds of configuration
+1:28 The stranger test
+1:54 A hardcoded secret
+2:26 Delete it: still in history
+3:00 Where secrets leak
+3:40 Catch it: scanner and gitignore
+4:33 If it leaks: revoke first
+4:56 Beginner mistakes
+5:16 Summary

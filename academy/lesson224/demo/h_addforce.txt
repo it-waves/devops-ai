@@ -1,0 +1,3 @@
+The following paths are ignored by one of your .gitignore files:
+.env
+hint: Use -f if you really want to add them.

@@ -1,0 +1,35 @@
+Delete a password from your code and commit: is it gone? No. This lesson shows the four kinds of configuration (public settings, credentials, tokens, certificates), why hardcoded secrets are dangerous, every path a secret leaks along, and a real demo: commit a fake password, delete it, and still find it in git history, then catch it with a real scanner.
+
+What you will learn:
+• Public configuration vs credentials vs tokens vs certificates (and which part of a certificate is secret)
+• The stranger test: could someone do harm if they saw this value?
+• Hardcoded secrets: why people do it and why it fails
+• Why a delete commit leaves the secret in git history (git log -S)
+• Leak paths: git history, logs, CI output, container images, chat and screenshots
+• Catching secrets with detect-secrets, a .gitignore file, and pre-commit scanning
+• If a secret leaks: revoke first, clean up second
+
+Chapters:
+0:00 Why deleting is not enough
+0:16 What to expect
+0:43 Four kinds of configuration
+1:28 The stranger test
+1:54 A hardcoded secret
+2:26 Delete it: still in history
+3:00 Where secrets leak
+3:40 Catch it: scanner and gitignore
+4:33 If it leaks: revoke first
+4:56 Beginner mistakes
+5:16 Summary
+
+DEMO STATUS: the git commands and the detect-secrets 1.5.0 scan are real, run in a throwaway repository. The password and token shown are fake lab values, not real credentials. Leak paths other than git history (logs, CI output, images) are explained, not demonstrated.
+
+Covers MC31 objectives 1 and 2 of the DevOps Engineering Bootcamp (Secrets and Configuration Management).
+
+Previous: Ansible Mastery Lab: Find and Fix 5 Faults (Real Demo) (Lesson 223): https://youtu.be/AYBounEriyA
+Next: Injecting secrets safely and least privilege (Lesson 225).
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#Secrets #Git #DevSecOps #DevOps #Security #DevOpsSimplified

@@ -1,0 +1,775 @@
+1
+00:00:00,500 --> 00:00:02,651
+Delete a password from your code,
+
+2
+00:00:02,651 --> 00:00:03,303
+commit it,
+
+3
+00:00:03,303 --> 00:00:03,824
+push it.
+
+4
+00:00:03,824 --> 00:00:04,541
+Is it gone?
+
+5
+00:00:04,541 --> 00:00:05,193
+It is not.
+
+6
+00:00:05,193 --> 00:00:06,823
+Anyone can still find it,
+
+7
+00:00:06,823 --> 00:00:07,540
+in seconds.
+
+8
+00:00:08,090 --> 00:00:09,828
+This lesson shows you why,
+
+9
+00:00:09,828 --> 00:00:11,365
+with a real repository,
+
+10
+00:00:11,365 --> 00:00:12,635
+and a real scanner.
+
+11
+00:00:12,635 --> 00:00:13,036
+First,
+
+12
+00:00:13,036 --> 00:00:15,109
+what counts as a secret at all.
+
+13
+00:00:16,659 --> 00:00:18,162
+Lesson 224,
+
+14
+00:00:18,162 --> 00:00:21,887
+the first lesson of the Secrets and Configuration domain,
+
+15
+00:00:21,887 --> 00:00:22,867
+MC31.
+
+16
+00:00:23,417 --> 00:00:23,837
+First,
+
+17
+00:00:23,837 --> 00:00:25,798
+four kinds of configuration.
+
+18
+00:00:25,798 --> 00:00:26,919
+Public settings,
+
+19
+00:00:26,919 --> 00:00:27,759
+credentials,
+
+20
+00:00:27,759 --> 00:00:28,249
+tokens,
+
+21
+00:00:28,249 --> 00:00:29,440
+and certificates.
+
+22
+00:00:29,440 --> 00:00:31,051
+Then hardcoded secrets,
+
+23
+00:00:31,051 --> 00:00:33,572
+and every path a secret leaks along.
+
+24
+00:00:34,122 --> 00:00:35,173
+Then a real demo.
+
+25
+00:00:35,173 --> 00:00:36,780
+We commit a fake password,
+
+26
+00:00:36,780 --> 00:00:37,398
+delete it,
+
+27
+00:00:37,398 --> 00:00:38,511
+and still find it.
+
+28
+00:00:38,511 --> 00:00:40,427
+And we catch it with a scanner.
+
+29
+00:00:40,427 --> 00:00:42,591
+This covers objectives one and two.
+
+30
+00:00:44,141 --> 00:00:48,514
+Four kinds. Learn to tell them apart, because each one is handled differently.
+
+31
+00:00:49,064 --> 00:00:50,503
+Public configuration.
+
+32
+00:00:50,503 --> 00:00:51,120
+The port,
+
+33
+00:00:51,120 --> 00:00:52,079
+the log level,
+
+34
+00:00:52,079 --> 00:00:53,518
+the application name.
+
+35
+00:00:53,518 --> 00:00:54,820
+If someone sees it,
+
+36
+00:00:54,820 --> 00:00:56,190
+nothing bad happens.
+
+37
+00:00:56,190 --> 00:00:57,492
+It can stay in git,
+
+38
+00:00:57,492 --> 00:00:58,451
+in plain text.
+
+39
+00:01:00,501 --> 00:01:01,315
+Credentials.
+
+40
+00:01:01,315 --> 00:01:02,673
+A database password,
+
+41
+00:01:02,673 --> 00:01:04,912
+or a user name and password pair.
+
+42
+00:01:04,912 --> 00:01:06,066
+Whoever holds it,
+
+43
+00:01:06,066 --> 00:01:06,541
+is you,
+
+44
+00:01:06,541 --> 00:01:07,626
+to the database.
+
+45
+00:01:08,176 --> 00:01:08,683
+Tokens.
+
+46
+00:01:08,683 --> 00:01:09,624
+An API token,
+
+47
+00:01:09,624 --> 00:01:11,216
+or a cloud access key.
+
+48
+00:01:11,216 --> 00:01:12,519
+Like a credential,
+
+49
+00:01:12,519 --> 00:01:14,039
+but often short term,
+
+50
+00:01:14,039 --> 00:01:15,559
+and scoped to a task.
+
+51
+00:01:15,559 --> 00:01:16,717
+Still dangerous,
+
+52
+00:01:16,717 --> 00:01:17,947
+until it expires.
+
+53
+00:01:18,497 --> 00:01:19,309
+Certificates.
+
+54
+00:01:19,309 --> 00:01:21,807
+The public certificate is safe to share.
+
+55
+00:01:21,807 --> 00:01:24,180
+The private key beside it is a secret.
+
+56
+00:01:24,180 --> 00:01:26,241
+Never put the private key in git.
+
+57
+00:01:29,291 --> 00:01:31,169
+A simple test for any value.
+
+58
+00:01:31,169 --> 00:01:32,578
+If a stranger saw it,
+
+59
+00:01:32,578 --> 00:01:33,853
+could they do harm?
+
+60
+00:01:33,853 --> 00:01:34,322
+If yes,
+
+61
+00:01:34,322 --> 00:01:35,328
+it is a secret.
+
+62
+00:01:37,378 --> 00:01:39,550
+Public configuration goes in git,
+
+63
+00:01:39,550 --> 00:01:40,471
+with the code.
+
+64
+00:01:40,471 --> 00:01:41,590
+Secrets never do.
+
+65
+00:01:41,590 --> 00:01:43,564
+They are injected at run time,
+
+66
+00:01:43,564 --> 00:01:45,011
+from outside the code.
+
+67
+00:01:45,011 --> 00:01:46,722
+The next lessons show how.
+
+68
+00:01:47,272 --> 00:01:47,746
+A hint.
+
+69
+00:01:47,746 --> 00:01:48,491
+Names help.
+
+70
+00:01:48,491 --> 00:01:49,845
+Words like password,
+
+71
+00:01:49,845 --> 00:01:50,251
+token,
+
+72
+00:01:50,251 --> 00:01:50,522
+key,
+
+73
+00:01:50,522 --> 00:01:51,267
+and secret,
+
+74
+00:01:51,267 --> 00:01:52,553
+in a variable name,
+
+75
+00:01:52,553 --> 00:01:53,907
+mean stop and think.
+
+76
+00:01:55,457 --> 00:01:56,874
+Here is the mistake,
+
+77
+00:01:56,874 --> 00:01:57,936
+in a real file.
+
+78
+00:01:57,936 --> 00:01:59,424
+The CloudCart config.
+
+79
+00:01:59,424 --> 00:01:59,778
+Port,
+
+80
+00:01:59,778 --> 00:02:00,486
+log level,
+
+81
+00:02:00,486 --> 00:02:00,840
+fine.
+
+82
+00:02:00,840 --> 00:02:02,894
+And then a database password,
+
+83
+00:02:02,894 --> 00:02:04,099
+and an API token,
+
+84
+00:02:04,099 --> 00:02:06,294
+written straight into the code.
+
+85
+00:02:06,844 --> 00:02:08,310
+Why do people do this?
+
+86
+00:02:08,310 --> 00:02:08,909
+It works.
+
+87
+00:02:08,909 --> 00:02:09,709
+It is quick.
+
+88
+00:02:09,709 --> 00:02:11,241
+And nobody is watching.
+
+89
+00:02:11,241 --> 00:02:13,906
+This is what we call a hardcoded secret.
+
+90
+00:02:14,456 --> 00:02:16,136
+Now the developer notices,
+
+91
+00:02:16,136 --> 00:02:16,975
+and fixes it.
+
+92
+00:02:16,975 --> 00:02:18,332
+Remove the two lines,
+
+93
+00:02:18,332 --> 00:02:21,369
+take the password from the environment instead,
+
+94
+00:02:21,369 --> 00:02:22,080
+and commit.
+
+95
+00:02:22,080 --> 00:02:23,501
+The file is clean now.
+
+96
+00:02:26,551 --> 00:02:27,290
+Is it fixed?
+
+97
+00:02:27,290 --> 00:02:29,876
+Search the current files for the password.
+
+98
+00:02:29,876 --> 00:02:30,492
+Not found.
+
+99
+00:02:30,492 --> 00:02:31,970
+That feels like success.
+
+100
+00:02:32,520 --> 00:02:33,351
+Now ask git.
+
+101
+00:02:33,351 --> 00:02:33,905
+Git log,
+
+102
+00:02:33,905 --> 00:02:34,390
+-S
+
+103
+00:02:34,390 --> 00:02:35,637
+with the password.
+
+104
+00:02:35,637 --> 00:02:36,745
+And there it is.
+
+105
+00:02:36,745 --> 00:02:37,577
+Two commits.
+
+106
+00:02:37,577 --> 00:02:40,832
+The first one added the password and the token.
+
+107
+00:02:40,832 --> 00:02:42,495
+The second removed them.
+
+108
+00:02:42,495 --> 00:02:44,573
+Both are still in the history.
+
+109
+00:02:46,623 --> 00:02:48,859
+Anyone who can clone the repository,
+
+110
+00:02:48,859 --> 00:02:50,287
+can see the old commit.
+
+111
+00:02:50,287 --> 00:02:54,883
+Deleting a secret from the latest version does not delete it from history.
+
+112
+00:02:54,883 --> 00:02:57,802
+That is the most important fact of this lesson.
+
+113
+00:03:00,852 --> 00:03:03,583
+Git history is one leak path. There are more.
+
+114
+00:03:04,133 --> 00:03:04,448
+Logs.
+
+115
+00:03:04,448 --> 00:03:07,409
+An application prints its settings at start up,
+
+116
+00:03:07,409 --> 00:03:09,678
+and the password is in the log file.
+
+117
+00:03:09,678 --> 00:03:12,325
+Then the log goes to a shared search tool.
+
+118
+00:03:12,875 --> 00:03:13,536
+CI output.
+
+119
+00:03:13,536 --> 00:03:16,378
+A pipeline echoes a variable for debugging,
+
+120
+00:03:16,378 --> 00:03:18,625
+and the token is in the build log,
+
+121
+00:03:18,625 --> 00:03:20,277
+for everyone with access.
+
+122
+00:03:20,827 --> 00:03:21,953
+Container images.
+
+123
+00:03:21,953 --> 00:03:27,248
+A secret copied or baked into a layer is there for everyone who pulls the image.
+
+124
+00:03:27,248 --> 00:03:29,830
+Later layers do not erase earlier ones.
+
+125
+00:03:31,880 --> 00:03:32,607
+And people.
+
+126
+00:03:32,607 --> 00:03:33,401
+Screenshots,
+
+127
+00:03:33,401 --> 00:03:34,326
+chat messages,
+
+128
+00:03:34,326 --> 00:03:34,855
+tickets,
+
+129
+00:03:34,855 --> 00:03:36,244
+and shared documents.
+
+130
+00:03:36,244 --> 00:03:39,219
+Treat anything pasted in a chat as published.
+
+131
+00:03:40,769 --> 00:03:42,186
+So how do we catch it,
+
+132
+00:03:42,186 --> 00:03:43,346
+before it spreads?
+
+133
+00:03:43,346 --> 00:03:44,248
+Use a scanner.
+
+134
+00:03:44,248 --> 00:03:46,051
+This is detect-secrets,
+
+135
+00:03:46,051 --> 00:03:47,597
+a real open source tool.
+
+136
+00:03:47,597 --> 00:03:50,625
+I run it on the first commit of our repository.
+
+137
+00:03:51,175 --> 00:03:52,240
+Three findings.
+
+138
+00:03:52,240 --> 00:03:54,370
+A secret keyword on line four.
+
+139
+00:03:54,370 --> 00:03:55,932
+A high entropy string,
+
+140
+00:03:55,932 --> 00:03:57,353
+and a GitHub token,
+
+141
+00:03:57,353 --> 00:03:58,276
+on line five.
+
+142
+00:03:58,276 --> 00:03:59,980
+It recognised the token,
+
+143
+00:03:59,980 --> 00:04:00,903
+by its shape.
+
+144
+00:04:02,953 --> 00:04:05,868
+The second defence is a .gitignore file.
+
+145
+00:04:05,868 --> 00:04:07,909
+Local files such as .env,
+
+146
+00:04:07,909 --> 00:04:09,148
+and private keys,
+
+147
+00:04:09,148 --> 00:04:10,387
+are listed there.
+
+148
+00:04:10,387 --> 00:04:11,844
+git status is clean,
+
+149
+00:04:11,844 --> 00:04:14,686
+and git check-ignore explains why.
+
+150
+00:04:16,736 --> 00:04:19,584
+And if someone tries to add the file anyway,
+
+151
+00:04:19,584 --> 00:04:20,361
+git refuses,
+
+152
+00:04:20,361 --> 00:04:23,079
+and says use -f if you really want to.
+
+153
+00:04:23,079 --> 00:04:24,374
+A useful speed bump.
+
+154
+00:04:24,924 --> 00:04:28,133
+The best place for a scanner is a pre commit hook,
+
+155
+00:04:28,133 --> 00:04:28,775
+and in CI.
+
+156
+00:04:28,775 --> 00:04:31,663
+Then a secret is stopped before it is pushed,
+
+157
+00:04:31,663 --> 00:04:32,305
+not after.
+
+158
+00:04:33,855 --> 00:04:36,863
+And what if a secret does reach the repository?
+
+159
+00:04:36,863 --> 00:04:37,439
+Rule one.
+
+160
+00:04:37,439 --> 00:04:38,719
+Assume it is stolen.
+
+161
+00:04:38,719 --> 00:04:41,215
+Removing it from history is not enough,
+
+162
+00:04:41,215 --> 00:04:43,775
+because someone may already have a copy.
+
+163
+00:04:45,825 --> 00:04:47,432
+The fix is to revoke it,
+
+164
+00:04:47,432 --> 00:04:48,771
+and issue a new one.
+
+165
+00:04:48,771 --> 00:04:51,718
+We practise that in lesson 227.
+
+166
+00:04:51,718 --> 00:04:52,253
+For now,
+
+167
+00:04:52,253 --> 00:04:53,526
+remember the order.
+
+168
+00:04:53,526 --> 00:04:54,396
+Revoke first,
+
+169
+00:04:54,396 --> 00:04:55,468
+clean up second.
+
+170
+00:04:57,018 --> 00:04:58,447
+Five beginner mistakes.
+
+171
+00:04:58,997 --> 00:05:01,792
+Hardcoding a password because it is only a test.
+
+172
+00:05:02,342 --> 00:05:05,009
+Thinking that a delete commit removes the secret.
+
+173
+00:05:05,559 --> 00:05:08,631
+Printing settings or tokens in logs and build output.
+
+174
+00:05:09,181 --> 00:05:12,125
+Committing private keys and .env files.
+
+175
+00:05:12,675 --> 00:05:15,448
+Cleaning the history, but never revoking the secret.
+
+176
+00:05:16,998 --> 00:05:17,560
+Summary.
+
+177
+00:05:17,560 --> 00:05:19,526
+Four kinds of configuration.
+
+178
+00:05:19,526 --> 00:05:21,282
+Secrets stay out of code.
+
+179
+00:05:21,282 --> 00:05:23,038
+History keeps everything.
+
+180
+00:05:23,038 --> 00:05:23,811
+Scan early,
+
+181
+00:05:23,811 --> 00:05:25,145
+ignore local files,
+
+182
+00:05:25,145 --> 00:05:26,690
+and if a secret leaks,
+
+183
+00:05:26,690 --> 00:05:27,814
+revoke it first.
+
+184
+00:05:28,364 --> 00:05:29,239
+Quick check.
+
+185
+00:05:29,789 --> 00:05:31,965
+Which part of a certificate is a secret?
+
+186
+00:05:32,515 --> 00:05:35,096
+Does a delete commit remove a password from git?
+
+187
+00:05:35,646 --> 00:05:38,654
+Name two places, other than git, where secrets leak.
+
+188
+00:05:39,204 --> 00:05:42,105
+Objectives one and two of MC31 covered.
+
+189
+00:05:42,655 --> 00:05:44,725
+Pause the video, and answer out loud.
+
+190
+00:05:55,275 --> 00:05:55,605
+Next,
+
+191
+00:05:55,605 --> 00:05:57,125
+lesson 225.
+
+192
+00:05:57,125 --> 00:05:58,778
+Injecting secrets safely,
+
+193
+00:05:58,778 --> 00:06:02,016
+and giving each machine only the access it needs.
+
+194
+00:06:02,566 --> 00:06:05,937
+If this helped, like, share, and subscribe, so you do not miss it.

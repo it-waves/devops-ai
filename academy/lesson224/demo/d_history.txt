@@ -1,0 +1,7 @@
+c1e9b5f Remove secrets from config
+-DB_PASSWORD = "Sup3rS3cret-Pa55w0rd!"
+-API_TOKEN = "ghp_FAKE1234567890abcdefghijklmnopqrstuv"
++DB_PASSWORD = os.environ["DB_PASSWORD"]
+f94b4f2 Add config
++DB_PASSWORD = "Sup3rS3cret-Pa55w0rd!"
++API_TOKEN = "ghp_FAKE1234567890abcdefghijklmnopqrstuv"
