@@ -1,0 +1,25 @@
+### init
+Initializing modules...
+- dev in modules/shop
+- prod in modules/shop
+Terraform has been successfully initialized!
+### plan
+  # module.dev.local_file.welcome will be created
+  # module.dev.random_pet.suffix will be created
+  # module.prod.local_file.welcome will be created
+  # module.prod.random_pet.suffix will be created
+Plan: 4 to add, 0 to change, 0 to destroy.
+### apply
+  + dev_file  = (known after apply)
+  + prod_file = (known after apply)
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+dev_file = "./cloudcart-dev-model-herring.txt"
+prod_file = "./cloudcart-prod-strong-hound.txt"
+### state list
+module.dev.local_file.welcome
+module.dev.random_pet.suffix
+module.prod.local_file.welcome
+module.prod.random_pet.suffix
+### output
+dev_file = "./cloudcart-dev-model-herring.txt"
+prod_file = "./cloudcart-prod-strong-hound.txt"

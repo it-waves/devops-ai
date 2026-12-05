@@ -1,0 +1,37 @@
+Copy and paste does not scale, and a state file on a laptop does not work for a team. This lesson fixes both: you write a Terraform module and call it for two environments, then move the state into a real S3 bucket on AWS and watch a real state lock stop a second run.
+
+What you will learn:
+• What a module is, and its inputs and outputs
+• Calling one module twice: dev and prod from the same code
+• Module sources and why you pin a version
+• Why a team needs remote state
+• The S3 backend with use_lockfile, run on real AWS
+• Versioning on the state bucket, shown in the AWS console
+• State locking: the error a second run gets, and why you never force-unlock
+• Beginner mistakes with modules, state buckets and locks
+
+Chapters:
+0:00 Why modules and remote state
+0:24 What to expect
+0:53 What a module is
+1:19 Writing and calling a module
+1:57 Real demo: two environments
+2:32 Module sources and versions
+3:00 Why remote state
+3:27 S3 backend, real AWS
+4:14 The bucket in the console
+4:46 State locking, real demo
+5:35 Beginner mistakes
+5:54 Summary
+
+DEMO STATUS: the module demo is real Terraform v1.17 with the local and random providers. The S3 backend and the state lock were run on real AWS (a lab bucket created with Terraform, with versioning, and deleted afterward). Account details are hidden in every frame.
+
+Covers MC29 objectives 4 and 5 of the DevOps Engineering Bootcamp (Terraform).
+
+Previous: Terraform Workflow: init, plan, apply, destroy and the State File Explained (Lesson 215): https://youtu.be/mooje5CEfag
+Next: Terraform environments, drift, import and CI checks (Lesson 217).
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#Terraform #TerraformModules #TerraformRemoteState #AWS #DevOps #DevOpsSimplified

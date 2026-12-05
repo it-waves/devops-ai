@@ -1,0 +1,17 @@
+### second plan while locked
+Error: Error acquiring the state lock
+Error message: resource temporarily unavailable
+Lock Info:
+  ID:        8b99e4a5-165d-53a5-eb31-cc24ee364a5d
+  Path:      terraform.tfstate
+  Operation: OperationTypeApply
+  Who:       root@vm
+  Version:   1.17.3
+  Created:   2026-12-05 01:21:21.419111542 +0000 UTC
+  Info:      
+Terraform acquires a state lock to protect the state from being written
+by multiple users at the same time. Please resolve the issue above and try
+again. For most commands, you can disable locking with the "-lock=false"
+flag, but this is not recommended.
+### lock info exists
+.terraform.tfstate.lock.info

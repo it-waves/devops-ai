@@ -1,0 +1,14 @@
+Initializing the backend...
+Successfully configured the backend "s3"! Terraform will automatically
+  # random_pet.suffix will be created
+  + resource "random_pet" "suffix" {
+Changes to Outputs:
+  + pet = (known after apply)
+random_pet.suffix: Creating...
+random_pet.suffix: Creation complete after 0s [id=striking-stinkbug]
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+Outputs:
+pet = "striking-stinkbug"
+demo_s3_real.txt
+main.tf
+2026-12-04 20:53:28        774 terraform.tfstate

@@ -1,0 +1,739 @@
+1
+00:00:00,500 --> 00:00:03,181
+Your Terraform file starts at thirty lines.
+
+2
+00:00:03,181 --> 00:00:04,740
+Then it is three hundred.
+
+3
+00:00:04,740 --> 00:00:07,048
+Then you need the same network again,
+
+4
+00:00:07,048 --> 00:00:07,796
+for testing,
+
+5
+00:00:07,796 --> 00:00:09,417
+and you copy and paste it.
+
+6
+00:00:09,967 --> 00:00:14,853
+Then two people run apply at the same time, and one of them overwrites the other's work.
+
+7
+00:00:15,403 --> 00:00:16,827
+Two tools solve this.
+
+8
+00:00:16,827 --> 00:00:17,369
+Modules,
+
+9
+00:00:17,369 --> 00:00:18,318
+to reuse code.
+
+10
+00:00:18,318 --> 00:00:20,353
+And remote state with locking,
+
+11
+00:00:20,353 --> 00:00:21,641
+to share it safely.
+
+12
+00:00:21,641 --> 00:00:22,997
+That is this lesson.
+
+13
+00:00:24,547 --> 00:00:28,131
+Lesson two sixteen, the third lesson of the Terraform domain.
+
+14
+00:00:28,681 --> 00:00:29,079
+First,
+
+15
+00:00:29,079 --> 00:00:29,609
+modules.
+
+16
+00:00:29,609 --> 00:00:30,405
+What one is,
+
+17
+00:00:30,405 --> 00:00:31,466
+how you call it,
+
+18
+00:00:31,466 --> 00:00:34,517
+and how you pass values in and get values out.
+
+19
+00:00:34,517 --> 00:00:35,644
+With a real demo,
+
+20
+00:00:35,644 --> 00:00:37,833
+two environments from one module.
+
+21
+00:00:38,383 --> 00:00:43,695
+Then remote state. Why a team needs it, and what locking does, with a real lock in action.
+
+22
+00:00:44,245 --> 00:00:45,946
+Everything here is real.
+
+23
+00:00:45,946 --> 00:00:48,922
+Terraform runs against a real AWS account,
+
+24
+00:00:48,922 --> 00:00:52,608
+and the remote state lives in a real S3 bucket.
+
+25
+00:00:54,158 --> 00:00:59,321
+A module is just a folder of Terraform files that you call from another folder.
+
+26
+00:00:59,321 --> 00:01:00,106
+That is all.
+
+27
+00:01:00,106 --> 00:01:02,916
+Every Terraform folder is already a module,
+
+28
+00:01:02,916 --> 00:01:04,419
+called the root module.
+
+29
+00:01:04,969 --> 00:01:05,645
+Why bother?
+
+30
+00:01:05,645 --> 00:01:08,100
+Because copy and paste spreads mistakes.
+
+31
+00:01:08,100 --> 00:01:09,450
+Fix a bug in one copy,
+
+32
+00:01:09,450 --> 00:01:11,476
+and the other five still have it.
+
+33
+00:01:12,026 --> 00:01:13,599
+A module is written once,
+
+34
+00:01:13,599 --> 00:01:14,354
+tested once,
+
+35
+00:01:14,354 --> 00:01:15,613
+and used many times.
+
+36
+00:01:15,613 --> 00:01:18,255
+Like a function in a programming language.
+
+37
+00:01:19,805 --> 00:01:21,540
+Here is our small module.
+
+38
+00:01:21,540 --> 00:01:23,692
+It lives in modules/shop.
+
+39
+00:01:23,692 --> 00:01:24,177
+Inside,
+
+40
+00:01:24,177 --> 00:01:26,121
+a variable called shop_name,
+
+41
+00:01:26,121 --> 00:01:27,023
+a random pet,
+
+42
+00:01:27,023 --> 00:01:27,925
+a local file,
+
+43
+00:01:27,925 --> 00:01:30,216
+and an output with the file name.
+
+44
+00:01:30,766 --> 00:01:32,439
+The variable is the input.
+
+45
+00:01:32,439 --> 00:01:34,049
+The output is the result.
+
+46
+00:01:34,049 --> 00:01:36,173
+Everything else is hidden inside.
+
+47
+00:01:36,173 --> 00:01:38,104
+That is the module's contract.
+
+48
+00:01:38,654 --> 00:01:40,991
+Now the root file calls it twice.
+
+49
+00:01:40,991 --> 00:01:42,054
+A module block,
+
+50
+00:01:42,054 --> 00:01:42,549
+a name,
+
+51
+00:01:42,549 --> 00:01:45,028
+a source that points to the folder,
+
+52
+00:01:45,028 --> 00:01:46,090
+and the inputs.
+
+53
+00:01:46,090 --> 00:01:48,781
+Dev uses the shop_name cloudcart-dev.
+
+54
+00:01:48,781 --> 00:01:50,622
+Prod uses cloudcart-prod.
+
+55
+00:01:52,672 --> 00:01:56,000
+Same code, two environments. Only the inputs differ.
+
+56
+00:01:57,550 --> 00:01:58,517
+Let us run it.
+
+57
+00:01:58,517 --> 00:02:00,174
+Terraform init now says,
+
+58
+00:02:00,174 --> 00:02:01,624
+initializing modules,
+
+59
+00:02:01,624 --> 00:02:03,074
+and lists both calls,
+
+60
+00:02:03,074 --> 00:02:03,971
+dev and prod.
+
+61
+00:02:04,521 --> 00:02:06,380
+Plan shows four resources,
+
+62
+00:02:06,380 --> 00:02:07,452
+two per module.
+
+63
+00:02:07,452 --> 00:02:08,524
+Read the names.
+
+64
+00:02:08,524 --> 00:02:11,526
+Module dot dev dot local file dot welcome.
+
+65
+00:02:11,526 --> 00:02:14,313
+The module name is part of the address.
+
+66
+00:02:16,363 --> 00:02:16,751
+Apply,
+
+67
+00:02:16,751 --> 00:02:17,462
+four added.
+
+68
+00:02:17,462 --> 00:02:20,434
+Terraform state list shows the same addresses,
+
+69
+00:02:20,434 --> 00:02:23,147
+so you can tell dev from prod at a glance.
+
+70
+00:02:25,197 --> 00:02:28,126
+And the root outputs read the module outputs.
+
+71
+00:02:28,126 --> 00:02:28,712
+Dev file,
+
+72
+00:02:28,712 --> 00:02:29,623
+and prod file,
+
+73
+00:02:29,623 --> 00:02:31,576
+each with its own random name.
+
+74
+00:02:33,126 --> 00:02:35,164
+Where can a module come from?
+
+75
+00:02:35,164 --> 00:02:36,218
+A local folder,
+
+76
+00:02:36,218 --> 00:02:36,921
+as we did.
+
+77
+00:02:36,921 --> 00:02:38,116
+A Git repository.
+
+78
+00:02:38,116 --> 00:02:40,435
+Or the public Terraform Registry,
+
+79
+00:02:40,435 --> 00:02:43,387
+which has thousands of ready made modules.
+
+80
+00:02:45,437 --> 00:02:45,954
+At work,
+
+81
+00:02:45,954 --> 00:02:48,730
+teams keep a small set of approved modules,
+
+82
+00:02:48,730 --> 00:02:49,570
+for networks,
+
+83
+00:02:49,570 --> 00:02:51,055
+clusters and databases,
+
+84
+00:02:51,055 --> 00:02:52,669
+and everyone calls those.
+
+85
+00:02:53,219 --> 00:02:55,107
+When you use a registry module,
+
+86
+00:02:55,107 --> 00:02:56,081
+pin its version.
+
+87
+00:02:56,081 --> 00:02:59,065
+Otherwise tomorrow's update can change your plan.
+
+88
+00:03:00,615 --> 00:03:02,106
+Now the second problem.
+
+89
+00:03:02,106 --> 00:03:02,818
+By default,
+
+90
+00:03:02,818 --> 00:03:05,216
+state is a file on your own computer.
+
+91
+00:03:05,216 --> 00:03:06,901
+That works for one person,
+
+92
+00:03:06,901 --> 00:03:07,484
+learning.
+
+93
+00:03:08,034 --> 00:03:08,652
+In a team,
+
+94
+00:03:08,652 --> 00:03:09,270
+it breaks.
+
+95
+00:03:09,270 --> 00:03:11,495
+Your teammate cannot see your state.
+
+96
+00:03:11,495 --> 00:03:13,163
+The pipeline cannot see it.
+
+97
+00:03:13,163 --> 00:03:14,646
+And if your laptop dies,
+
+98
+00:03:14,646 --> 00:03:16,994
+Terraform forgets everything it built.
+
+99
+00:03:19,044 --> 00:03:21,017
+The fix is a remote backend.
+
+100
+00:03:21,017 --> 00:03:23,131
+The state is stored in shared,
+
+101
+00:03:23,131 --> 00:03:24,399
+protected storage.
+
+102
+00:03:24,399 --> 00:03:24,892
+On AWS,
+
+103
+00:03:24,892 --> 00:03:26,724
+that is an S3 bucket.
+
+104
+00:03:28,274 --> 00:03:29,855
+This is the backend block.
+
+105
+00:03:29,855 --> 00:03:30,828
+The bucket name,
+
+106
+00:03:30,828 --> 00:03:31,315
+the key,
+
+107
+00:03:31,315 --> 00:03:34,599
+which is the path of the state file inside the bucket,
+
+108
+00:03:34,599 --> 00:03:35,511
+and the region.
+
+109
+00:03:35,511 --> 00:03:37,335
+Plus the setting use_lockfile,
+
+110
+00:03:37,335 --> 00:03:37,639
+true.
+
+111
+00:03:38,189 --> 00:03:38,907
+Init says,
+
+112
+00:03:38,907 --> 00:03:42,063
+successfully configured the backend S3.
+
+113
+00:03:42,063 --> 00:03:43,283
+This is real AWS.
+
+114
+00:03:43,283 --> 00:03:46,009
+The bucket was created with Terraform,
+
+115
+00:03:46,009 --> 00:03:47,875
+with versioning turned on.
+
+116
+00:03:48,425 --> 00:03:49,200
+After apply,
+
+117
+00:03:49,200 --> 00:03:51,590
+there is no state file in the folder.
+
+118
+00:03:51,590 --> 00:03:52,882
+It is in the bucket,
+
+119
+00:03:52,882 --> 00:03:56,435
+at cloudcart/prod/terraform.tfstate.
+
+120
+00:03:56,435 --> 00:03:59,987
+Everyone who points at this bucket sees the same state.
+
+121
+00:04:02,037 --> 00:04:02,837
+On real AWS,
+
+122
+00:04:02,837 --> 00:04:04,769
+you create this bucket first,
+
+123
+00:04:04,769 --> 00:04:06,035
+turn on versioning,
+
+124
+00:04:06,035 --> 00:04:08,301
+so you can recover an older state,
+
+125
+00:04:08,301 --> 00:04:09,567
+turn on encryption,
+
+126
+00:04:09,567 --> 00:04:10,900
+block public access,
+
+127
+00:04:10,900 --> 00:04:13,365
+and allow only your team to reach it.
+
+128
+00:04:14,915 --> 00:04:17,866
+Now the same bucket in the AWS console.
+
+129
+00:04:17,866 --> 00:04:20,061
+Inside cloudcart/prod,
+
+130
+00:04:20,061 --> 00:04:21,575
+there is one object,
+
+131
+00:04:21,575 --> 00:04:23,391
+terraform.tfstate.
+
+132
+00:04:23,391 --> 00:04:25,283
+That is the shared state.
+
+133
+00:04:27,333 --> 00:04:28,719
+Turn on show versions.
+
+134
+00:04:28,719 --> 00:04:30,294
+Because versioning is on,
+
+135
+00:04:30,294 --> 00:04:31,932
+every state write is kept,
+
+136
+00:04:31,932 --> 00:04:34,074
+so you can recover an older state.
+
+137
+00:04:36,124 --> 00:04:37,591
+And this small file,
+
+138
+00:04:37,591 --> 00:04:40,304
+terraform.tfstate.tflock,
+
+139
+00:04:40,304 --> 00:04:41,698
+is the lock itself.
+
+140
+00:04:41,698 --> 00:04:44,338
+It exists only while a run holds it.
+
+141
+00:04:47,088 --> 00:04:50,395
+Remote state solves sharing. Locking solves the collision.
+
+142
+00:04:50,945 --> 00:04:52,293
+While one apply runs,
+
+143
+00:04:52,293 --> 00:04:54,603
+Terraform takes a lock on the state.
+
+144
+00:04:54,603 --> 00:04:55,951
+I start a slow apply,
+
+145
+00:04:55,951 --> 00:04:57,556
+and in a second terminal,
+
+146
+00:04:57,556 --> 00:04:58,262
+I run plan.
+
+147
+00:04:58,812 --> 00:05:00,890
+Error acquiring the state lock.
+
+148
+00:05:00,890 --> 00:05:02,499
+A second run is refused,
+
+149
+00:05:02,499 --> 00:05:04,845
+and it tells us who holds the lock,
+
+150
+00:05:04,845 --> 00:05:05,917
+which operation,
+
+151
+00:05:05,917 --> 00:05:06,923
+and since when.
+
+152
+00:05:06,923 --> 00:05:08,464
+This is real Terraform,
+
+153
+00:05:08,464 --> 00:05:10,140
+with the S3 backend.
+
+154
+00:05:12,190 --> 00:05:13,667
+That is the protection.
+
+155
+00:05:13,667 --> 00:05:15,208
+The second person waits,
+
+156
+00:05:15,208 --> 00:05:15,915
+or retries,
+
+157
+00:05:15,915 --> 00:05:17,970
+instead of corrupting the state.
+
+158
+00:05:17,970 --> 00:05:19,575
+With the S3 backend,
+
+159
+00:05:19,575 --> 00:05:22,337
+the lock is a small file next to the state,
+
+160
+00:05:22,337 --> 00:05:24,649
+created by the use_lockfile setting.
+
+161
+00:05:26,699 --> 00:05:29,010
+Never use the force unlock command,
+
+162
+00:05:29,010 --> 00:05:30,727
+or dash lock equals false,
+
+163
+00:05:30,727 --> 00:05:33,567
+unless you are sure that nobody is running.
+
+164
+00:05:33,567 --> 00:05:34,293
+Wait first.
+
+165
+00:05:35,843 --> 00:05:37,272
+Five beginner mistakes.
+
+166
+00:05:37,822 --> 00:05:40,596
+Copy and pasting instead of making a module.
+
+167
+00:05:41,146 --> 00:05:43,748
+Modules that do too much, with fifty inputs.
+
+168
+00:05:44,298 --> 00:05:46,282
+Using an unpinned module version.
+
+169
+00:05:46,832 --> 00:05:50,182
+A state bucket with no versioning, or open to the public.
+
+170
+00:05:50,732 --> 00:05:53,526
+Forcing the lock open while someone is still applying.
+
+171
+00:05:55,076 --> 00:05:55,612
+Summary.
+
+172
+00:05:55,612 --> 00:05:57,623
+A module is a folder you call,
+
+173
+00:05:57,623 --> 00:05:59,232
+with inputs and outputs.
+
+174
+00:05:59,232 --> 00:06:00,640
+Use it to reuse code,
+
+175
+00:06:00,640 --> 00:06:01,980
+and pin its version.
+
+176
+00:06:01,980 --> 00:06:05,533
+Remote state gives a team one shared source of truth.
+
+177
+00:06:05,533 --> 00:06:08,281
+Locking stops two applies from colliding.
+
+178
+00:06:08,831 --> 00:06:09,706
+Quick check.
+
+179
+00:06:10,256 --> 00:06:12,539
+What are the inputs and outputs of a module?
+
+180
+00:06:13,089 --> 00:06:16,054
+Why can a team not use a state file on a laptop?
+
+181
+00:06:16,604 --> 00:06:18,204
+What does a state lock prevent?
+
+182
+00:06:18,754 --> 00:06:21,975
+Objectives four and five of MC29 covered.
+
+183
+00:06:22,525 --> 00:06:24,595
+Pause the video, and answer out loud.
+
+184
+00:06:35,145 --> 00:06:40,286
+Next, environments, sensitive values, drift and import, and checks in a pipeline.
+
+185
+00:06:40,836 --> 00:06:44,207
+If this helped, like, share, and subscribe, so you do not miss it.

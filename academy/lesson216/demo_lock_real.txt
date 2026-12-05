@@ -1,0 +1,14 @@
+Error: Error acquiring the state lock
+Error message: operation error S3: PutObject, https response error
+StatusCode: 412, RequestID: 92FQVF4FKC7NPDFW, HostID:
+2WwdajRdGbmb1WaTgEw/vAvR989CYfbd/9HufA65ZLymHtuN1HPHn7G8YdFd1yKJ3kEeTXc6QzU=,
+api error PreconditionFailed: At least one of the pre-conditions you
+specified did not hold
+Lock Info:
+  ID:        8ec01b22-0054-cad0-d8a4-b639179360a3
+  Path:      lab216-tfstate-xxxxxxxx/cloudcart/prod/terraform.tfstate
+  Operation: OperationTypeApply
+  Who:       root@vm
+  Version:   1.17.3
+  Created:   2026-12-05 01:53:33.679232351 +0000 UTC
+  Info:      
