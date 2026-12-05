@@ -1,0 +1,22 @@
+11c11
+< type    = string
+---
+>   type    = string
+16,17c16,17
+<   type    = string
+<   default = "changeme"
+---
+>   type      = string
+>   sensitive = true
+23,24c23,24
+<   bucket = "lab218-cloudcart-${var.env_name}-${random_id.suffix.hex}"
+<   tags   = { Environment = var.env, App = "cloudcart" }
+---
+>   bucket = "lab218-cloudcart-${var.env}-${random_id.suffix.hex}"
+>   tags   = { Environment = var.env, App = "cloudcart", Owner = "platform" }
+27a28,32
+> 
+> resource "aws_s3_bucket_versioning" "assets" {
+>   bucket = aws_s3_bucket.assets.id
+>   versioning_configuration { status = "Enabled" }
+> }

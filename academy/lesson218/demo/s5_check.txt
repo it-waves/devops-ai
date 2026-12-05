@@ -1,0 +1,8 @@
+lab218 check
+  PASS  1 formatting
+  PASS  2 validate
+  PASS  3 bucket versioning
+  PASS  4 owner tag
+  FAIL  5 secret handled
+        goal: db_password is sensitive and has no default value
+Score: 4 of 5

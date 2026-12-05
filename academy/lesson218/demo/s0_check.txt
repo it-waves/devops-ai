@@ -1,0 +1,12 @@
+lab218 check
+  FAIL  1 formatting
+        goal: terraform fmt -check passes
+  FAIL  2 validate
+        goal: terraform validate passes
+  FAIL  3 bucket versioning
+        goal: the CloudCart bucket keeps old versions of its objects
+  FAIL  4 owner tag
+        goal: the bucket has an Owner tag, so the cost can be charged to someone
+  FAIL  5 secret handled
+        goal: db_password is sensitive and has no default value
+Score: 0 of 5

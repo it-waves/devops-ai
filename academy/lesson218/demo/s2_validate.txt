@@ -1,0 +1,5 @@
+Error: Reference to undeclared input variable
+  on main.tf line 23, in resource "aws_s3_bucket" "assets":
+  23:   bucket = "lab218-cloudcart-${var.env_name}-${random_id.suffix.hex}"
+An input variable with the name "env_name" has not been declared. This
+variable can be declared with a variable "env_name" {} block.

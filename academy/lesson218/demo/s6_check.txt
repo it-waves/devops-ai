@@ -1,0 +1,7 @@
+lab218 check
+  PASS  1 formatting
+  PASS  2 validate
+  PASS  3 bucket versioning
+  PASS  4 owner tag
+  PASS  5 secret handled
+Score: 5 of 5

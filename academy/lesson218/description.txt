@@ -1,0 +1,41 @@
+This is the mastery lab for the Terraform domain. You get a broken Cloud Cart configuration with five faults, fix them one at a time with a score from 0 to 5, create the bucket on real AWS, check it in the console, and then destroy it and prove it is gone.
+
+What you will do:
+• Find the lab: github.com/it-waves/devops-ai, branch work, academy/lab/lab218
+• Fault 1: formatting, found with terraform fmt -check, fixed with terraform fmt
+• Fault 2: a reference to an undeclared variable, found with terraform validate
+• Fault 3: missing versioning, the separate aws_s3_bucket_versioning resource
+• Fault 4: a missing Owner tag, changed in place
+• Fault 5: a secret with a default value, made sensitive and passed with TF_VAR_db_password
+• Keep your Mastery evidence: results, troubleshooting notes and cleanup proof
+• Destroy everything and let AWS confirm the bucket is gone
+
+Chapters:
+0:00 The Terraform mastery lab
+0:30 What to expect
+0:58 The five faults
+1:45 Where to find the lab
+2:38 Run it: init and score
+3:05 Fix 1: formatting
+3:32 Fix 2: validate and apply
+4:21 Fix 3: versioning
+4:53 Fix 4: owner tag
+5:13 Fix 5: the secret
+5:45 The real AWS console
+6:01 Mastery evidence
+6:33 Cleanup
+7:01 Lab status: verified
+7:35 Beginner mistakes
+7:57 Domain summary
+
+LAB STATUS: VERIFIED. The full flow, from 0 of 5 to 5 of 5 and then clean, was run with real Terraform v1.17 on a real AWS account, using a temporary user limited to lab buckets. The bucket and its tags were checked in the real console, and the bucket was confirmed gone after destroy. Account details are hidden in every frame. Use a sandbox account, never production.
+
+Covers the Mastery evidence of MC29 (Terraform) in the DevOps Engineering Bootcamp.
+
+Previous: Terraform Environments, Secrets, Drift and Import Explained (Real AWS Demo) (Lesson 217): https://youtu.be/qwSZkXJOeKs
+Next: Ansible, the next domain (MC30).
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#Terraform #TerraformLab #AWS #InfrastructureAsCode #DevOps #DevOpsSimplified

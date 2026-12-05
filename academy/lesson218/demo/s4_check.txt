@@ -1,0 +1,9 @@
+lab218 check
+  PASS  1 formatting
+  PASS  2 validate
+  PASS  3 bucket versioning
+  FAIL  4 owner tag
+        goal: the bucket has an Owner tag, so the cost can be charged to someone
+  FAIL  5 secret handled
+        goal: db_password is sensitive and has no default value
+Score: 3 of 5

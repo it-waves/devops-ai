@@ -1,0 +1,3 @@
+  + bucket_name = (known after apply)
+Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+bucket_name = "lab218-cloudcart-dev-ca1a371b"

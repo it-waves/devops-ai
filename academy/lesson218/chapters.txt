@@ -1,0 +1,16 @@
+0:00 The Terraform mastery lab
+0:30 What to expect
+0:58 The five faults
+1:45 Where to find the lab
+2:38 Run it: init and score
+3:05 Fix 1: formatting
+3:32 Fix 2: validate and apply
+4:21 Fix 3: versioning
+4:53 Fix 4: owner tag
+5:13 Fix 5: the secret
+5:45 The real AWS console
+6:01 Mastery evidence
+6:33 Cleanup
+7:01 Lab status: verified
+7:35 Beginner mistakes
+7:57 Domain summary

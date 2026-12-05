@@ -1,0 +1,923 @@
+1
+00:00:00,500 --> 00:00:04,191
+You have learned Terraform from the first command to the pipeline.
+
+2
+00:00:04,191 --> 00:00:06,260
+Now comes the part that matters most.
+
+3
+00:00:06,810 --> 00:00:09,596
+Someone hands you a Cloud Cart environment,
+
+4
+00:00:09,596 --> 00:00:10,179
+and says,
+
+5
+00:00:10,179 --> 00:00:11,864
+it does not even validate,
+
+6
+00:00:11,864 --> 00:00:13,225
+it is missing things,
+
+7
+00:00:13,225 --> 00:00:15,881
+and it keeps a secret in the wrong place.
+
+8
+00:00:15,881 --> 00:00:16,335
+Fix it,
+
+9
+00:00:16,335 --> 00:00:17,760
+create it on real AWS,
+
+10
+00:00:17,760 --> 00:00:18,991
+and then delete it.
+
+11
+00:00:19,541 --> 00:00:24,469
+That is the mastery lab for this domain. Five faults, one score, and a clean finish.
+
+12
+00:00:25,019 --> 00:00:29,094
+By the end, you will have evidence that you can do this, not just watch it.
+
+13
+00:00:30,644 --> 00:00:35,871
+Here is what to expect. Lesson 218, the last lesson of the Terraform domain.
+
+14
+00:00:36,421 --> 00:00:39,983
+I show you where to find the lab, what it builds, and how it scores you.
+
+15
+00:00:40,533 --> 00:00:42,158
+Then each of the five faults,
+
+16
+00:00:42,158 --> 00:00:42,999
+how to find it,
+
+17
+00:00:42,999 --> 00:00:43,671
+and the fix.
+
+18
+00:00:43,671 --> 00:00:45,184
+Then the evidence you keep,
+
+19
+00:00:45,184 --> 00:00:46,080
+and the cleanup.
+
+20
+00:00:46,630 --> 00:00:48,172
+And one honest note.
+
+21
+00:00:48,172 --> 00:00:49,867
+This lab ran for real,
+
+22
+00:00:49,867 --> 00:00:51,563
+on a real AWS account,
+
+23
+00:00:51,563 --> 00:00:53,105
+with real Terraform.
+
+24
+00:00:53,105 --> 00:00:54,878
+Its status is verified,
+
+25
+00:00:54,878 --> 00:00:57,190
+and I explain what that means.
+
+26
+00:00:58,740 --> 00:00:59,570
+The scenario.
+
+27
+00:00:59,570 --> 00:01:04,744
+A teammate wrote a small Terraform configuration for a Cloud Cart storage bucket,
+
+28
+00:01:04,744 --> 00:01:05,447
+in a hurry.
+
+29
+00:01:05,447 --> 00:01:06,661
+It has five faults,
+
+30
+00:01:06,661 --> 00:01:09,727
+and each one comes from a lesson in this domain.
+
+31
+00:01:10,277 --> 00:01:15,887
+Fault one is formatting. The code is not formatted, so terraform fmt -check fails.
+
+32
+00:01:16,437 --> 00:01:18,506
+Fault two is a bad reference.
+
+33
+00:01:18,506 --> 00:01:22,144
+The code uses a variable named env_name,
+
+34
+00:01:22,144 --> 00:01:24,497
+and that variable does not exist,
+
+35
+00:01:24,497 --> 00:01:25,781
+so validate fails.
+
+36
+00:01:26,331 --> 00:01:31,345
+Fault three is missing versioning. The bucket does not keep old versions of its files.
+
+37
+00:01:31,895 --> 00:01:37,079
+Fault four is a missing tag. The bucket has no owner, so nobody can be charged for it.
+
+38
+00:01:37,629 --> 00:01:39,064
+Fault five is a secret.
+
+39
+00:01:39,064 --> 00:01:42,435
+The database password has a default value in the code,
+
+40
+00:01:42,435 --> 00:01:44,370
+and it is not marked sensitive.
+
+41
+00:01:45,920 --> 00:01:46,982
+Where is the lab?
+
+42
+00:01:46,982 --> 00:01:50,605
+Everything is kept in one folder of our public repository,
+
+43
+00:01:50,605 --> 00:01:52,853
+so you never have to hunt for files.
+
+44
+00:01:53,403 --> 00:01:56,295
+The repository is called devops-ai,
+
+45
+00:01:56,295 --> 00:01:58,551
+under the account it-waves.
+
+46
+00:01:58,551 --> 00:02:00,455
+Open the branch named work,
+
+47
+00:02:00,455 --> 00:02:01,372
+then academy,
+
+48
+00:02:01,372 --> 00:02:02,007
+then lab,
+
+49
+00:02:02,007 --> 00:02:03,558
+then lab218.
+
+50
+00:02:04,108 --> 00:02:05,572
+Inside are four files.
+
+51
+00:02:05,572 --> 00:02:07,833
+A readme with the steps and hints.
+
+52
+00:02:07,833 --> 00:02:08,964
+The main.tf,
+
+53
+00:02:08,964 --> 00:02:10,361
+with the five faults.
+
+54
+00:02:10,361 --> 00:02:12,424
+A check script that scores you.
+
+55
+00:02:12,424 --> 00:02:15,351
+And a clean script that destroys everything.
+
+56
+00:02:15,901 --> 00:02:17,191
+You need Terraform,
+
+57
+00:02:17,191 --> 00:02:18,618
+the AWS command line,
+
+58
+00:02:18,618 --> 00:02:21,267
+and a sandbox account that you may use.
+
+59
+00:02:21,267 --> 00:02:24,052
+Download the files with one curl command,
+
+60
+00:02:24,052 --> 00:02:26,226
+and make the scripts executable.
+
+61
+00:02:26,776 --> 00:02:29,025
+Everything the lab creates is free.
+
+62
+00:02:29,025 --> 00:02:30,246
+One S3 bucket,
+
+63
+00:02:30,246 --> 00:02:31,468
+and one random ID.
+
+64
+00:02:31,468 --> 00:02:34,038
+Every name starts with lab218,
+
+65
+00:02:34,038 --> 00:02:36,995
+so nothing can be confused with your own work.
+
+66
+00:02:38,545 --> 00:02:39,620
+Let us run it.
+
+67
+00:02:39,620 --> 00:02:41,385
+This is real Terraform,
+
+68
+00:02:41,385 --> 00:02:43,151
+and a real AWS account.
+
+69
+00:02:43,151 --> 00:02:43,611
+First,
+
+70
+00:02:43,611 --> 00:02:44,763
+terraform init,
+
+71
+00:02:44,763 --> 00:02:46,758
+to download the providers.
+
+72
+00:02:47,308 --> 00:02:48,679
+Now the check script.
+
+73
+00:02:48,679 --> 00:02:49,398
+Five lines,
+
+74
+00:02:49,398 --> 00:02:50,116
+five fails.
+
+75
+00:02:50,116 --> 00:02:51,879
+The result is zero of five.
+
+76
+00:02:51,879 --> 00:02:53,707
+This is your starting point,
+
+77
+00:02:53,707 --> 00:02:55,927
+and every line tells you the goal.
+
+78
+00:02:57,677 --> 00:02:58,697
+Notice the style.
+
+79
+00:02:58,697 --> 00:03:01,218
+The check does not tell you how to fix it.
+
+80
+00:03:01,218 --> 00:03:03,079
+It tells you what must be true.
+
+81
+00:03:03,079 --> 00:03:04,760
+Finding the way is your job.
+
+82
+00:03:06,310 --> 00:03:10,150
+Fault one, formatting. Symptom, the check says fail on line one.
+
+83
+00:03:10,700 --> 00:03:16,545
+How to find it. Run terraform fmt -check. It lists the file that is not formatted.
+
+84
+00:03:17,095 --> 00:03:18,652
+The fix is one command.
+
+85
+00:03:18,652 --> 00:03:22,305
+Terraform fmt rewrites the file in the standard style,
+
+86
+00:03:22,305 --> 00:03:23,659
+and prints its name.
+
+87
+00:03:23,659 --> 00:03:26,162
+It fixed the indentation of one line.
+
+88
+00:03:27,912 --> 00:03:31,795
+Run the check. One of five. Change one thing, then test, always.
+
+89
+00:03:33,345 --> 00:03:37,484
+Fault two, the bad reference. Symptom, line two fails, validate.
+
+90
+00:03:38,034 --> 00:03:39,111
+How to find it.
+
+91
+00:03:39,111 --> 00:03:40,763
+Run terraform validate.
+
+92
+00:03:40,763 --> 00:03:42,559
+The error names the line,
+
+93
+00:03:42,559 --> 00:03:43,780
+and the variable.
+
+94
+00:03:43,780 --> 00:03:46,581
+Reference to undeclared input variable,
+
+95
+00:03:46,581 --> 00:03:48,018
+env_name.
+
+96
+00:03:49,768 --> 00:03:52,623
+The declared variable is called env.
+
+97
+00:03:52,623 --> 00:03:56,827
+So change var dot env_name to var.env.
+
+98
+00:03:56,827 --> 00:03:58,255
+Validate now says,
+
+99
+00:03:58,255 --> 00:03:58,890
+success,
+
+100
+00:03:58,890 --> 00:04:01,032
+the configuration is valid.
+
+101
+00:04:01,582 --> 00:04:02,466
+Two of five.
+
+102
+00:04:02,466 --> 00:04:04,530
+Now we can create something.
+
+103
+00:04:04,530 --> 00:04:05,710
+Terraform apply,
+
+104
+00:04:05,710 --> 00:04:08,511
+and the bucket is created on real AWS,
+
+105
+00:04:08,511 --> 00:04:10,722
+together with a random suffix.
+
+106
+00:04:10,722 --> 00:04:11,459
+Two added.
+
+107
+00:04:13,209 --> 00:04:15,388
+Notice the score is still two of five.
+
+108
+00:04:15,388 --> 00:04:17,339
+Creating the bucket was not a fix,
+
+109
+00:04:17,339 --> 00:04:20,206
+it only gave the next checks something to look at.
+
+110
+00:04:21,756 --> 00:04:22,487
+Fault three,
+
+111
+00:04:22,487 --> 00:04:23,158
+versioning.
+
+112
+00:04:23,158 --> 00:04:25,474
+The bucket does not keep old versions.
+
+113
+00:04:25,474 --> 00:04:27,912
+If someone overwrites or deletes a file,
+
+114
+00:04:27,912 --> 00:04:28,583
+it is gone.
+
+115
+00:04:29,133 --> 00:04:30,235
+How to find it.
+
+116
+00:04:30,235 --> 00:04:31,704
+In the AWS provider,
+
+117
+00:04:31,704 --> 00:04:34,789
+versioning is not a setting on the bucket.
+
+118
+00:04:34,789 --> 00:04:36,699
+It is a separate resource,
+
+119
+00:04:36,699 --> 00:04:38,903
+AWS S3 bucket versioning.
+
+120
+00:04:39,453 --> 00:04:39,909
+Add it.
+
+121
+00:04:39,909 --> 00:04:42,839
+The bucket argument points at the bucket ID.
+
+122
+00:04:42,839 --> 00:04:44,271
+The status is Enabled.
+
+123
+00:04:44,271 --> 00:04:44,661
+Apply,
+
+124
+00:04:44,661 --> 00:04:45,768
+and one is added.
+
+125
+00:04:47,518 --> 00:04:52,745
+Check. Three of five. The check asks AWS itself, so it is a real result.
+
+126
+00:04:54,295 --> 00:04:58,199
+Fault four, the owner tag. Tags are a map on the bucket resource.
+
+127
+00:04:58,749 --> 00:05:04,573
+Add owner equals platform, next to environment and app. Fmt keeps the alignment tidy.
+
+128
+00:05:05,123 --> 00:05:10,926
+Apply says, one changed, and no resource is replaced. Tags change in place. Four of five.
+
+129
+00:05:13,676 --> 00:05:14,410
+Fault five,
+
+130
+00:05:14,410 --> 00:05:15,144
+the secret.
+
+131
+00:05:15,144 --> 00:05:17,547
+The database password has a default,
+
+132
+00:05:17,547 --> 00:05:18,147
+changeme,
+
+133
+00:05:18,147 --> 00:05:18,948
+in the code.
+
+134
+00:05:18,948 --> 00:05:20,283
+That ends up in Git,
+
+135
+00:05:20,283 --> 00:05:21,484
+and in every plan.
+
+136
+00:05:22,034 --> 00:05:22,884
+Two changes.
+
+137
+00:05:22,884 --> 00:05:24,724
+Add sensitive equals true.
+
+138
+00:05:24,724 --> 00:05:26,353
+And remove the default.
+
+139
+00:05:26,353 --> 00:05:28,689
+Now Terraform asks for the value,
+
+140
+00:05:28,689 --> 00:05:31,805
+so you give it with an environment variable,
+
+141
+00:05:31,805 --> 00:05:35,557
+TF_VAR_db_password.
+
+142
+00:05:35,557 --> 00:05:36,690
+Never in a file.
+
+143
+00:05:38,440 --> 00:05:38,797
+Check.
+
+144
+00:05:38,797 --> 00:05:39,570
+Five of five.
+
+145
+00:05:39,570 --> 00:05:40,581
+That is the goal.
+
+146
+00:05:40,581 --> 00:05:42,127
+Now let us see the result,
+
+147
+00:05:42,127 --> 00:05:43,139
+where it matters,
+
+148
+00:05:43,139 --> 00:05:44,328
+in the real console.
+
+149
+00:05:45,878 --> 00:05:48,798
+Here is the bucket in the real AWS console,
+
+150
+00:05:48,798 --> 00:05:50,291
+on the properties tab.
+
+151
+00:05:50,291 --> 00:05:52,260
+Bucket versioning is Enabled.
+
+152
+00:05:52,260 --> 00:05:53,686
+That was fault three.
+
+153
+00:05:54,236 --> 00:05:55,639
+And here are the tags.
+
+154
+00:05:55,639 --> 00:05:55,894
+App,
+
+155
+00:05:55,894 --> 00:05:56,660
+Environment,
+
+156
+00:05:56,660 --> 00:05:57,298
+and Owner.
+
+157
+00:05:57,298 --> 00:05:58,573
+That was fault four.
+
+158
+00:05:58,573 --> 00:06:00,551
+The code and the console agree.
+
+159
+00:06:02,101 --> 00:06:06,581
+A score is a start. Mastery evidence is something another person can check.
+
+160
+00:06:07,131 --> 00:06:09,484
+So write three short lines for each fault.
+
+161
+00:06:09,484 --> 00:06:10,325
+What was wrong.
+
+162
+00:06:10,325 --> 00:06:11,277
+How you found it.
+
+163
+00:06:11,277 --> 00:06:12,230
+How you fixed it.
+
+164
+00:06:12,780 --> 00:06:17,345
+Keep the final check result, with the line, five of five. That is your results.
+
+165
+00:06:17,895 --> 00:06:20,122
+Keep a note of anything that confused you,
+
+166
+00:06:20,122 --> 00:06:21,341
+and what cleared it up.
+
+167
+00:06:21,341 --> 00:06:23,250
+That is your troubleshooting record.
+
+168
+00:06:23,800 --> 00:06:25,399
+And keep the cleanup proof,
+
+169
+00:06:25,399 --> 00:06:26,406
+which comes next.
+
+170
+00:06:26,406 --> 00:06:26,879
+Results,
+
+171
+00:06:26,879 --> 00:06:27,827
+troubleshooting,
+
+172
+00:06:27,827 --> 00:06:28,538
+and cleanup.
+
+173
+00:06:28,538 --> 00:06:32,269
+Those three together are your Mastery evidence for this domain.
+
+174
+00:06:33,819 --> 00:06:34,611
+Now cleanup.
+
+175
+00:06:34,611 --> 00:06:35,996
+Run the clean script.
+
+176
+00:06:35,996 --> 00:06:37,711
+It runs terraform destroy,
+
+177
+00:06:37,711 --> 00:06:39,426
+and destroys three things.
+
+178
+00:06:39,426 --> 00:06:40,416
+The versioning,
+
+179
+00:06:40,416 --> 00:06:41,142
+the bucket,
+
+180
+00:06:41,142 --> 00:06:42,395
+and the random ID.
+
+181
+00:06:44,145 --> 00:06:45,435
+Then it asks AWS,
+
+182
+00:06:45,435 --> 00:06:46,119
+directly,
+
+183
+00:06:46,119 --> 00:06:48,548
+whether the bucket still exists.
+
+184
+00:06:48,548 --> 00:06:49,762
+It prints clean,
+
+185
+00:06:49,762 --> 00:06:51,508
+and the bucket is gone.
+
+186
+00:06:51,508 --> 00:06:53,102
+Not Terraform's word,
+
+187
+00:06:53,102 --> 00:06:53,937
+AWS's word.
+
+188
+00:06:55,687 --> 00:06:56,710
+Make this a habit.
+
+189
+00:06:56,710 --> 00:06:58,357
+Whatever you create in a lab,
+
+190
+00:06:58,357 --> 00:06:58,982
+you delete,
+
+191
+00:06:58,982 --> 00:07:00,914
+and you prove that you deleted it.
+
+192
+00:07:02,464 --> 00:07:07,499
+An honest status report, because you deserve one. This lab is marked verified.
+
+193
+00:07:08,049 --> 00:07:09,553
+I ran the whole flow,
+
+194
+00:07:09,553 --> 00:07:10,842
+from zero to five,
+
+195
+00:07:10,842 --> 00:07:11,773
+and to clean,
+
+196
+00:07:11,773 --> 00:07:13,206
+with real Terraform,
+
+197
+00:07:13,206 --> 00:07:14,782
+on a real AWS account,
+
+198
+00:07:14,782 --> 00:07:18,865
+using a temporary user that could only touch lab buckets.
+
+199
+00:07:19,415 --> 00:07:22,032
+I also checked the result in the real console,
+
+200
+00:07:22,032 --> 00:07:24,705
+and checked that the bucket was gone afterward.
+
+201
+00:07:25,255 --> 00:07:27,272
+Your results may differ a little,
+
+202
+00:07:27,272 --> 00:07:27,883
+by region,
+
+203
+00:07:27,883 --> 00:07:29,289
+or by provider version.
+
+204
+00:07:29,289 --> 00:07:31,916
+If a check line disagrees with the console,
+
+205
+00:07:31,916 --> 00:07:33,016
+trust the console,
+
+206
+00:07:33,016 --> 00:07:34,727
+and tell us in the comments.
+
+207
+00:07:36,277 --> 00:07:38,282
+Five beginner mistakes in this lab.
+
+208
+00:07:38,832 --> 00:07:42,459
+Changing several things at once, then not knowing which one worked.
+
+209
+00:07:43,009 --> 00:07:45,932
+Editing the check script, instead of the Terraform code.
+
+210
+00:07:46,482 --> 00:07:50,428
+Putting the password in a tfvars file, to make the prompt go away.
+
+211
+00:07:50,978 --> 00:07:52,920
+Using a production account for a lab.
+
+212
+00:07:53,470 --> 00:07:56,350
+Skipping the clean script, and leaving a bucket behind.
+
+213
+00:07:57,900 --> 00:07:58,953
+Domain summary.
+
+214
+00:07:58,953 --> 00:07:59,655
+Terraform.
+
+215
+00:07:59,655 --> 00:08:01,902
+Describe infrastructure as code.
+
+216
+00:08:01,902 --> 00:08:03,447
+Plan before you apply.
+
+217
+00:08:03,447 --> 00:08:05,343
+Keep state safe and shared.
+
+218
+00:08:05,343 --> 00:08:07,168
+Use modules and variables.
+
+219
+00:08:07,168 --> 00:08:08,081
+Hide secrets,
+
+220
+00:08:08,081 --> 00:08:08,853
+find drift,
+
+221
+00:08:08,853 --> 00:08:10,468
+and import what exists.
+
+222
+00:08:10,468 --> 00:08:12,505
+Check the code in a pipeline.
+
+223
+00:08:12,505 --> 00:08:14,049
+And finish with proof.
+
+224
+00:08:14,599 --> 00:08:15,474
+Quick check.
+
+225
+00:08:16,024 --> 00:08:18,072
+Which command fixes formatting for you?
+
+226
+00:08:18,622 --> 00:08:20,734
+Why is the versioning a separate resource?
+
+227
+00:08:21,284 --> 00:08:23,673
+What three things make up your Mastery evidence?
+
+228
+00:08:24,223 --> 00:08:28,298
+Objectives covered, all of MC29, through the mastery lab.
+
+229
+00:08:28,848 --> 00:08:30,917
+Pause the video, and answer out loud.
+
+230
+00:08:41,467 --> 00:08:46,139
+Next domain, Ansible. You will configure the machines that Terraform creates.
+
+231
+00:08:46,689 --> 00:08:50,060
+If this helped, like, share, and subscribe, so you do not miss it.
