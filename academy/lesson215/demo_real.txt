@@ -1,0 +1,47 @@
+### init
+- Installing hashicorp/random v3.9.1...
+- Installed hashicorp/random v3.9.1 (signed by HashiCorp)
+- Installing hashicorp/local v2.9.1...
+- Installed hashicorp/local v2.9.1 (signed by HashiCorp)
+Terraform has been successfully initialized!
+### plan -out
+Plan: 2 to add, 0 to change, 0 to destroy.
+### apply plan
+random_pet.suffix: Creation complete after 0s [id=quiet-longhorn]
+local_file.welcome: Creation complete after 0s [id=098960596d49a337f3ba535f94d21e599ce94248]
+Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+### apply again
+No changes. Your infrastructure matches the configuration.
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+### state list
+local_file.welcome
+random_pet.suffix
+### state show
+# random_pet.suffix:
+resource "random_pet" "suffix" {
+    id        = "quiet-longhorn"
+    length    = 2
+    separator = "-"
+}
+### tfstate keys
+{'version': 4, 'terraform_version': '1.17.3', 'serial': 3, 'lineage': '90fc86fd-a1d7-9b3c-1900-93eafc7ecdd2', 'outputs': '...', 'resources': '...', 'check_results': None}
+### var change plan
+  # local_file.welcome must be replaced
+      ~ content              = "Welcome to cloudcart" -> "Welcome to shopx" # forces replacement
+      ~ filename             = "./cloudcart-quiet-longhorn.txt" -> "./shopx-quiet-longhorn.txt" # forces repla
+Plan: 1 to add, 0 to change, 1 to destroy.
+### drift
+  # local_file.welcome will be created
+Plan: 1 to add, 0 to change, 0 to destroy.
+### apply fix
+local_file.welcome: Creation complete after 0s [id=098960596d49a337f3ba535f94d21e599ce94248]
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+### destroy
+local_file.welcome: Destruction complete after 0s
+random_pet.suffix: Destruction complete after 0s
+Destroy complete! Resources: 2 destroyed.
+### drift2
+Plan: 1 to add, 0 to change, 0 to destroy.
+Note: You didn't use the -out option to save this plan, so Terraform can't
+### state after destroy
+0

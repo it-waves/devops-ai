@@ -1,0 +1,36 @@
+Nothing exists in Terraform until you run it, and how you run it matters. This lesson walks the whole workflow with real commands (init, plan, apply, destroy), then opens the state file to see how Terraform remembers what it built.
+
+What you will learn:
+• The five-step workflow: write, init, plan, apply, destroy
+• What terraform init downloads, and why it is always safe
+• Saving a plan with -out and applying exactly that plan
+• Idempotency: apply twice and the second run changes nothing
+• The state file: terraform state list, state show, and what is inside terraform.tfstate
+• Reading plan symbols (+, -, ~, replace) and why a replace can mean data loss
+• Drift: a resource deleted outside Terraform, and how plan shows it
+• terraform destroy and cleanup
+
+Chapters:
+0:00 Why the workflow matters
+0:22 What to expect
+0:48 The five-step workflow
+1:19 terraform init
+1:41 Plan, apply, apply again
+2:21 The state file
+3:10 Reading a plan: replace
+3:42 Deleted outside Terraform
+4:11 terraform destroy
+4:35 Beginner mistakes
+4:53 Summary
+
+DEMO STATUS: every demo on screen is real Terraform v1.17 with the local and random providers (no account, no cost, no cloud).
+
+Covers MC29 objective 3 of the DevOps Engineering Bootcamp (Terraform).
+
+Previous: Terraform for Beginners: Infrastructure as Code, Providers, Resources and Variables (Lesson 214): https://youtu.be/_INkHZXntwk
+Next: Terraform modules and remote state (Lesson 216).
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#Terraform #InfrastructureAsCode #TerraformState #DevOps #CloudEngineering #DevOpsSimplified

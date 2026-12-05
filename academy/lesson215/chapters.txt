@@ -1,0 +1,11 @@
+0:00 Why the workflow matters
+0:22 What to expect
+0:48 The five-step workflow
+1:19 terraform init
+1:41 Plan, apply, apply again
+2:21 The state file
+3:10 Reading a plan: replace
+3:42 Deleted outside Terraform
+4:11 terraform destroy
+4:35 Beginner mistakes
+4:53 Summary

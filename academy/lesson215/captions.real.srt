@@ -1,0 +1,635 @@
+1
+00:00:00,500 --> 00:00:02,716
+You can write Terraform code all day.
+
+2
+00:00:02,716 --> 00:00:04,873
+But nothing exists until you run it,
+
+3
+00:00:04,873 --> 00:00:06,729
+and the way you run it matters.
+
+4
+00:00:07,279 --> 00:00:08,308
+Run it carelessly,
+
+5
+00:00:08,308 --> 00:00:10,024
+and you can delete a database.
+
+6
+00:00:10,024 --> 00:00:11,224
+Run it the right way,
+
+7
+00:00:11,224 --> 00:00:14,426
+and you know exactly what will happen before it happens.
+
+8
+00:00:14,976 --> 00:00:17,611
+In this lesson you learn the whole workflow,
+
+9
+00:00:17,611 --> 00:00:17,910
+init,
+
+10
+00:00:17,910 --> 00:00:18,210
+plan,
+
+11
+00:00:18,210 --> 00:00:18,569
+apply,
+
+12
+00:00:18,569 --> 00:00:19,288
+and destroy.
+
+13
+00:00:19,288 --> 00:00:21,204
+And the file that makes it work,
+
+14
+00:00:21,204 --> 00:00:21,803
+the state.
+
+15
+00:00:23,353 --> 00:00:26,958
+Lesson two fifteen, the second lesson of the Terraform domain.
+
+16
+00:00:27,508 --> 00:00:29,318
+We walk the workflow in order,
+
+17
+00:00:29,318 --> 00:00:30,464
+with real commands.
+
+18
+00:00:30,464 --> 00:00:32,154
+Then we open the state file,
+
+19
+00:00:32,154 --> 00:00:33,119
+and look inside.
+
+20
+00:00:33,669 --> 00:00:35,066
+Then we change something,
+
+21
+00:00:35,066 --> 00:00:36,630
+and read what the plan says.
+
+22
+00:00:36,630 --> 00:00:39,144
+And we delete a file behind Terraform's back,
+
+23
+00:00:39,144 --> 00:00:40,261
+to see what it does.
+
+24
+00:00:40,811 --> 00:00:41,460
+As before,
+
+25
+00:00:41,460 --> 00:00:44,704
+every demo is real Terraform with local providers.
+
+26
+00:00:44,704 --> 00:00:47,104
+Nothing here touches a cloud account.
+
+27
+00:00:48,654 --> 00:00:53,582
+The Terraform workflow has five steps. Write, init, plan, apply, destroy.
+
+28
+00:00:54,132 --> 00:00:55,092
+Write the code.
+
+29
+00:00:55,092 --> 00:00:56,692
+Init prepares the folder,
+
+30
+00:00:56,692 --> 00:00:58,484
+and downloads the providers.
+
+31
+00:00:58,484 --> 00:01:00,340
+Plan shows what would change.
+
+32
+00:01:00,340 --> 00:01:01,812
+Apply makes the change.
+
+33
+00:01:01,812 --> 00:01:03,540
+Destroy removes everything.
+
+34
+00:01:05,590 --> 00:01:06,768
+Notice the pattern.
+
+35
+00:01:06,768 --> 00:01:08,257
+Plan is the safety step.
+
+36
+00:01:08,257 --> 00:01:09,001
+You read it,
+
+37
+00:01:09,001 --> 00:01:10,118
+you understand it,
+
+38
+00:01:10,118 --> 00:01:11,606
+and only then you apply.
+
+39
+00:01:12,156 --> 00:01:12,765
+In a team,
+
+40
+00:01:12,765 --> 00:01:15,077
+this is exactly what a reviewer reads.
+
+41
+00:01:15,077 --> 00:01:17,937
+The plan is the proof of what a change will do.
+
+42
+00:01:19,487 --> 00:01:20,076
+Step one,
+
+43
+00:01:20,076 --> 00:01:20,402
+init.
+
+44
+00:01:20,402 --> 00:01:22,233
+Run it once in a new folder,
+
+45
+00:01:22,233 --> 00:01:25,503
+and again whenever you add a provider or a module.
+
+46
+00:01:26,053 --> 00:01:30,533
+Init downloads the providers into a hidden folder named .terraform.
+
+47
+00:01:30,533 --> 00:01:32,261
+It also writes a lock file,
+
+48
+00:01:32,261 --> 00:01:35,845
+so everyone on the team uses the same provider versions.
+
+49
+00:01:36,395 --> 00:01:40,448
+Init changes nothing in your infrastructure. It is always safe to run.
+
+50
+00:01:41,998 --> 00:01:47,246
+Step two and three, plan and apply. We can save the plan to a file, with the out option.
+
+51
+00:01:47,796 --> 00:01:48,485
+Plan says,
+
+52
+00:01:48,485 --> 00:01:49,244
+two to add,
+
+53
+00:01:49,244 --> 00:01:50,484
+nothing to change,
+
+54
+00:01:50,484 --> 00:01:51,794
+nothing to destroy.
+
+55
+00:01:51,794 --> 00:01:54,276
+Then we apply that exact saved plan.
+
+56
+00:01:54,276 --> 00:01:55,172
+No surprises,
+
+57
+00:01:55,172 --> 00:01:58,825
+because Terraform builds precisely what you reviewed.
+
+58
+00:02:00,875 --> 00:02:02,167
+Without a saved plan,
+
+59
+00:02:02,167 --> 00:02:03,705
+apply makes a fresh plan,
+
+60
+00:02:03,705 --> 00:02:05,243
+and asks you to type yes.
+
+61
+00:02:05,243 --> 00:02:08,811
+Never use auto approve on something you have not reviewed.
+
+62
+00:02:09,361 --> 00:02:11,124
+Now the important test.
+
+63
+00:02:11,124 --> 00:02:12,350
+Run apply again.
+
+64
+00:02:12,350 --> 00:02:13,193
+No changes.
+
+65
+00:02:13,193 --> 00:02:16,718
+Your infrastructure matches the configuration.
+
+66
+00:02:16,718 --> 00:02:18,174
+That is idempotent.
+
+67
+00:02:18,174 --> 00:02:19,324
+Safe to repeat.
+
+68
+00:02:22,374 --> 00:02:25,920
+How did Terraform know that nothing needed to change?
+
+69
+00:02:25,920 --> 00:02:26,789
+It remembers.
+
+70
+00:02:26,789 --> 00:02:28,730
+The memory is the state file,
+
+71
+00:02:28,730 --> 00:02:30,737
+named terraform.tfstate.
+
+72
+00:02:31,287 --> 00:02:34,642
+Terraform state list shows every resource it manages.
+
+73
+00:02:34,642 --> 00:02:37,237
+Terraform state show prints one resource,
+
+74
+00:02:37,237 --> 00:02:39,073
+with every value it recorded.
+
+75
+00:02:41,123 --> 00:02:41,609
+Inside,
+
+76
+00:02:41,609 --> 00:02:43,411
+the file is plain JSON.
+
+77
+00:02:43,411 --> 00:02:44,590
+A format version,
+
+78
+00:02:44,590 --> 00:02:47,849
+a serial number that goes up with every change,
+
+79
+00:02:47,849 --> 00:02:50,414
+a lineage that identifies this state,
+
+80
+00:02:50,414 --> 00:02:52,217
+and the list of resources.
+
+81
+00:02:54,267 --> 00:02:55,018
+Three rules.
+
+82
+00:02:55,018 --> 00:02:56,395
+Never edit it by hand.
+
+83
+00:02:56,395 --> 00:02:57,835
+Never commit it to Git,
+
+84
+00:02:57,835 --> 00:03:00,464
+because it can hold secrets in plain text.
+
+85
+00:03:00,464 --> 00:03:01,591
+And never lose it,
+
+86
+00:03:01,591 --> 00:03:02,781
+because without it,
+
+87
+00:03:02,781 --> 00:03:04,784
+Terraform forgets what it built.
+
+88
+00:03:05,334 --> 00:03:09,899
+In a team, the state is stored remotely, with locking. That is the next lesson.
+
+89
+00:03:11,449 --> 00:03:14,820
+Now change something. We run plan with a different shop_name.
+
+90
+00:03:15,370 --> 00:03:16,538
+Read the symbols.
+
+91
+00:03:16,538 --> 00:03:17,912
+A plus means create.
+
+92
+00:03:17,912 --> 00:03:19,424
+A minus means destroy.
+
+93
+00:03:19,424 --> 00:03:21,485
+A tilde means change in place.
+
+94
+00:03:21,485 --> 00:03:24,371
+And when a change cannot be done in place,
+
+95
+00:03:24,371 --> 00:03:26,570
+Terraform replaces the resource.
+
+96
+00:03:27,120 --> 00:03:28,933
+Here the file name changes,
+
+97
+00:03:28,933 --> 00:03:30,882
+so the file must be replaced.
+
+98
+00:03:30,882 --> 00:03:31,621
+One to add,
+
+99
+00:03:31,621 --> 00:03:32,628
+one to destroy.
+
+100
+00:03:32,628 --> 00:03:35,382
+Replacement means the old one is deleted,
+
+101
+00:03:35,382 --> 00:03:36,524
+so on a database,
+
+102
+00:03:36,524 --> 00:03:37,734
+that is data loss.
+
+103
+00:03:37,734 --> 00:03:39,749
+This is why you read the plan.
+
+104
+00:03:42,799 --> 00:03:47,364
+One more scenario. Someone deletes the file by hand, outside Terraform.
+
+105
+00:03:47,914 --> 00:03:48,521
+Run plan.
+
+106
+00:03:48,521 --> 00:03:50,678
+Terraform compares three things,
+
+107
+00:03:50,678 --> 00:03:51,285
+the code,
+
+108
+00:03:51,285 --> 00:03:51,959
+the state,
+
+109
+00:03:51,959 --> 00:03:53,240
+and the real world.
+
+110
+00:03:53,240 --> 00:03:54,925
+It sees the file is gone,
+
+111
+00:03:54,925 --> 00:03:56,880
+and plans to create it again.
+
+112
+00:03:56,880 --> 00:03:57,621
+One to add.
+
+113
+00:03:59,671 --> 00:04:00,027
+Apply,
+
+114
+00:04:00,027 --> 00:04:01,274
+and the file is back.
+
+115
+00:04:01,274 --> 00:04:04,895
+That is Terraform pulling reality back to what the code says.
+
+116
+00:04:04,895 --> 00:04:07,685
+Changes made outside the code are called drift,
+
+117
+00:04:07,685 --> 00:04:10,594
+and we deal with them properly in a later lesson.
+
+118
+00:04:12,144 --> 00:04:12,999
+The last step.
+
+119
+00:04:12,999 --> 00:04:16,908
+Terraform destroy plans the deletion of everything in the state,
+
+120
+00:04:16,908 --> 00:04:18,373
+and asks you to confirm.
+
+121
+00:04:18,923 --> 00:04:20,619
+It removes the file first,
+
+122
+00:04:20,619 --> 00:04:21,924
+then the random pet.
+
+123
+00:04:21,924 --> 00:04:23,033
+Destroy complete,
+
+124
+00:04:23,033 --> 00:04:23,946
+two destroyed.
+
+125
+00:04:23,946 --> 00:04:25,707
+And the state is now empty.
+
+126
+00:04:27,757 --> 00:04:28,350
+In a lab,
+
+127
+00:04:28,350 --> 00:04:30,127
+always finish with destroy.
+
+128
+00:04:30,127 --> 00:04:31,049
+In production,
+
+129
+00:04:31,049 --> 00:04:33,287
+destroy is a very serious command,
+
+130
+00:04:33,287 --> 00:04:34,669
+so treat it that way.
+
+131
+00:04:36,219 --> 00:04:37,648
+Five beginner mistakes.
+
+132
+00:04:38,198 --> 00:04:40,332
+Running apply without reading the plan.
+
+133
+00:04:40,882 --> 00:04:42,631
+Committing the state file to Git.
+
+134
+00:04:43,181 --> 00:04:44,717
+Editing the state by hand.
+
+135
+00:04:45,267 --> 00:04:49,022
+Changing things in the console, then being surprised by the plan.
+
+136
+00:04:49,572 --> 00:04:52,729
+Using auto approve on a command you have not reviewed.
+
+137
+00:04:54,279 --> 00:04:54,869
+Summary.
+
+138
+00:04:54,869 --> 00:04:55,312
+Write,
+
+139
+00:04:55,312 --> 00:04:55,681
+init,
+
+140
+00:04:55,681 --> 00:04:56,050
+plan,
+
+141
+00:04:56,050 --> 00:04:56,492
+apply,
+
+142
+00:04:56,492 --> 00:04:57,082
+destroy.
+
+143
+00:04:57,082 --> 00:04:58,115
+Save the plan,
+
+144
+00:04:58,115 --> 00:04:59,960
+and apply the saved plan.
+
+145
+00:04:59,960 --> 00:05:00,845
+Apply twice,
+
+146
+00:05:00,845 --> 00:05:03,501
+and the second time changes nothing.
+
+147
+00:05:03,501 --> 00:05:05,861
+The state is Terraform's memory.
+
+148
+00:05:05,861 --> 00:05:07,484
+Plan symbols are plus,
+
+149
+00:05:07,484 --> 00:05:07,927
+minus,
+
+150
+00:05:07,927 --> 00:05:08,370
+tilde,
+
+151
+00:05:08,370 --> 00:05:09,255
+and replace.
+
+152
+00:05:09,805 --> 00:05:10,680
+Quick check.
+
+153
+00:05:11,230 --> 00:05:13,171
+Why save a plan before applying it?
+
+154
+00:05:13,721 --> 00:05:16,857
+What does the state file contain, and why never commit it?
+
+155
+00:05:17,407 --> 00:05:19,860
+What does a replace in a plan mean for your data?
+
+156
+00:05:20,410 --> 00:05:22,885
+Objective three of MC29 covered.
+
+157
+00:05:23,435 --> 00:05:25,504
+Pause the video, and answer out loud.
+
+158
+00:05:36,054 --> 00:05:40,150
+Next, modules, and remote state with locking, for working in a team.
+
+159
+00:05:40,700 --> 00:05:44,071
+If this helped, like, share, and subscribe, so you do not miss it.
