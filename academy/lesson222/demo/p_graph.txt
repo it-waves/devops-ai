@@ -1,0 +1,7 @@
+@all:
+  |--@ungrouped:
+  |--@servers:
+  |  |--@web:
+  |  |  |--node1
+  |  |--@app:
+  |  |  |--node2

@@ -1,0 +1,4 @@
+ansible [core 2.22.1]
+  config file = /home/claude/academy/lesson222/proj/ansible.cfg
+Using /home/claude/academy/lesson222/proj/ansible.cfg as config file
+<127.0.0.1> SSH: EXEC ssh -C -o ControlMaster=auto -o ControlPersist=60s -o StrictHostKeyChecking=no -o Port=2202 -o 'IdentityFile="/root/.ssh/lab_key"' -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mi

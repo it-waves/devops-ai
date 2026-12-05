@@ -1,0 +1,7 @@
+---
+- name: Broken indentation
+  hosts: node1
+  tasks:
+    - name: Say hi
+      ansible.builtin.debug:
+      msg: hello

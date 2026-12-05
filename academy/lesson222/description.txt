@@ -1,0 +1,35 @@
+Run it once or ten times and get the same result: that is idempotency. This lesson shows what breaks it, how to fix it, then deploys real Tomcat and the CloudCart WAR with Ansible, runs it twice, and walks through the real error messages you will meet, with a debugging toolkit.
+
+What you will learn:
+• Idempotency: why command and shell say changed every time, and how modules, creates, removes and changed_when fix it
+• Deploying Tomcat and the CloudCart WAR with one repeatable playbook (unarchive, replace, copy, handlers, wait_for, uri)
+• Proving it: first run changed, second run changed=0, a port change restarts only what is needed
+• Diagnosing failures: UNREACHABLE (wrong port), Permission denied (publickey), a host pattern that matches nothing
+• YAML, undefined variable and misspelled module errors, with the real messages
+• The toolkit: -v and -vvv, ansible-inventory --graph and --host, --limit, --list-tasks, --check --diff
+
+Chapters:
+0:00 Why idempotency and debugging matter
+0:22 What to expect
+0:50 Idempotency: what breaks it
+1:32 Idempotency: how to fix it
+2:24 Deploying Tomcat and CloudCart
+3:23 Run it twice
+4:34 A change: only what is needed
+5:04 Failures: unreachable and SSH
+5:58 Failures: YAML, variables, modules
+6:49 Debugging toolkit
+7:38 Beginner mistakes
+8:01 Summary
+
+DEMO STATUS: everything shown ran with real ansible-core 2.22 over real SSH on two managed hosts (two Linux accounts on separate SSH servers on one machine, not cloud servers), with real Tomcat 10.1 and the CloudCart 0.2.0 WAR answering HTTP 200. These hosts have no systemd, so Tomcat is started detached from the SSH session; on a real server you would use the service module. The error messages shown are real outputs from deliberately broken files.
+
+Covers MC30 objectives 6, 7 and 8 of the DevOps Engineering Bootcamp (Ansible).
+
+Previous: Ansible Roles, Collections, Become and Vault (Real Demo) (Lesson 221): https://youtu.be/XIoDmXxob4E
+Next: Ansible mastery lab (Lesson 223).
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#Ansible #Idempotency #Tomcat #DevOps #Automation #Troubleshooting #DevOpsSimplified

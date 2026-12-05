@@ -1,0 +1,8 @@
+[ERROR]: conflicting action statements: ansible.builtin.debug, msg
+Origin: /home/claude/academy/lesson222/proj/bad_yaml.yml:5:7
+
+3   hosts: node1
+4   tasks:
+5     - name: Say hi
+        ^ column 7
+

@@ -1,0 +1,8 @@
+---
+- name: Wrong module name
+  hosts: node1
+  tasks:
+    - name: Copy a file
+      ansible.builtin.copyy:
+        src: a
+        dest: b

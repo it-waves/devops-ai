@@ -1,0 +1,2 @@
+node1 | UNREACHABLE! => {
+    "msg": "Task failed: Failed to connect to the host via ssh: deploy@127.0.0.1: Permission denied (publickey,keyboard-interactive).",

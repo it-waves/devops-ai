@@ -1,0 +1,21 @@
+---
+- name: Idempotent
+  hosts: node1
+  tasks:
+    - name: Make a folder with the file module
+      ansible.builtin.file:
+        path: /home/node1/idem2
+        state: directory
+    - name: Ensure one line with lineinfile
+      ansible.builtin.lineinfile:
+        path: /home/node1/idem2/app.conf
+        line: "port=8080"
+        create: true
+    - name: Run a command only once
+      ansible.builtin.command: touch /home/node1/idem2/done.flag
+      args:
+        creates: /home/node1/idem2/done.flag
+    - name: Read-only check, never a change
+      ansible.builtin.command: cat /home/node1/idem2/app.conf
+      register: conf
+      changed_when: false

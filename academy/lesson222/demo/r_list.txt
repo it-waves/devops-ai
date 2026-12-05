@@ -1,0 +1,12 @@
+
+playbook: tomcat.yml
+
+  play #1 (app): Deploy CloudCart on Tomcat	TAGS: []
+    tasks:
+      Unpack Tomcat	TAGS: []
+      Set the HTTP port	TAGS: []
+      Deploy the CloudCart WAR	TAGS: []
+      Apply pending restarts before starting	TAGS: []
+      Start Tomcat	TAGS: []
+      Wait for the port	TAGS: []
+      Check the app answers	TAGS: []

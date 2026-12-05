@@ -1,0 +1,2 @@
+node1 | UNREACHABLE! => {
+    "msg": "Task failed: Failed to connect to the host via ssh: ssh: connect to host 127.0.0.1 port 2299: Connection refused",

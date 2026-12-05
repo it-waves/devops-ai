@@ -1,0 +1,32 @@
+
+PLAY [Deploy CloudCart on Tomcat] **********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [node2]
+
+TASK [Unpack Tomcat] ***********************************************************
+changed: [node2]
+
+TASK [Set the HTTP port] *******************************************************
+changed: [node2]
+
+TASK [Deploy the CloudCart WAR] ************************************************
+changed: [node2]
+
+TASK [Apply pending restarts before starting] **********************************
+
+RUNNING HANDLER [Restart Tomcat] ***********************************************
+ok: [node2]
+
+TASK [Start Tomcat] ************************************************************
+changed: [node2]
+
+TASK [Wait for the port] *******************************************************
+ok: [node2]
+
+TASK [Check the app answers] ***************************************************
+ok: [node2]
+
+PLAY RECAP *********************************************************************
+node2                      : ok=8    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

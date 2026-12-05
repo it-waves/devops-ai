@@ -1,0 +1,8 @@
+---
+- name: Not idempotent
+  hosts: node1
+  tasks:
+    - name: Make a folder with command
+      ansible.builtin.command: mkdir -p /home/node1/idem
+    - name: Append a line with shell
+      ansible.builtin.shell: echo "port=8080" >> /home/node1/idem/app.conf

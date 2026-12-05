@@ -1,0 +1,56 @@
+---
+- name: Deploy CloudCart on Tomcat
+  hosts: app
+  vars:
+    tomcat_dir: "/home/{{ ansible_user }}/tomcat"
+    http_port: 8082
+    java_home: /usr/lib/jvm/java-21-openjdk-amd64
+  environment:
+    JAVA_HOME: "{{ java_home }}"
+  tasks:
+    - name: Unpack Tomcat
+      ansible.builtin.unarchive:
+        src: /tmp/tc222/tomcat.tgz
+        dest: "/home/{{ ansible_user }}"
+        creates: "{{ tomcat_dir }}/bin/catalina.sh"
+
+    - name: Set the HTTP port
+      ansible.builtin.replace:
+        path: "{{ tomcat_dir }}/conf/server.xml"
+        regexp: 'port="\d+" protocol="HTTP/1.1"'
+        replace: 'port="{{ http_port }}" protocol="HTTP/1.1"'
+      notify: Restart Tomcat
+
+    - name: Deploy the CloudCart WAR
+      ansible.builtin.copy:
+        src: /tmp/tc222/cloudcart-0.2.0.war
+        dest: "{{ tomcat_dir }}/webapps/cloudcart.war"
+        mode: "0644"
+
+    - name: Apply pending restarts before starting
+      ansible.builtin.meta: flush_handlers
+
+    - name: Start Tomcat
+      ansible.builtin.shell: "setsid nohup {{ tomcat_dir }}/bin/startup.sh >/dev/null 2>&1 < /dev/null &"
+      args:
+        creates: "{{ tomcat_dir }}/tomcat.pid"
+
+    - name: Wait for the port
+      ansible.builtin.wait_for:
+        port: "{{ http_port }}"
+        timeout: 60
+
+    - name: Check the app answers
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:{{ http_port }}/cloudcart/"
+        status_code: 200
+      register: web
+      retries: 10
+      delay: 3
+      until: web.status == 200
+
+  handlers:
+    - name: Restart Tomcat
+      ansible.builtin.command: "{{ tomcat_dir }}/bin/shutdown.sh"
+      args:
+        removes: "{{ tomcat_dir }}/tomcat.pid"

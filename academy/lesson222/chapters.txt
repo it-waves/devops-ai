@@ -1,0 +1,12 @@
+0:00 Why idempotency and debugging matter
+0:22 What to expect
+0:50 Idempotency: what breaks it
+1:32 Idempotency: how to fix it
+2:24 Deploying Tomcat and CloudCart
+3:23 Run it twice
+4:34 A change: only what is needed
+5:04 Failures: unreachable and SSH
+5:58 Failures: YAML, variables, modules
+6:49 Debugging toolkit
+7:38 Beginner mistakes
+8:01 Summary

@@ -1,0 +1,9 @@
+---
+- name: Typo in a variable
+  hosts: node1
+  vars:
+    app_port: 8080
+  tasks:
+    - name: Show the port
+      ansible.builtin.debug:
+        msg: "port is {{ app_prt }}"

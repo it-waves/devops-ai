@@ -1,0 +1,19 @@
+---
+- name: Remove the lab Tomcat
+  hosts: app
+  tasks:
+    - name: Stop Tomcat if running
+      ansible.builtin.command: "/home/{{ ansible_user }}/tomcat/bin/shutdown.sh"
+      args:
+        removes: "/home/{{ ansible_user }}/tomcat/tomcat.pid"
+      environment:
+        JAVA_HOME: /usr/lib/jvm/java-21-openjdk-amd64
+    - name: Wait for the port to close
+      ansible.builtin.wait_for:
+        port: 8082
+        state: stopped
+        timeout: 30
+    - name: Delete the folder
+      ansible.builtin.file:
+        path: "/home/{{ ansible_user }}/tomcat"
+        state: absent

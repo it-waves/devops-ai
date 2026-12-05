@@ -1,0 +1,14 @@
+PLAY [Typo in a variable] ******************************************************
+TASK [Gathering Facts] *********************************************************
+ok: [node1]
+TASK [Show the port] ***********************************************************
+[ERROR]: Task failed: Finalization of task args for 'ansible.builtin.debug' failed: Error while resolving value for 'msg': 'app_prt' is undefined
+Task failed.
+Origin: /home/claude/academy/lesson222/proj/bad_var.yml:7:7
+5     app_port: 8080
+6   tasks:
+7     - name: Show the port
+        ^ column 7
+<<< caused by >>>
+Finalization of task args for 'ansible.builtin.debug' failed.
+Origin: /home/claude/academy/lesson222/proj/bad_var.yml:8:7
