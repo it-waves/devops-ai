@@ -1,0 +1,9 @@
+0:00 Why secrets must change
+0:22 What to expect
+0:48 Rotation: a real run
+1:39 Revocation and audit trail
+2:20 Encrypted files and re-keying
+3:03 A real secret store: AWS Parameter Store
+4:28 Secrets in a CI pipeline
+5:18 Beginner mistakes
+5:37 Summary

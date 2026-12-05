@@ -1,0 +1,26 @@
+$ openssl rand -hex 8
+(generated, hidden)
+stored version 1  fingerprint 71e2bb56
+$ ./store.sh check "$OLD"
+ACCEPTED  current (v1)
+$ ./store.sh put "$NEW"   # rotate
+stored version 2  fingerprint bed281d2
+$ ./store.sh check "$OLD"
+ACCEPTED  previous (v1) - grace window
+$ ./store.sh check "$NEW"
+ACCEPTED  current (v2)
+$ ./store.sh retire
+old versions retired
+$ ./store.sh check "$OLD"
+REJECTED  revoked
+$ ./store.sh check "guess123"
+REJECTED  unknown
+$ cat audit.log
+13:12:12 ops put id=71e2bb56
+13:12:12 app accepted id=71e2bb56
+13:12:12 ops put id=bed281d2
+13:12:12 app accepted-previous id=71e2bb56
+13:12:12 app accepted id=bed281d2
+13:12:12 ops retire-old id=-
+13:12:12 app rejected-revoked id=71e2bb56
+13:12:12 app rejected id=bbf3fa9e

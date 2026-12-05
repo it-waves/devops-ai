@@ -1,0 +1,32 @@
+A password that never changes is a password that never stops leaking. This lesson shows secret rotation with a grace window, revocation, an audit trail that never logs the value, re-keying an encrypted Ansible Vault file, a real secret store in the AWS console (Systems Manager Parameter Store, SecureString, versions and history), and secrets in a CI pipeline.
+
+What you will learn:
+• Rotation: add the new secret first, switch every app, then retire the old one
+• Revocation: stopping a leaked secret at once, and the audit trail that records who did what
+• Ansible Vault: encrypt a file and re-key it with a new password
+• AWS Systems Manager Parameter Store: create a SecureString, rotate it (new version), read the history, delete it
+• Secrets in GitHub Actions: repository secrets, masking, environment secrets and required reviewers
+• Beginner mistakes
+
+Chapters:
+0:00 Why secrets must change
+0:22 What to expect
+0:48 Rotation: a real run
+1:39 Revocation and audit trail
+2:20 Encrypted files and re-keying
+3:03 A real secret store: AWS Parameter Store
+4:28 Secrets in a CI pipeline
+5:18 Beginner mistakes
+5:37 Summary
+
+DEMO STATUS: PARTIALLY VERIFIED. The rotation, revocation and audit demo uses a small lab script (a stand-in for a real secret store, real shell run, fake values). Ansible Vault is a real run. The AWS Parameter Store steps were recorded in the real AWS console with a throwaway parameter that was deleted afterwards. The GitHub Actions workflow is an example that is explained and not run in this lesson.
+
+Covers MC31 objectives 5 and 6 of the DevOps Engineering Bootcamp (Secrets and Configuration Management).
+
+Previous: Inject Secrets Safely: Environment Variables, Files and Least Privilege (Real Demo) (Lesson 225): https://youtu.be/Y7_FFS7rzM0
+Next: Certificates, safe configuration changes and recovering from a leaked secret (Lesson 227).
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#Secrets #SecretsManagement #AWS #DevSecOps #DevOps #DevOpsSimplified

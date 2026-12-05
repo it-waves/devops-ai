@@ -1,0 +1,11 @@
+$ ansible-vault encrypt secrets.yml --vault-password-file p_old
+$ head -c 60 secrets.yml
+$ANSIBLE_VAULT;1.1;AES256
+3166323962343039393961613630363033
+$ ansible-vault rekey secrets.yml --vault-password-file p_old --new-vault-password-file p_new
+Rekey successful
+$ ansible-vault view secrets.yml --vault-password-file p_old
+ERROR: Decryption failed (no vault secrets were found that could decrypt)
+
+$ ansible-vault view secrets.yml --vault-password-file p_new
+db_password: lab-only-pw-1234

@@ -1,0 +1,787 @@
+1
+00:00:00,500 --> 00:00:02,176
+A password never changes.
+
+2
+00:00:02,176 --> 00:00:03,249
+For three years.
+
+3
+00:00:03,249 --> 00:00:04,925
+Everyone who ever saw it,
+
+4
+00:00:04,925 --> 00:00:05,797
+still has it.
+
+5
+00:00:05,797 --> 00:00:06,937
+Every old laptop,
+
+6
+00:00:06,937 --> 00:00:08,076
+every old backup,
+
+7
+00:00:08,076 --> 00:00:10,356
+every person who left the company.
+
+8
+00:00:10,906 --> 00:00:12,412
+This lesson fixes that.
+
+9
+00:00:12,412 --> 00:00:14,048
+You will rotate a secret,
+
+10
+00:00:14,048 --> 00:00:15,292
+revoke the old one,
+
+11
+00:00:15,292 --> 00:00:17,648
+and keep a record of who touched it.
+
+12
+00:00:17,648 --> 00:00:19,743
+Then we use a real secret store,
+
+13
+00:00:19,743 --> 00:00:21,445
+in the real cloud console.
+
+14
+00:00:22,995 --> 00:00:24,453
+Lesson 226,
+
+15
+00:00:24,453 --> 00:00:28,230
+the third lesson of the Secrets and Configuration domain,
+
+16
+00:00:28,230 --> 00:00:29,224
+MC31.
+
+17
+00:00:29,774 --> 00:00:30,173
+First,
+
+18
+00:00:30,173 --> 00:00:30,772
+rotation,
+
+19
+00:00:30,772 --> 00:00:31,835
+with a real run.
+
+20
+00:00:31,835 --> 00:00:34,163
+Then revocation and an audit trail.
+
+21
+00:00:34,163 --> 00:00:35,559
+Then encrypted files,
+
+22
+00:00:35,559 --> 00:00:37,753
+and how to change their password.
+
+23
+00:00:38,303 --> 00:00:41,720
+Then a real secret store in the AWS console.
+
+24
+00:00:41,720 --> 00:00:42,419
+And last,
+
+25
+00:00:42,419 --> 00:00:44,361
+secrets in a CI pipeline.
+
+26
+00:00:44,361 --> 00:00:47,156
+This covers objectives 5 and 6.
+
+27
+00:00:48,706 --> 00:00:51,928
+Rotation means replacing a secret on a schedule,
+
+28
+00:00:51,928 --> 00:00:53,338
+before anyone has to.
+
+29
+00:00:53,338 --> 00:00:54,546
+If a secret leaks,
+
+30
+00:00:54,546 --> 00:00:56,896
+rotation is what limits the damage.
+
+31
+00:00:56,896 --> 00:01:01,058
+A stolen password that changes every month is worth much less.
+
+32
+00:01:01,608 --> 00:01:03,706
+Here is a small lab secret store.
+
+33
+00:01:03,706 --> 00:01:06,503
+It keeps every secret as a numbered version,
+
+34
+00:01:06,503 --> 00:01:08,410
+and it never prints the value,
+
+35
+00:01:08,410 --> 00:01:09,999
+only a short fingerprint.
+
+36
+00:01:09,999 --> 00:01:11,588
+I store the first secret.
+
+37
+00:01:11,588 --> 00:01:12,733
+It is version one,
+
+38
+00:01:12,733 --> 00:01:14,195
+and the app accepts it.
+
+39
+00:01:16,245 --> 00:01:16,980
+Now rotate.
+
+40
+00:01:16,980 --> 00:01:18,384
+I store a new secret.
+
+41
+00:01:18,384 --> 00:01:19,721
+That is version two.
+
+42
+00:01:19,721 --> 00:01:21,192
+But watch the old one.
+
+43
+00:01:21,192 --> 00:01:22,596
+It is still accepted,
+
+44
+00:01:22,596 --> 00:01:23,866
+and the store says,
+
+45
+00:01:23,866 --> 00:01:24,735
+grace window.
+
+46
+00:01:26,785 --> 00:01:28,825
+This is the safe way to rotate.
+
+47
+00:01:28,825 --> 00:01:30,471
+Add the new secret first.
+
+48
+00:01:30,471 --> 00:01:32,708
+Let every application switch over.
+
+49
+00:01:32,708 --> 00:01:33,037
+Then,
+
+50
+00:01:33,037 --> 00:01:33,958
+and only then,
+
+51
+00:01:33,958 --> 00:01:35,209
+remove the old one.
+
+52
+00:01:35,209 --> 00:01:36,722
+If you remove it first,
+
+53
+00:01:36,722 --> 00:01:38,433
+everything breaks at once.
+
+54
+00:01:39,983 --> 00:01:41,790
+Revocation is the other half.
+
+55
+00:01:41,790 --> 00:01:43,036
+Rotation is planned.
+
+56
+00:01:43,036 --> 00:01:44,905
+Revocation is for the bad day,
+
+57
+00:01:44,905 --> 00:01:47,023
+when you know a secret has leaked,
+
+58
+00:01:47,023 --> 00:01:49,391
+and the old one must stop working now.
+
+59
+00:01:49,941 --> 00:01:51,763
+I retire the old versions.
+
+60
+00:01:51,763 --> 00:01:53,935
+Now the old secret is rejected,
+
+61
+00:01:53,935 --> 00:01:55,056
+with the reason,
+
+62
+00:01:55,056 --> 00:01:55,617
+revoked.
+
+63
+00:01:55,617 --> 00:01:58,069
+And a random guess is rejected too.
+
+64
+00:02:00,119 --> 00:02:01,780
+And look at the audit log.
+
+65
+00:02:01,780 --> 00:02:03,250
+Every action is a line.
+
+66
+00:02:03,250 --> 00:02:03,952
+Who did it,
+
+67
+00:02:03,952 --> 00:02:04,847
+what they did,
+
+68
+00:02:04,847 --> 00:02:06,891
+and a fingerprint of the secret.
+
+69
+00:02:06,891 --> 00:02:08,425
+Never the secret itself.
+
+70
+00:02:08,425 --> 00:02:10,725
+An audit trail answers the question,
+
+71
+00:02:10,725 --> 00:02:11,811
+who touched what,
+
+72
+00:02:11,811 --> 00:02:12,386
+and when.
+
+73
+00:02:12,936 --> 00:02:13,709
+A good rule.
+
+74
+00:02:13,709 --> 00:02:15,061
+Rotate on a schedule.
+
+75
+00:02:15,061 --> 00:02:16,929
+Revoke immediately on a leak.
+
+76
+00:02:16,929 --> 00:02:17,896
+And always log,
+
+77
+00:02:17,896 --> 00:02:19,570
+without logging the value.
+
+78
+00:02:21,120 --> 00:02:23,365
+Secrets can also live in a file,
+
+79
+00:02:23,365 --> 00:02:25,680
+as long as the file is encrypted.
+
+80
+00:02:25,680 --> 00:02:27,364
+Ansible Vault does this,
+
+81
+00:02:27,364 --> 00:02:28,908
+and it is a real tool.
+
+82
+00:02:28,908 --> 00:02:30,521
+I encrypt a small file.
+
+83
+00:02:30,521 --> 00:02:31,082
+Open it,
+
+84
+00:02:31,082 --> 00:02:33,328
+and you see only encrypted text.
+
+85
+00:02:33,328 --> 00:02:34,731
+Safe to keep in git.
+
+86
+00:02:36,781 --> 00:02:39,387
+Rotating the vault password is one command,
+
+87
+00:02:39,387 --> 00:02:39,812
+rekey.
+
+88
+00:02:39,812 --> 00:02:41,873
+It decrypts with the old password,
+
+89
+00:02:41,873 --> 00:02:44,055
+and encrypts again with the new one.
+
+90
+00:02:44,605 --> 00:02:45,210
+Now test.
+
+91
+00:02:45,210 --> 00:02:46,756
+The old password fails.
+
+92
+00:02:46,756 --> 00:02:47,966
+Decryption failed.
+
+93
+00:02:47,966 --> 00:02:49,512
+The new password works.
+
+94
+00:02:49,512 --> 00:02:50,318
+Same secret,
+
+95
+00:02:50,318 --> 00:02:50,856
+new key.
+
+96
+00:02:52,906 --> 00:02:54,006
+Notice the limit.
+
+97
+00:02:54,006 --> 00:02:55,107
+The file is safe,
+
+98
+00:02:55,107 --> 00:02:57,761
+but the vault password is now the secret.
+
+99
+00:02:57,761 --> 00:02:59,250
+Someone has to hold it.
+
+100
+00:02:59,250 --> 00:03:02,357
+That is why teams move to a proper secret store.
+
+101
+00:03:03,907 --> 00:03:06,920
+A secret store keeps secrets in one place,
+
+102
+00:03:06,920 --> 00:03:07,637
+encrypted,
+
+103
+00:03:07,637 --> 00:03:09,933
+with access control and history.
+
+104
+00:03:09,933 --> 00:03:11,296
+Here is a real one.
+
+105
+00:03:11,296 --> 00:03:12,659
+In the AWS console,
+
+106
+00:03:12,659 --> 00:03:14,165
+open Systems Manager,
+
+107
+00:03:14,165 --> 00:03:15,672
+then Parameter Store.
+
+108
+00:03:15,672 --> 00:03:17,752
+Standard parameters are free.
+
+109
+00:03:18,302 --> 00:03:19,944
+Choose create parameter.
+
+110
+00:03:19,944 --> 00:03:20,970
+Give it a path,
+
+111
+00:03:20,970 --> 00:03:21,928
+like a folder.
+
+112
+00:03:21,928 --> 00:03:23,022
+Slash cloudcart,
+
+113
+00:03:23,022 --> 00:03:23,707
+slash lab,
+
+114
+00:03:23,707 --> 00:03:25,006
+slash database password.
+
+115
+00:03:25,006 --> 00:03:26,580
+Keep the standard tier.
+
+116
+00:03:27,130 --> 00:03:28,235
+The type matters.
+
+117
+00:03:28,235 --> 00:03:29,600
+Choose SecureString.
+
+118
+00:03:29,600 --> 00:03:32,266
+This encrypts the value with a KMS key.
+
+119
+00:03:32,266 --> 00:03:35,322
+A plain String would store it as readable text.
+
+120
+00:03:35,872 --> 00:03:36,770
+Type the value.
+
+121
+00:03:36,770 --> 00:03:38,267
+This is a fake lab value.
+
+122
+00:03:38,267 --> 00:03:39,524
+Create the parameter,
+
+123
+00:03:39,524 --> 00:03:41,141
+and it appears in the list.
+
+124
+00:03:43,191 --> 00:03:48,076
+Open it. The value is hidden by default. And there is a version number. Version one.
+
+125
+00:03:48,626 --> 00:03:49,341
+Now rotate,
+
+126
+00:03:49,341 --> 00:03:50,250
+the store way.
+
+127
+00:03:50,250 --> 00:03:51,029
+Choose edit,
+
+128
+00:03:51,029 --> 00:03:52,393
+and type a new value.
+
+129
+00:03:52,393 --> 00:03:52,718
+Save.
+
+130
+00:03:52,718 --> 00:03:54,536
+The store makes version two,
+
+131
+00:03:54,536 --> 00:03:55,965
+and keeps the old one.
+
+132
+00:03:58,015 --> 00:04:00,137
+The history tab shows both versions,
+
+133
+00:04:00,137 --> 00:04:01,964
+with who changed them and when.
+
+134
+00:04:01,964 --> 00:04:04,204
+That is versioning and an audit trail,
+
+135
+00:04:04,204 --> 00:04:04,735
+built in.
+
+136
+00:04:05,285 --> 00:04:08,780
+Your application never holds the password in its code.
+
+137
+00:04:08,780 --> 00:04:09,556
+At start up,
+
+138
+00:04:09,556 --> 00:04:11,627
+it asks the store for the value,
+
+139
+00:04:11,627 --> 00:04:13,116
+using its own identity.
+
+140
+00:04:13,116 --> 00:04:18,746
+And the scoped policy from the last lesson decides which single parameter it may fetch.
+
+141
+00:04:19,296 --> 00:04:19,816
+Cleanup.
+
+142
+00:04:19,816 --> 00:04:21,181
+Delete the parameter,
+
+143
+00:04:21,181 --> 00:04:21,961
+and confirm.
+
+144
+00:04:21,961 --> 00:04:24,820
+Always delete lab resources when you finish.
+
+145
+00:04:24,820 --> 00:04:26,315
+Nothing is left behind.
+
+146
+00:04:29,365 --> 00:04:31,603
+A CI pipeline needs secrets too.
+
+147
+00:04:31,603 --> 00:04:34,191
+GitHub Actions has a store for this.
+
+148
+00:04:34,191 --> 00:04:36,080
+In the repository settings,
+
+149
+00:04:36,080 --> 00:04:37,968
+open Secrets and variables,
+
+150
+00:04:37,968 --> 00:04:38,878
+then Actions.
+
+151
+00:04:38,878 --> 00:04:40,766
+You add a name and a value,
+
+152
+00:04:40,766 --> 00:04:42,165
+and it is encrypted.
+
+153
+00:04:42,715 --> 00:04:44,896
+The workflow refers to it by name.
+
+154
+00:04:44,896 --> 00:04:46,115
+This is an example,
+
+155
+00:04:46,115 --> 00:04:48,231
+and it is not run in this lesson.
+
+156
+00:04:48,231 --> 00:04:52,144
+The secret becomes an environment variable for that one step.
+
+157
+00:04:52,694 --> 00:04:55,109
+GitHub masks the value in the logs,
+
+158
+00:04:55,109 --> 00:04:56,719
+and shows stars instead.
+
+159
+00:04:56,719 --> 00:04:58,799
+But masking is not a guarantee.
+
+160
+00:04:58,799 --> 00:05:01,884
+A script can still change or encode the value,
+
+161
+00:05:01,884 --> 00:05:03,226
+and bypass the mask.
+
+162
+00:05:03,226 --> 00:05:04,769
+So never print secrets.
+
+163
+00:05:05,319 --> 00:05:06,317
+For production,
+
+164
+00:05:06,317 --> 00:05:08,048
+use an environment secret,
+
+165
+00:05:08,048 --> 00:05:09,645
+with required reviewers.
+
+166
+00:05:09,645 --> 00:05:12,773
+Then a deployment waits for a human to approve.
+
+167
+00:05:12,773 --> 00:05:13,105
+Also,
+
+168
+00:05:13,105 --> 00:05:16,300
+pull requests from forks do not receive secrets.
+
+169
+00:05:16,300 --> 00:05:17,564
+That is on purpose.
+
+170
+00:05:19,114 --> 00:05:20,543
+Five beginner mistakes.
+
+171
+00:05:21,093 --> 00:05:23,760
+Rotating by deleting the old secret first.
+
+172
+00:05:24,310 --> 00:05:26,721
+Logging the secret value in the audit log.
+
+173
+00:05:27,271 --> 00:05:29,852
+Never rotating, because it might break something.
+
+174
+00:05:30,402 --> 00:05:33,026
+Storing secrets as plain String parameters.
+
+175
+00:05:33,576 --> 00:05:36,285
+Leaving lab resources running after the lesson.
+
+176
+00:05:37,835 --> 00:05:38,362
+Summary.
+
+177
+00:05:38,362 --> 00:05:39,745
+Rotate on a schedule,
+
+178
+00:05:39,745 --> 00:05:40,404
+new first,
+
+179
+00:05:40,404 --> 00:05:41,721
+then retire the old.
+
+180
+00:05:41,721 --> 00:05:43,368
+Revoke at once on a leak.
+
+181
+00:05:43,368 --> 00:05:44,487
+Log every action,
+
+182
+00:05:44,487 --> 00:05:45,673
+without the value.
+
+183
+00:05:45,673 --> 00:05:49,427
+Keep secrets in a store with versions and access control.
+
+184
+00:05:49,427 --> 00:05:51,535
+And inject them into CI by name,
+
+185
+00:05:51,535 --> 00:05:52,918
+and never print them.
+
+186
+00:05:53,468 --> 00:05:54,342
+Quick check.
+
+187
+00:05:54,892 --> 00:05:57,794
+Why add the new secret before removing the old one?
+
+188
+00:05:58,344 --> 00:06:01,778
+What should an audit log contain, and what should it never contain?
+
+189
+00:06:02,328 --> 00:06:04,590
+Which parameter type encrypts the value?
+
+190
+00:06:05,140 --> 00:06:08,318
+Objectives five and six of MC31 covered.
+
+191
+00:06:08,868 --> 00:06:10,938
+Pause the video, and answer out loud.
+
+192
+00:06:21,488 --> 00:06:21,823
+Next,
+
+193
+00:06:21,823 --> 00:06:23,432
+lesson 227.
+
+194
+00:06:23,432 --> 00:06:24,304
+Certificates,
+
+195
+00:06:24,304 --> 00:06:26,114
+safe configuration changes,
+
+196
+00:06:26,114 --> 00:06:28,528
+and recovering from a leaked secret.
+
+197
+00:06:29,078 --> 00:06:32,448
+If this helped, like, share, and subscribe, so you do not miss it.
