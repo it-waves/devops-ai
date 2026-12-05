@@ -1,0 +1,67 @@
+
+PLAY [Configure CloudCart] *****************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [node2]
+ok: [node1]
+
+TASK [Create the app folder] ***************************************************
+--- before
++++ after
+@@ -1,4 +1,4 @@
+ {
+     "path": "/home/node2/cloudcart",
+-    "state": "absent"
++    "state": "directory"
+ }
+
+changed: [node2]
+--- before
++++ after
+@@ -1,4 +1,4 @@
+ {
+     "path": "/home/node1/cloudcart",
+-    "state": "absent"
++    "state": "directory"
+ }
+
+changed: [node1]
+
+TASK [Render the config from a template] ***************************************
+--- before
++++ after: /root/.ansible/tmp/ansible-local-28245_euypm5/tmp4ap4rv67/app.conf.j2
+@@ -0,0 +1,5 @@
++# managed by Ansible for node1
++app=cloudcart
++env=lab
++port=8080
++os=Ubuntu 24.04
+
+changed: [node1]
+--- before
++++ after: /root/.ansible/tmp/ansible-local-28245_euypm5/tmpqohk0ept/app.conf.j2
+@@ -0,0 +1,5 @@
++# managed by Ansible for node2
++app=cloudcart
++env=lab
++port=8080
++os=Ubuntu 24.04
+
+changed: [node2]
+
+TASK [Show where the config is] ************************************************
+ok: [node1] => {
+    "msg": "Config written to /home/node1/cloudcart/app.conf"
+}
+ok: [node2] => {
+    "msg": "Config written to /home/node2/cloudcart/app.conf"
+}
+
+RUNNING HANDLER [Record reload] ************************************************
+skipping: [node1]
+skipping: [node2]
+
+PLAY RECAP *********************************************************************
+node1                      : ok=4    changed=2    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+node2                      : ok=4    changed=2    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+

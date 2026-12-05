@@ -1,0 +1,37 @@
+A playbook is a YAML file that says: on these hosts, do these tasks, in order, the same way every time. This lesson writes a real playbook with variables, a Jinja2 template and a handler, runs it twice on two managed hosts, and shows how to test before you run.
+
+What you will learn:
+• Anatomy of a playbook: plays, hosts, vars, tasks, handlers
+• YAML basics: two spaces per level, never tabs
+• Variables, facts and where variables come from (-e, group_vars, play vars)
+• Templates with Jinja2: one file, the right values for every host
+• Reading ansible-playbook output and the PLAY RECAP
+• The second run: changed=0 proves the playbook is safe to repeat
+• Handlers and notify: run only after a change
+• ansible-playbook --syntax-check, --list-tasks, --check and --diff
+• Beginner mistakes
+
+Chapters:
+0:00 Why playbooks
+0:21 What to expect
+0:42 Anatomy of a playbook
+1:33 Variables and facts
+2:22 Templates with Jinja2
+3:04 The first run
+3:36 The second run: changed 0
+4:02 Handlers
+5:04 Syntax check, list tasks, check and diff
+5:38 Beginner mistakes
+5:59 Summary
+
+DEMO STATUS: everything shown ran with real ansible-core 2.22 over real SSH on two managed hosts (two Linux accounts on separate SSH servers on one machine, not cloud servers). The handler in this lab only writes a line to a log file, because those hosts have no real service; on a real server it would use the service module with state restarted.
+
+Covers MC30 objective 3 of the DevOps Engineering Bootcamp (Ansible).
+
+Previous: Ansible Basics: Inventory, SSH and Ad Hoc Commands (Real Demo) (Lesson 219): https://youtu.be/OeUBUdKDaCc
+Next: Ansible roles, collections, privilege escalation and Vault (Lesson 221).
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#Ansible #AnsiblePlaybook #DevOps #Automation #Linux #DevOpsSimplified

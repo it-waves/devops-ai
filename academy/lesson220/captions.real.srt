@@ -1,0 +1,883 @@
+1
+00:00:00,500 --> 00:00:03,362
+Ad hoc commands are good for one quick task.
+
+2
+00:00:03,362 --> 00:00:05,573
+But a real server needs ten tasks,
+
+3
+00:00:05,573 --> 00:00:06,158
+in order,
+
+4
+00:00:06,158 --> 00:00:07,719
+the same way every time,
+
+5
+00:00:07,719 --> 00:00:09,865
+and you want to keep them in Git.
+
+6
+00:00:10,415 --> 00:00:11,568
+That is a playbook.
+
+7
+00:00:11,568 --> 00:00:12,599
+A file that says,
+
+8
+00:00:12,599 --> 00:00:13,508
+on these hosts,
+
+9
+00:00:13,508 --> 00:00:14,418
+do these tasks.
+
+10
+00:00:14,418 --> 00:00:16,177
+In this lesson you write one,
+
+11
+00:00:16,177 --> 00:00:17,086
+with variables,
+
+12
+00:00:17,086 --> 00:00:17,753
+a template,
+
+13
+00:00:17,753 --> 00:00:18,603
+and a handler,
+
+14
+00:00:18,603 --> 00:00:20,058
+and you run it for real.
+
+15
+00:00:21,608 --> 00:00:25,064
+Lesson 220, the second lesson of the Ansible domain.
+
+16
+00:00:25,614 --> 00:00:25,999
+First,
+
+17
+00:00:25,999 --> 00:00:27,669
+the anatomy of a playbook.
+
+18
+00:00:27,669 --> 00:00:28,633
+Then variables.
+
+19
+00:00:28,633 --> 00:00:29,596
+Then templates.
+
+20
+00:00:29,596 --> 00:00:30,431
+Then the run,
+
+21
+00:00:30,431 --> 00:00:31,651
+and the second run.
+
+22
+00:00:32,201 --> 00:00:33,187
+Then handlers,
+
+23
+00:00:33,187 --> 00:00:33,821
+and last,
+
+24
+00:00:33,821 --> 00:00:35,369
+the safe ways to test,
+
+25
+00:00:35,369 --> 00:00:36,777
+check mode and diff.
+
+26
+00:00:36,777 --> 00:00:38,678
+Everything is real Ansible,
+
+27
+00:00:38,678 --> 00:00:39,805
+over real SSH,
+
+28
+00:00:39,805 --> 00:00:41,353
+on the same two hosts.
+
+29
+00:00:42,903 --> 00:00:44,814
+A playbook is a YAML file.
+
+30
+00:00:44,814 --> 00:00:46,329
+It has a list of plays.
+
+31
+00:00:46,329 --> 00:00:48,174
+Each play says three things.
+
+32
+00:00:48,174 --> 00:00:48,965
+Which hosts,
+
+33
+00:00:48,965 --> 00:00:50,019
+which variables,
+
+34
+00:00:50,019 --> 00:00:51,074
+and which tasks.
+
+35
+00:00:51,624 --> 00:00:52,518
+Here is ours.
+
+36
+00:00:52,518 --> 00:00:52,931
+Hosts,
+
+37
+00:00:52,931 --> 00:00:53,481
+servers.
+
+38
+00:00:53,481 --> 00:00:56,026
+That is the group from the inventory.
+
+39
+00:00:56,026 --> 00:00:56,370
+Vars,
+
+40
+00:00:56,370 --> 00:00:57,195
+an app name,
+
+41
+00:00:57,195 --> 00:00:57,676
+a port,
+
+42
+00:00:57,676 --> 00:00:58,571
+and a folder.
+
+43
+00:00:58,571 --> 00:00:59,602
+And then tasks.
+
+44
+00:01:00,152 --> 00:01:01,528
+Each task has a name,
+
+45
+00:01:01,528 --> 00:01:02,117
+a module,
+
+46
+00:01:02,117 --> 00:01:03,885
+and the module's arguments.
+
+47
+00:01:03,885 --> 00:01:06,178
+The first one uses the file module,
+
+48
+00:01:06,178 --> 00:01:07,815
+to create the app folder.
+
+49
+00:01:07,815 --> 00:01:08,863
+Notice the name.
+
+50
+00:01:08,863 --> 00:01:10,566
+A good name is a sentence,
+
+51
+00:01:10,566 --> 00:01:13,251
+because it is printed when the task runs.
+
+52
+00:01:15,301 --> 00:01:17,495
+The second task renders a template.
+
+53
+00:01:17,495 --> 00:01:20,568
+The third prints a message with the debug module.
+
+54
+00:01:20,568 --> 00:01:21,696
+And at the bottom,
+
+55
+00:01:21,696 --> 00:01:22,260
+handlers.
+
+56
+00:01:22,260 --> 00:01:23,514
+I come back to that.
+
+57
+00:01:24,064 --> 00:01:25,991
+YAML cares about spaces.
+
+58
+00:01:25,991 --> 00:01:27,847
+Two spaces for each level,
+
+59
+00:01:27,847 --> 00:01:28,632
+never tabs.
+
+60
+00:01:28,632 --> 00:01:32,128
+A wrong indent is the most common beginner error.
+
+61
+00:01:33,678 --> 00:01:34,353
+Variables.
+
+62
+00:01:34,353 --> 00:01:35,703
+Defined in the play,
+
+63
+00:01:35,703 --> 00:01:36,378
+with vars.
+
+64
+00:01:36,378 --> 00:01:38,672
+And used with double curly braces.
+
+65
+00:01:38,672 --> 00:01:42,385
+App_dir uses the user name and the app name,
+
+66
+00:01:42,385 --> 00:01:45,219
+and Ansible builds the path for each host.
+
+67
+00:01:45,769 --> 00:01:47,864
+Variables come from many places.
+
+68
+00:01:47,864 --> 00:01:48,453
+The play,
+
+69
+00:01:48,453 --> 00:01:49,369
+the inventory,
+
+70
+00:01:49,369 --> 00:01:51,005
+a group_vars folder,
+
+71
+00:01:51,005 --> 00:01:51,398
+facts,
+
+72
+00:01:51,398 --> 00:01:52,773
+and the command line.
+
+73
+00:01:52,773 --> 00:01:56,373
+-e on the command line wins over almost everything.
+
+74
+00:01:56,373 --> 00:01:58,271
+We will use that in a moment.
+
+75
+00:02:00,321 --> 00:02:02,537
+Remember facts from the last lesson?
+
+76
+00:02:02,537 --> 00:02:05,493
+Ansible gathers them at the start of every play,
+
+77
+00:02:05,493 --> 00:02:06,909
+that is the first line,
+
+78
+00:02:06,909 --> 00:02:07,894
+gathering facts.
+
+79
+00:02:07,894 --> 00:02:11,158
+So the distribution and the version are ready to use.
+
+80
+00:02:11,708 --> 00:02:13,061
+Keep the rule simple.
+
+81
+00:02:13,061 --> 00:02:14,671
+Put defaults in the play,
+
+82
+00:02:14,671 --> 00:02:15,830
+or in a vars file,
+
+83
+00:02:15,830 --> 00:02:19,243
+put values that belong to a group in group_vars,
+
+84
+00:02:19,243 --> 00:02:21,884
+and use -e only for a quick override.
+
+85
+00:02:23,434 --> 00:02:24,090
+Templates.
+
+86
+00:02:24,090 --> 00:02:26,515
+A template is a text file with holes,
+
+87
+00:02:26,515 --> 00:02:27,892
+written in Jinja2.
+
+88
+00:02:27,892 --> 00:02:30,645
+It is stored in a folder called templates,
+
+89
+00:02:30,645 --> 00:02:32,415
+and it ends with .j2.
+
+90
+00:02:32,965 --> 00:02:34,264
+Ours has five lines.
+
+91
+00:02:34,264 --> 00:02:36,148
+A comment with the host name.
+
+92
+00:02:36,148 --> 00:02:36,992
+The app name,
+
+93
+00:02:36,992 --> 00:02:38,032
+the environment,
+
+94
+00:02:38,032 --> 00:02:40,240
+from the inventory group variable,
+
+95
+00:02:40,240 --> 00:02:40,824
+the port,
+
+96
+00:02:40,824 --> 00:02:42,448
+and the operating system,
+
+97
+00:02:42,448 --> 00:02:43,163
+from facts.
+
+98
+00:02:43,713 --> 00:02:45,961
+The template module fills the holes,
+
+99
+00:02:45,961 --> 00:02:47,585
+separately for every host,
+
+100
+00:02:47,585 --> 00:02:48,835
+and writes the file.
+
+101
+00:02:48,835 --> 00:02:50,771
+Here is the result on node1.
+
+102
+00:02:50,771 --> 00:02:51,583
+Its own name,
+
+103
+00:02:51,583 --> 00:02:52,083
+the app,
+
+104
+00:02:52,083 --> 00:02:53,332
+the environment lab,
+
+105
+00:02:53,332 --> 00:02:55,018
+port 8080,
+
+106
+00:02:55,018 --> 00:02:56,705
+Ubuntu twenty four oh four.
+
+107
+00:02:58,755 --> 00:03:03,512
+This is why templates matter. One file, and every server gets the right values.
+
+108
+00:03:05,062 --> 00:03:05,795
+Now run it.
+
+109
+00:03:05,795 --> 00:03:07,262
+ansible-playbook,
+
+110
+00:03:07,262 --> 00:03:08,462
+and the file name.
+
+111
+00:03:08,462 --> 00:03:10,329
+The output follows the file.
+
+112
+00:03:10,329 --> 00:03:11,129
+A play line,
+
+113
+00:03:11,129 --> 00:03:13,062
+then one block for each task.
+
+114
+00:03:13,612 --> 00:03:14,720
+Gathering facts,
+
+115
+00:03:14,720 --> 00:03:14,928
+ok.
+
+116
+00:03:14,928 --> 00:03:16,451
+Create the app folder,
+
+117
+00:03:16,451 --> 00:03:17,005
+changed,
+
+118
+00:03:17,005 --> 00:03:17,975
+on both hosts.
+
+119
+00:03:17,975 --> 00:03:19,222
+Render the config,
+
+120
+00:03:19,222 --> 00:03:19,776
+changed.
+
+121
+00:03:19,776 --> 00:03:20,607
+The message,
+
+122
+00:03:20,607 --> 00:03:20,814
+ok,
+
+123
+00:03:20,814 --> 00:03:22,892
+because debug changes nothing.
+
+124
+00:03:23,442 --> 00:03:24,226
+At the end,
+
+125
+00:03:24,226 --> 00:03:24,939
+the recap.
+
+126
+00:03:24,939 --> 00:03:25,581
+Node1,
+
+127
+00:03:25,581 --> 00:03:26,152
+ok five,
+
+128
+00:03:26,152 --> 00:03:27,150
+changed three.
+
+129
+00:03:27,150 --> 00:03:28,433
+Same for node2.
+
+130
+00:03:28,433 --> 00:03:29,931
+Read the recap first,
+
+131
+00:03:29,931 --> 00:03:30,430
+always.
+
+132
+00:03:30,430 --> 00:03:32,213
+It tells you unreachable,
+
+133
+00:03:32,213 --> 00:03:32,997
+and failed,
+
+134
+00:03:32,997 --> 00:03:33,853
+at a glance.
+
+135
+00:03:36,903 --> 00:03:40,828
+Now the most important experiment. Run the very same playbook again.
+
+136
+00:03:41,378 --> 00:03:42,605
+Every task says ok.
+
+137
+00:03:42,605 --> 00:03:43,444
+Changed zero,
+
+138
+00:03:43,444 --> 00:03:44,348
+on both hosts.
+
+139
+00:03:44,348 --> 00:03:45,639
+Nothing was touched,
+
+140
+00:03:45,639 --> 00:03:48,866
+because everything was already in the right state.
+
+141
+00:03:50,916 --> 00:03:54,452
+That is the proof that the playbook is safe to run again.
+
+142
+00:03:54,452 --> 00:03:55,569
+Run it every hour,
+
+143
+00:03:55,569 --> 00:03:56,748
+and nothing breaks.
+
+144
+00:03:56,748 --> 00:03:58,733
+If something is changed by hand,
+
+145
+00:03:58,733 --> 00:04:00,346
+the next run puts it back.
+
+146
+00:04:03,396 --> 00:04:04,250
+Now handlers.
+
+147
+00:04:04,250 --> 00:04:08,452
+Some tasks should trigger an action only when something changed.
+
+148
+00:04:08,452 --> 00:04:10,290
+After a config file changes,
+
+149
+00:04:10,290 --> 00:04:11,604
+restart the service.
+
+150
+00:04:11,604 --> 00:04:13,376
+If the file did not change,
+
+151
+00:04:13,376 --> 00:04:14,361
+do not restart.
+
+152
+00:04:14,911 --> 00:04:16,065
+That is a handler.
+
+153
+00:04:16,065 --> 00:04:18,373
+The template task has a notify line,
+
+154
+00:04:18,373 --> 00:04:19,911
+with the handler's name.
+
+155
+00:04:19,911 --> 00:04:21,642
+A handler is a normal task,
+
+156
+00:04:21,642 --> 00:04:23,180
+in the handlers section,
+
+157
+00:04:23,180 --> 00:04:24,270
+and it runs once,
+
+158
+00:04:24,270 --> 00:04:25,744
+at the end of the play,
+
+159
+00:04:25,744 --> 00:04:28,693
+and only if it was notified by a changed task.
+
+160
+00:04:29,243 --> 00:04:30,266
+In the first run,
+
+161
+00:04:30,266 --> 00:04:31,289
+the file changed,
+
+162
+00:04:31,289 --> 00:04:32,432
+so the handler ran.
+
+163
+00:04:32,432 --> 00:04:33,516
+In the second run,
+
+164
+00:04:33,516 --> 00:04:34,479
+nothing changed,
+
+165
+00:04:34,479 --> 00:04:36,645
+and there is no handler line at all.
+
+166
+00:04:38,695 --> 00:04:41,770
+Now I change the port to 9090,
+
+167
+00:04:41,770 --> 00:04:43,107
+on the command line.
+
+168
+00:04:43,107 --> 00:04:44,845
+Only the template changes,
+
+169
+00:04:44,845 --> 00:04:46,650
+and the handler runs again.
+
+170
+00:04:46,650 --> 00:04:49,056
+The log on node1 shows two lines.
+
+171
+00:04:49,056 --> 00:04:50,727
+One for each real change.
+
+172
+00:04:52,777 --> 00:04:53,523
+In this lab,
+
+173
+00:04:53,523 --> 00:04:56,009
+the handler only writes a line to a log,
+
+174
+00:04:56,009 --> 00:04:58,370
+because my hosts have no real service.
+
+175
+00:04:58,370 --> 00:04:59,675
+On a real web server,
+
+176
+00:04:59,675 --> 00:05:02,160
+the handler would be the service module,
+
+177
+00:05:02,160 --> 00:05:03,465
+with state restarted.
+
+178
+00:05:05,015 --> 00:05:07,532
+Three ways to test, before you touch anything.
+
+179
+00:05:08,082 --> 00:05:13,629
+Syntax check. It parses the file, and it prints the playbook name, if the YAML is fine.
+
+180
+00:05:14,179 --> 00:05:14,810
+List tasks.
+
+181
+00:05:14,810 --> 00:05:15,843
+It shows the plan,
+
+182
+00:05:15,843 --> 00:05:16,359
+the play,
+
+183
+00:05:16,359 --> 00:05:17,908
+and the names of the tasks,
+
+184
+00:05:17,908 --> 00:05:19,342
+without running anything.
+
+185
+00:05:19,892 --> 00:05:20,830
+And check mode,
+
+186
+00:05:20,830 --> 00:05:22,144
+with --check,
+
+187
+00:05:22,144 --> 00:05:23,333
+and --diff.
+
+188
+00:05:23,333 --> 00:05:24,834
+Ansible pretends to run,
+
+189
+00:05:24,834 --> 00:05:26,586
+and shows what would change,
+
+190
+00:05:26,586 --> 00:05:28,150
+with a diff of each file.
+
+191
+00:05:28,150 --> 00:05:30,153
+Here it would create the folder,
+
+192
+00:05:30,153 --> 00:05:32,217
+and the five lines of the config.
+
+193
+00:05:32,217 --> 00:05:33,469
+Nothing was changed.
+
+194
+00:05:33,469 --> 00:05:35,721
+Use this before every important run.
+
+195
+00:05:38,771 --> 00:05:40,200
+Five beginner mistakes.
+
+196
+00:05:40,750 --> 00:05:43,524
+Wrong indentation in YAML, or tabs.
+
+197
+00:05:44,074 --> 00:05:46,996
+Tasks with no name, so the output tells you nothing.
+
+198
+00:05:47,546 --> 00:05:51,365
+Using shell and command for everything, so every run says changed.
+
+199
+00:05:51,915 --> 00:05:55,734
+A handler name that does not match the notify line, exactly.
+
+200
+00:05:56,284 --> 00:05:58,417
+Skipping check mode on a production run.
+
+201
+00:05:59,967 --> 00:06:00,514
+Summary.
+
+202
+00:06:00,514 --> 00:06:03,113
+A playbook is a YAML file of plays.
+
+203
+00:06:03,113 --> 00:06:04,481
+Each play has hosts,
+
+204
+00:06:04,481 --> 00:06:05,165
+variables,
+
+205
+00:06:05,165 --> 00:06:05,575
+tasks,
+
+206
+00:06:05,575 --> 00:06:06,464
+and handlers.
+
+207
+00:06:06,464 --> 00:06:09,131
+Templates fill in values for each host.
+
+208
+00:06:09,131 --> 00:06:11,115
+A second run changes nothing,
+
+209
+00:06:11,115 --> 00:06:12,619
+if the state is right.
+
+210
+00:06:12,619 --> 00:06:14,876
+Handlers run only after a change.
+
+211
+00:06:14,876 --> 00:06:16,449
+Test with syntax check,
+
+212
+00:06:16,449 --> 00:06:17,201
+list tasks,
+
+213
+00:06:17,201 --> 00:06:18,911
+and check mode with diff.
+
+214
+00:06:19,461 --> 00:06:20,336
+Quick check.
+
+215
+00:06:20,886 --> 00:06:23,488
+What does the recap line, changed zero, tell you?
+
+216
+00:06:24,038 --> 00:06:25,340
+When does a handler run?
+
+217
+00:06:25,890 --> 00:06:28,876
+Which option shows what would change, without changing it?
+
+218
+00:06:29,426 --> 00:06:31,624
+Objective three of MC30 covered.
+
+219
+00:06:32,174 --> 00:06:34,243
+Pause the video, and answer out loud.
+
+220
+00:06:44,793 --> 00:06:49,721
+Next, roles and collections, and then privilege escalation and Ansible Vault.
+
+221
+00:06:50,271 --> 00:06:53,642
+If this helped, like, share, and subscribe, so you do not miss it.

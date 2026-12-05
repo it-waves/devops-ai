@@ -1,0 +1,8 @@
+
+playbook: site.yml
+
+  play #1 (servers): Configure CloudCart	TAGS: []
+    tasks:
+      Create the app folder	TAGS: []
+      Render the config from a template	TAGS: []
+      Show where the config is	TAGS: []

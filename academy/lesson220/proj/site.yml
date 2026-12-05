@@ -1,0 +1,28 @@
+---
+- name: Configure CloudCart
+  hosts: servers
+  vars:
+    app_name: cloudcart
+    app_port: 8080
+    app_dir: "/home/{{ ansible_user }}/{{ app_name }}"
+  tasks:
+    - name: Create the app folder
+      ansible.builtin.file:
+        path: "{{ app_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Render the config from a template
+      ansible.builtin.template:
+        src: app.conf.j2
+        dest: "{{ app_dir }}/app.conf"
+        mode: "0644"
+      notify: Record reload
+
+    - name: Show where the config is
+      ansible.builtin.debug:
+        msg: "Config written to {{ app_dir }}/app.conf"
+
+  handlers:
+    - name: Record reload
+      ansible.builtin.shell: echo "reloaded" >> {{ app_dir }}/reload.log

@@ -1,0 +1,31 @@
+
+PLAY [Configure CloudCart] *****************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [node2]
+ok: [node1]
+
+TASK [Create the app folder] ***************************************************
+changed: [node2]
+changed: [node1]
+
+TASK [Render the config from a template] ***************************************
+changed: [node1]
+changed: [node2]
+
+TASK [Show where the config is] ************************************************
+ok: [node1] => {
+    "msg": "Config written to /home/node1/cloudcart/app.conf"
+}
+ok: [node2] => {
+    "msg": "Config written to /home/node2/cloudcart/app.conf"
+}
+
+RUNNING HANDLER [Record reload] ************************************************
+changed: [node1]
+changed: [node2]
+
+PLAY RECAP *********************************************************************
+node1                      : ok=5    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+node2                      : ok=5    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

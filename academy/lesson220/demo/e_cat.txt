@@ -1,0 +1,6 @@
+node1 | CHANGED | rc=0 >>
+# managed by Ansible for node1
+app=cloudcart
+env=lab
+port=8080
+os=Ubuntu 24.04

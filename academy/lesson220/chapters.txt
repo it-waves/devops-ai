@@ -1,0 +1,11 @@
+0:00 Why playbooks
+0:21 What to expect
+0:42 Anatomy of a playbook
+1:33 Variables and facts
+2:22 Templates with Jinja2
+3:04 The first run
+3:36 The second run: changed 0
+4:02 Handlers
+5:04 Syntax check, list tasks, check and diff
+5:38 Beginner mistakes
+5:59 Summary
