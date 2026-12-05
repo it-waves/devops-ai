@@ -1,0 +1,11 @@
+0:00 Why environments, secrets and drift
+0:22 What to expect
+0:51 Environments: variable files
+1:29 Environments: workspaces
+1:59 Sensitive values and state
+2:42 Drift on real AWS
+3:25 Import an existing resource
+4:05 The AWS console
+4:23 Checks in a pipeline
+5:00 Beginner mistakes
+5:20 Summary

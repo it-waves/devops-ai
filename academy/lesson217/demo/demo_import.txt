@@ -1,0 +1,10 @@
+$ terraform plan
+  # aws_s3_bucket.legacy will be imported
+Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.
+$ terraform apply
+aws_s3_bucket.legacy: Importing... [id=lab217-legacy-3321eb9a]
+aws_s3_bucket.legacy: Import complete [id=lab217-legacy-3321eb9a]
+Apply complete! Resources: 1 imported, 0 added, 0 changed, 0 destroyed.
+$ terraform state list
+aws_s3_bucket.app
+aws_s3_bucket.legacy

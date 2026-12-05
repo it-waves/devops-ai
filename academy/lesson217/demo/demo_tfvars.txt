@@ -1,0 +1,15 @@
+$ terraform apply -var-file=dev.tfvars
+  # local_file.config will be created
+      + content              = <<-EOT
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + filename             = "./app-dev.conf"
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+
+$ cat app-dev.conf
+env=dev
+replicas=1

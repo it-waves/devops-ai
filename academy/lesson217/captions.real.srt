@@ -1,0 +1,623 @@
+1
+00:00:00,500 --> 00:00:03,644
+Your Terraform code works for one environment.
+
+2
+00:00:03,644 --> 00:00:04,806
+Now you need dev,
+
+3
+00:00:04,806 --> 00:00:05,421
+and test,
+
+4
+00:00:05,421 --> 00:00:06,036
+and prod.
+
+5
+00:00:06,036 --> 00:00:06,719
+Same code,
+
+6
+00:00:06,719 --> 00:00:07,881
+different values.
+
+7
+00:00:08,431 --> 00:00:11,973
+And the database password. It must never sit in a file in Git.
+
+8
+00:00:12,523 --> 00:00:15,981
+And what happens when someone changes a resource by hand,
+
+9
+00:00:15,981 --> 00:00:16,891
+in the console?
+
+10
+00:00:16,891 --> 00:00:18,711
+This lesson answers all three,
+
+11
+00:00:18,711 --> 00:00:21,077
+and then puts the checks in a pipeline.
+
+12
+00:00:22,627 --> 00:00:26,382
+Lesson two seventeen, the fourth lesson of the Terraform domain.
+
+13
+00:00:26,932 --> 00:00:27,327
+First,
+
+14
+00:00:27,327 --> 00:00:28,182
+environments,
+
+15
+00:00:28,182 --> 00:00:30,815
+with variable files and with workspaces.
+
+16
+00:00:30,815 --> 00:00:32,263
+Then sensitive values,
+
+17
+00:00:32,263 --> 00:00:34,633
+and a surprise about the state file.
+
+18
+00:00:35,183 --> 00:00:40,986
+Then drift and import, on real AWS. And last, the checks that run in a pipeline.
+
+19
+00:00:41,536 --> 00:00:44,152
+Everything you see is real Terraform.
+
+20
+00:00:44,152 --> 00:00:47,900
+The drift and import demos run on a real AWS account,
+
+21
+00:00:47,900 --> 00:00:50,304
+and I delete everything afterward.
+
+22
+00:00:51,854 --> 00:00:53,247
+One configuration,
+
+23
+00:00:53,247 --> 00:00:54,641
+many environments.
+
+24
+00:00:54,641 --> 00:00:59,054
+The simplest way is a variable file for each environment.
+
+25
+00:00:59,054 --> 00:01:02,537
+Dev dot tfvars sets the environment to dev,
+
+26
+00:01:02,537 --> 00:01:03,853
+with one replica.
+
+27
+00:01:03,853 --> 00:01:06,021
+Prod dot tfvars sets prod,
+
+28
+00:01:06,021 --> 00:01:06,873
+with three.
+
+29
+00:01:07,423 --> 00:01:09,856
+You choose the file when you run.
+
+30
+00:01:09,856 --> 00:01:13,839
+Apply with dash var dash file equals dev.tfvars,
+
+31
+00:01:13,839 --> 00:01:17,084
+and Terraform creates app-dev.conf,
+
+32
+00:01:17,084 --> 00:01:20,329
+with env equals dev and replicas equals one.
+
+33
+00:01:22,379 --> 00:01:23,864
+The code stays the same.
+
+34
+00:01:23,864 --> 00:01:25,287
+Only the values change.
+
+35
+00:01:25,287 --> 00:01:27,947
+That is what makes environments comparable.
+
+36
+00:01:29,497 --> 00:01:32,725
+A workspace is a separate state for the same code.
+
+37
+00:01:32,725 --> 00:01:35,307
+Terraform workspace new dev creates one.
+
+38
+00:01:35,307 --> 00:01:36,921
+New prod creates another.
+
+39
+00:01:37,471 --> 00:01:39,793
+Each workspace keeps its own state,
+
+40
+00:01:39,793 --> 00:01:43,043
+in a folder called terraform.tfstate.d.
+
+41
+00:01:43,043 --> 00:01:44,901
+Dev and prod are kept apart,
+
+42
+00:01:44,901 --> 00:01:47,156
+even though the code is identical.
+
+43
+00:01:47,706 --> 00:01:49,134
+Workspaces suit small,
+
+44
+00:01:49,134 --> 00:01:50,497
+similar environments.
+
+45
+00:01:50,497 --> 00:01:54,585
+For large environments with different accounts and credentials,
+
+46
+00:01:54,585 --> 00:01:57,959
+many teams use separate folders with separate state.
+
+47
+00:01:57,959 --> 00:01:58,608
+Know both.
+
+48
+00:02:00,158 --> 00:02:00,931
+Now secrets.
+
+49
+00:02:00,931 --> 00:02:02,799
+Mark a variable as sensitive,
+
+50
+00:02:02,799 --> 00:02:06,665
+and Terraform hides its value in the plan and in the output.
+
+51
+00:02:07,215 --> 00:02:08,009
+In the plan,
+
+52
+00:02:08,009 --> 00:02:10,128
+the input shows sensitive value.
+
+53
+00:02:10,128 --> 00:02:10,923
+After apply,
+
+54
+00:02:10,923 --> 00:02:13,108
+terraform output shows sensitive,
+
+55
+00:02:13,108 --> 00:02:14,233
+not the password.
+
+56
+00:02:14,783 --> 00:02:16,324
+But here is the surprise.
+
+57
+00:02:16,324 --> 00:02:18,851
+I search the state file for the password,
+
+58
+00:02:18,851 --> 00:02:19,837
+and it is there,
+
+59
+00:02:19,837 --> 00:02:20,577
+three times,
+
+60
+00:02:20,577 --> 00:02:21,439
+in plain text.
+
+61
+00:02:23,489 --> 00:02:26,122
+Sensitive hides a value from the screen,
+
+62
+00:02:26,122 --> 00:02:27,373
+not from the state.
+
+63
+00:02:27,373 --> 00:02:29,480
+So protect the state: a private,
+
+64
+00:02:29,480 --> 00:02:30,599
+encrypted bucket,
+
+65
+00:02:30,599 --> 00:02:31,915
+with limited access.
+
+66
+00:02:31,915 --> 00:02:34,878
+Never put a secret in a tfvars file in Git.
+
+67
+00:02:34,878 --> 00:02:37,313
+Pass it with an environment variable,
+
+68
+00:02:37,313 --> 00:02:39,617
+or fetch it from a secrets manager.
+
+69
+00:02:42,667 --> 00:02:43,377
+Now drift.
+
+70
+00:02:43,377 --> 00:02:47,354
+That is when the real world no longer matches your code.
+
+71
+00:02:47,354 --> 00:02:49,414
+This is a real bucket on AWS,
+
+72
+00:02:49,414 --> 00:02:50,905
+created by Terraform,
+
+73
+00:02:50,905 --> 00:02:53,462
+with the tag environment equals dev.
+
+74
+00:02:54,012 --> 00:02:59,281
+Now someone changes the tag by hand, to prod. Terraform knows nothing about it yet.
+
+75
+00:02:59,831 --> 00:03:00,591
+I run plan.
+
+76
+00:03:00,591 --> 00:03:01,972
+Terraform refreshes,
+
+77
+00:03:01,972 --> 00:03:02,594
+compares,
+
+78
+00:03:02,594 --> 00:03:03,492
+and shows it.
+
+79
+00:03:03,492 --> 00:03:04,597
+The tag is prod,
+
+80
+00:03:04,597 --> 00:03:06,117
+and the code says dev.
+
+81
+00:03:06,117 --> 00:03:07,084
+One to change.
+
+82
+00:03:09,134 --> 00:03:09,964
+I run apply,
+
+83
+00:03:09,964 --> 00:03:11,970
+and the tag goes back to dev.
+
+84
+00:03:11,970 --> 00:03:13,076
+Plan again says,
+
+85
+00:03:13,076 --> 00:03:13,837
+no changes.
+
+86
+00:03:13,837 --> 00:03:15,842
+That is how plan finds drift,
+
+87
+00:03:15,842 --> 00:03:17,433
+and how apply fixes it.
+
+88
+00:03:17,983 --> 00:03:18,655
+In a team,
+
+89
+00:03:18,655 --> 00:03:20,201
+run plan on a schedule.
+
+90
+00:03:20,201 --> 00:03:24,703
+A plan that is not empty means something changed outside Terraform.
+
+91
+00:03:26,253 --> 00:03:28,403
+Import is the opposite problem.
+
+92
+00:03:28,403 --> 00:03:30,207
+A resource already exists,
+
+93
+00:03:30,207 --> 00:03:31,109
+made by hand,
+
+94
+00:03:31,109 --> 00:03:33,398
+and Terraform does not manage it.
+
+95
+00:03:33,398 --> 00:03:37,005
+Here it is a bucket called lab217-legacy.
+
+96
+00:03:37,555 --> 00:03:39,336
+You write the resource block,
+
+97
+00:03:39,336 --> 00:03:40,564
+and an import block,
+
+98
+00:03:40,564 --> 00:03:42,652
+with the address and the real ID.
+
+99
+00:03:42,652 --> 00:03:43,266
+Plan says,
+
+100
+00:03:43,266 --> 00:03:44,126
+one to import.
+
+101
+00:03:44,676 --> 00:03:45,430
+Apply says,
+
+102
+00:03:45,430 --> 00:03:46,526
+import complete,
+
+103
+00:03:46,526 --> 00:03:49,131
+and state list now shows both buckets.
+
+104
+00:03:49,131 --> 00:03:50,571
+Terraform manages it,
+
+105
+00:03:50,571 --> 00:03:51,736
+with no downtime,
+
+106
+00:03:51,736 --> 00:03:53,038
+and no re-creation.
+
+107
+00:03:55,088 --> 00:03:57,155
+Always run plan after an import.
+
+108
+00:03:57,155 --> 00:03:59,998
+If your code differs from the real resource,
+
+109
+00:03:59,998 --> 00:04:01,742
+the plan shows the changes,
+
+110
+00:04:01,742 --> 00:04:04,326
+so fix the code until the plan is clean.
+
+111
+00:04:05,876 --> 00:04:07,533
+Back in the AWS console,
+
+112
+00:04:07,533 --> 00:04:11,055
+the tag on the app bucket is environment dev again.
+
+113
+00:04:11,055 --> 00:04:12,575
+Terraform put it back.
+
+114
+00:04:13,125 --> 00:04:14,793
+And here are both buckets.
+
+115
+00:04:14,793 --> 00:04:16,653
+One was created by Terraform,
+
+116
+00:04:16,653 --> 00:04:17,744
+one was imported.
+
+117
+00:04:17,744 --> 00:04:19,027
+When the demo ended,
+
+118
+00:04:19,027 --> 00:04:22,106
+I destroyed both and checked that they are gone.
+
+119
+00:04:23,656 --> 00:04:23,996
+Last,
+
+120
+00:04:23,996 --> 00:04:25,424
+checks in a pipeline.
+
+121
+00:04:25,424 --> 00:04:29,165
+Two commands catch most mistakes before anyone applies.
+
+122
+00:04:29,165 --> 00:04:33,381
+Terraform fmt dash check fails when the code is not formatted.
+
+123
+00:04:33,381 --> 00:04:35,217
+Here it lists main.tf,
+
+124
+00:04:35,217 --> 00:04:37,053
+and the exit code is three.
+
+125
+00:04:39,103 --> 00:04:41,656
+Terraform validate catches a real error.
+
+126
+00:04:41,656 --> 00:04:44,593
+A reference to a variable that does not exist,
+
+127
+00:04:44,593 --> 00:04:47,018
+and it even suggests the name I meant.
+
+128
+00:04:49,068 --> 00:04:51,351
+A pipeline job runs fmt check,
+
+129
+00:04:51,351 --> 00:04:52,036
+validate,
+
+130
+00:04:52,036 --> 00:04:53,102
+and then plan,
+
+131
+00:04:53,102 --> 00:04:54,776
+on every pull request.
+
+132
+00:04:54,776 --> 00:04:57,972
+Add a linter like TFLint for more rules.
+
+133
+00:04:57,972 --> 00:04:59,799
+Apply only after review.
+
+134
+00:05:01,349 --> 00:05:02,885
+Five mistakes to avoid.
+
+135
+00:05:03,435 --> 00:05:05,888
+A secret in a tfvars file in Git.
+
+136
+00:05:06,438 --> 00:05:08,977
+Thinking sensitive means encrypted in the state.
+
+137
+00:05:09,527 --> 00:05:13,858
+Using workspaces to separate prod from dev with the same credentials.
+
+138
+00:05:14,408 --> 00:05:17,138
+Fixing drift by hand again, instead of in code.
+
+139
+00:05:17,688 --> 00:05:19,843
+Importing without running plan afterward.
+
+140
+00:05:21,393 --> 00:05:21,977
+Summary.
+
+141
+00:05:21,977 --> 00:05:25,629
+Use variable files or workspaces for environments.
+
+142
+00:05:25,629 --> 00:05:28,478
+Sensitive hides values from the screen,
+
+143
+00:05:28,478 --> 00:05:29,866
+not from the state.
+
+144
+00:05:29,866 --> 00:05:31,108
+Plan finds drift,
+
+145
+00:05:31,108 --> 00:05:32,495
+and apply fixes it.
+
+146
+00:05:32,495 --> 00:05:36,075
+Import brings existing resources under Terraform.
+
+147
+00:05:36,075 --> 00:05:36,659
+Run fmt,
+
+148
+00:05:36,659 --> 00:05:39,142
+validate and plan in the pipeline.
+
+149
+00:05:39,692 --> 00:05:40,567
+Quick check.
+
+150
+00:05:41,117 --> 00:05:43,784
+Is a sensitive variable encrypted in the state?
+
+151
+00:05:44,334 --> 00:05:45,784
+Which command shows drift?
+
+152
+00:05:46,334 --> 00:05:48,788
+What two checks fail a bad pull request early?
+
+153
+00:05:49,338 --> 00:05:53,007
+Objectives six, seven and eight of MC29 covered.
+
+154
+00:05:53,557 --> 00:05:55,626
+Pause the video, and answer out loud.
+
+155
+00:06:06,176 --> 00:06:11,062
+Next, the mastery lab. You build and safely destroy a Cloud Cart environment.
+
+156
+00:06:11,612 --> 00:06:14,982
+If this helped, like, share, and subscribe, so you do not miss it.

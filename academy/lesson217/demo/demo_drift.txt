@@ -1,0 +1,6 @@
+$ aws s3api put-bucket-tagging ...   (Environment=prod, set by hand)
+$ terraform plan
+  # aws_s3_bucket.app will be updated in-place
+          ~ "Environment" = "prod" -> "dev"
+          ~ "Environment" = "prod" -> "dev"
+Plan: 0 to add, 1 to change, 0 to destroy.

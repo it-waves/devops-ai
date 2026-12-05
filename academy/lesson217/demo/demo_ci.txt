@@ -1,0 +1,10 @@
+$ terraform fmt -check -recursive
+main.tf
+exit code: 3
+
+$ terraform validate
+Error: Reference to undeclared input variable
+  on main.tf line 5, in resource "terraform_data" "x":
+   5: resource "terraform_data" "x" { input = var.nme }
+An input variable with the name "nme" has not been declared. Did you mean
+"name"?

@@ -1,0 +1,5 @@
+$ terraform apply
+aws_s3_bucket.app: Modifications complete after 1s [id=lab217-app-3321eb9a]
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+$ terraform plan
+No changes. Your infrastructure matches the configuration.

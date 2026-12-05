@@ -1,0 +1,14 @@
+$ terraform workspace new dev
+Created and switched to workspace "dev"!
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+$ terraform workspace new prod
+Created and switched to workspace "prod"!
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+$ terraform workspace list
+  default
+  dev
+* prod
+
+$ ls terraform.tfstate.d
+dev
+prod

@@ -1,0 +1,35 @@
+Real Terraform code has to handle dev and prod, keep secrets safe, survive changes made by hand, and pass checks before anyone applies it. This lesson covers all four, with real commands and a real AWS demo of drift and import.
+
+What you will learn:
+• Environments with variable files (-var-file) and with workspaces
+• Sensitive variables: hidden on screen, but still in plain text in the state file
+• How to protect secrets: environment variables, secrets managers, a locked-down state bucket
+• Drift: a tag changed by hand on a real S3 bucket, found by terraform plan and fixed by apply
+• Import blocks: bringing an existing bucket under Terraform
+• Pipeline checks: terraform fmt -check, terraform validate, plan on every pull request
+• Beginner mistakes with secrets, workspaces, drift and import
+
+Chapters:
+0:00 Why environments, secrets and drift
+0:22 What to expect
+0:51 Environments: variable files
+1:29 Environments: workspaces
+1:59 Sensitive values and state
+2:42 Drift on real AWS
+3:25 Import an existing resource
+4:05 The AWS console
+4:23 Checks in a pipeline
+5:00 Beginner mistakes
+5:20 Summary
+
+DEMO STATUS: environments, sensitive values and the CI checks use real Terraform v1.17 with the local and terraform_data resources. Drift and import were run on real AWS (lab S3 buckets created and then destroyed, deletion verified). Account details are hidden in every frame.
+
+Covers MC29 objectives 6, 7 and 8 of the DevOps Engineering Bootcamp (Terraform).
+
+Previous: Terraform Modules and Remote State: S3 Backend and State Locking (Lesson 216): https://youtu.be/80pqADx-q-w
+Next: Terraform mastery lab: provision and destroy a CloudCart environment (Lesson 218).
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#Terraform #TerraformDrift #TerraformImport #AWS #DevOps #DevOpsSimplified
