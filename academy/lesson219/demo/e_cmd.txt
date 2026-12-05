@@ -1,0 +1,4 @@
+node1 | CHANGED | rc=0 >>
+node1
+node2 | CHANGED | rc=0 >>
+node2

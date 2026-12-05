@@ -1,0 +1,951 @@
+1
+00:00:00,500 --> 00:00:01,832
+You have ten servers.
+
+2
+00:00:01,832 --> 00:00:03,608
+They all need the same user,
+
+3
+00:00:03,608 --> 00:00:04,623
+the same folder,
+
+4
+00:00:04,623 --> 00:00:05,955
+the same config file.
+
+5
+00:00:05,955 --> 00:00:07,604
+Do you log in to each one,
+
+6
+00:00:07,604 --> 00:00:09,951
+and type the same commands ten times?
+
+7
+00:00:10,501 --> 00:00:11,287
+And next month,
+
+8
+00:00:11,287 --> 00:00:13,017
+when you need to change one line,
+
+9
+00:00:13,017 --> 00:00:14,222
+do you do it all again,
+
+10
+00:00:14,222 --> 00:00:16,005
+and hope that you do not miss one?
+
+11
+00:00:16,555 --> 00:00:18,483
+Ansible does it from one place,
+
+12
+00:00:18,483 --> 00:00:19,416
+to all of them,
+
+13
+00:00:19,416 --> 00:00:20,100
+over SSH,
+
+14
+00:00:20,100 --> 00:00:22,526
+with nothing to install on the servers.
+
+15
+00:00:22,526 --> 00:00:24,330
+In this lesson you set it up,
+
+16
+00:00:24,330 --> 00:00:26,320
+and you run your first commands,
+
+17
+00:00:26,320 --> 00:00:26,880
+for real.
+
+18
+00:00:28,430 --> 00:00:31,907
+Lesson 219, the first lesson of the Ansible domain.
+
+19
+00:00:32,457 --> 00:00:32,868
+First,
+
+20
+00:00:32,868 --> 00:00:33,621
+the pieces.
+
+21
+00:00:33,621 --> 00:00:34,785
+The control node,
+
+22
+00:00:34,785 --> 00:00:36,017
+the managed hosts,
+
+23
+00:00:36,017 --> 00:00:36,975
+the inventory,
+
+24
+00:00:36,975 --> 00:00:38,687
+and the SSH connection.
+
+25
+00:00:39,237 --> 00:00:44,954
+Then ad hoc commands, and the core modules. Ping, command, shell, file, copy, and facts.
+
+26
+00:00:45,504 --> 00:00:47,905
+Everything you see is real Ansible,
+
+27
+00:00:47,905 --> 00:00:49,552
+running over real SSH,
+
+28
+00:00:49,552 --> 00:00:50,992
+on two managed hosts.
+
+29
+00:00:50,992 --> 00:00:53,874
+They are two Linux accounts on my machine,
+
+30
+00:00:53,874 --> 00:00:55,109
+not cloud servers.
+
+31
+00:00:55,109 --> 00:00:57,579
+The commands work the same on yours.
+
+32
+00:00:59,129 --> 00:00:59,828
+The pieces.
+
+33
+00:00:59,828 --> 00:01:03,513
+The control node is the machine where you install Ansible,
+
+34
+00:01:03,513 --> 00:01:05,546
+and where you type the commands.
+
+35
+00:01:05,546 --> 00:01:06,308
+Your laptop,
+
+36
+00:01:06,308 --> 00:01:07,833
+or a small admin server.
+
+37
+00:01:08,383 --> 00:01:11,885
+The managed hosts are the machines you control.
+
+38
+00:01:11,885 --> 00:01:12,779
+Web servers,
+
+39
+00:01:12,779 --> 00:01:13,673
+app servers,
+
+40
+00:01:13,673 --> 00:01:14,418
+databases.
+
+41
+00:01:14,418 --> 00:01:16,728
+Ansible needs no agent on them.
+
+42
+00:01:16,728 --> 00:01:17,846
+It needs SSH,
+
+43
+00:01:17,846 --> 00:01:18,666
+and Python.
+
+44
+00:01:19,216 --> 00:01:21,906
+The inventory is the list of those hosts,
+
+45
+00:01:21,906 --> 00:01:22,562
+in groups.
+
+46
+00:01:22,562 --> 00:01:24,859
+And the modules are small programs.
+
+47
+00:01:24,859 --> 00:01:27,221
+Ansible copies a module to the host,
+
+48
+00:01:27,221 --> 00:01:27,746
+runs it,
+
+49
+00:01:27,746 --> 00:01:28,730
+and removes it.
+
+50
+00:01:29,280 --> 00:01:30,755
+So the flow is simple.
+
+51
+00:01:30,755 --> 00:01:32,365
+You write what you want.
+
+52
+00:01:32,365 --> 00:01:34,242
+Ansible connects over SSH,
+
+53
+00:01:34,242 --> 00:01:36,052
+runs a module on each host,
+
+54
+00:01:36,052 --> 00:01:37,728
+and reports what changed.
+
+55
+00:01:39,278 --> 00:01:40,209
+The inventory.
+
+56
+00:01:40,209 --> 00:01:41,074
+Here is mine,
+
+57
+00:01:41,074 --> 00:01:42,404
+in the INI format.
+
+58
+00:01:42,404 --> 00:01:44,532
+A group name in square brackets,
+
+59
+00:01:44,532 --> 00:01:46,062
+then one host per line.
+
+60
+00:01:46,612 --> 00:01:47,995
+Each host has a name,
+
+61
+00:01:47,995 --> 00:01:48,587
+node1,
+
+62
+00:01:48,587 --> 00:01:50,629
+and variables on the same line.
+
+63
+00:01:50,629 --> 00:01:51,419
+The address,
+
+64
+00:01:51,419 --> 00:01:52,407
+the SSH port,
+
+65
+00:01:52,407 --> 00:01:53,263
+and the user.
+
+66
+00:01:53,263 --> 00:01:54,316
+On real servers,
+
+67
+00:01:54,316 --> 00:01:56,226
+the address is the host name,
+
+68
+00:01:56,226 --> 00:01:58,004
+and the port is twenty two.
+
+69
+00:01:58,554 --> 00:02:00,253
+Groups can contain groups.
+
+70
+00:02:00,253 --> 00:02:01,887
+Servers has two children,
+
+71
+00:02:01,887 --> 00:02:02,671
+web and app.
+
+72
+00:02:02,671 --> 00:02:06,135
+And variables for a whole group go in a vars section.
+
+73
+00:02:06,135 --> 00:02:06,461
+Here,
+
+74
+00:02:06,461 --> 00:02:07,311
+the key file,
+
+75
+00:02:07,311 --> 00:02:08,879
+and an environment name.
+
+76
+00:02:09,429 --> 00:02:11,024
+Ask Ansible to show it.
+
+77
+00:02:11,024 --> 00:02:12,619
+ansible-inventory,
+
+78
+00:02:12,619 --> 00:02:13,728
+--graph,
+
+79
+00:02:13,728 --> 00:02:14,768
+draws the tree.
+
+80
+00:02:14,768 --> 00:02:19,136
+And --host shows every variable that node1 will get.
+
+81
+00:02:21,186 --> 00:02:24,256
+The same inventory can be written in YAML.
+
+82
+00:02:24,256 --> 00:02:24,938
+Both work.
+
+83
+00:02:24,938 --> 00:02:26,098
+Start with INI,
+
+84
+00:02:26,098 --> 00:02:28,418
+because it is the easiest to read.
+
+85
+00:02:29,968 --> 00:02:31,108
+The connection.
+
+86
+00:02:31,108 --> 00:02:33,007
+Ansible uses plain SSH,
+
+87
+00:02:33,007 --> 00:02:35,211
+the same one you use by hand.
+
+88
+00:02:35,211 --> 00:02:35,895
+So first,
+
+89
+00:02:35,895 --> 00:02:37,947
+make sure that SSH works.
+
+90
+00:02:38,497 --> 00:02:39,831
+Create a key pair,
+
+91
+00:02:39,831 --> 00:02:41,165
+with ssh-keygen.
+
+92
+00:02:41,165 --> 00:02:44,500
+Then put the public key on each managed host.
+
+93
+00:02:44,500 --> 00:02:46,056
+That is the one file,
+
+94
+00:02:46,056 --> 00:02:47,242
+authorized_keys,
+
+95
+00:02:47,242 --> 00:02:49,910
+in the .ssh folder of the user.
+
+96
+00:02:50,460 --> 00:02:51,945
+Test it by hand first.
+
+97
+00:02:51,945 --> 00:02:52,350
+SSH,
+
+98
+00:02:52,350 --> 00:02:52,823
+-i,
+
+99
+00:02:52,823 --> 00:02:53,363
+the key,
+
+100
+00:02:53,363 --> 00:02:53,970
+the port,
+
+101
+00:02:53,970 --> 00:02:55,658
+the user and the address,
+
+102
+00:02:55,658 --> 00:02:56,603
+and a command.
+
+103
+00:02:56,603 --> 00:02:59,574
+It prints the user name and the home folder,
+
+104
+00:02:59,574 --> 00:03:00,721
+with no password.
+
+105
+00:03:02,771 --> 00:03:03,750
+If this works,
+
+106
+00:03:03,750 --> 00:03:05,008
+Ansible will work.
+
+107
+00:03:05,008 --> 00:03:06,056
+If it does not,
+
+108
+00:03:06,056 --> 00:03:08,223
+Ansible will fail the same way,
+
+109
+00:03:08,223 --> 00:03:10,110
+so always test SSH first.
+
+110
+00:03:10,660 --> 00:03:11,442
+And a note.
+
+111
+00:03:11,442 --> 00:03:12,011
+Ansible,
+
+112
+00:03:12,011 --> 00:03:12,793
+by default,
+
+113
+00:03:12,793 --> 00:03:14,216
+checks the host key.
+
+114
+00:03:14,216 --> 00:03:14,856
+In a lab,
+
+115
+00:03:14,856 --> 00:03:16,420
+you can turn that off,
+
+116
+00:03:16,420 --> 00:03:17,913
+in ansible.cfg.
+
+117
+00:03:17,913 --> 00:03:19,051
+On real servers,
+
+118
+00:03:19,051 --> 00:03:19,833
+keep it on.
+
+119
+00:03:21,383 --> 00:03:23,001
+Now the first command.
+
+120
+00:03:23,001 --> 00:03:25,207
+An ad hoc command is one task,
+
+121
+00:03:25,207 --> 00:03:26,237
+run right now,
+
+122
+00:03:26,237 --> 00:03:27,193
+with no file.
+
+123
+00:03:27,193 --> 00:03:28,664
+The form is Ansible,
+
+124
+00:03:28,664 --> 00:03:29,399
+a pattern,
+
+125
+00:03:29,399 --> 00:03:29,914
+-m,
+
+126
+00:03:29,914 --> 00:03:30,723
+the module,
+
+127
+00:03:30,723 --> 00:03:31,532
+and -a,
+
+128
+00:03:31,532 --> 00:03:32,562
+the arguments.
+
+129
+00:03:33,112 --> 00:03:34,968
+The pattern says which hosts.
+
+130
+00:03:34,968 --> 00:03:36,312
+All means everything.
+
+131
+00:03:36,312 --> 00:03:37,144
+A group name,
+
+132
+00:03:37,144 --> 00:03:37,720
+like web,
+
+133
+00:03:37,720 --> 00:03:38,744
+means one group.
+
+134
+00:03:38,744 --> 00:03:40,472
+A host name means one host.
+
+135
+00:03:41,022 --> 00:03:42,100
+Start with ping.
+
+136
+00:03:42,100 --> 00:03:43,785
+It is not a network ping.
+
+137
+00:03:43,785 --> 00:03:44,593
+It connects,
+
+138
+00:03:44,593 --> 00:03:45,469
+finds Python,
+
+139
+00:03:45,469 --> 00:03:46,615
+and answers pong.
+
+140
+00:03:46,615 --> 00:03:48,165
+Both hosts say success,
+
+141
+00:03:48,165 --> 00:03:49,109
+changed false,
+
+142
+00:03:49,109 --> 00:03:49,446
+pong.
+
+143
+00:03:49,446 --> 00:03:51,198
+That is your health check.
+
+144
+00:03:53,248 --> 00:03:54,860
+Now the command module.
+
+145
+00:03:54,860 --> 00:03:55,911
+-m command,
+
+146
+00:03:55,911 --> 00:03:56,402
+-a,
+
+147
+00:03:56,402 --> 00:03:57,033
+whoami.
+
+148
+00:03:57,033 --> 00:04:00,047
+It runs on every host in the servers group,
+
+149
+00:04:00,047 --> 00:04:02,010
+and prints the user of each.
+
+150
+00:04:02,010 --> 00:04:02,640
+Node1,
+
+151
+00:04:02,640 --> 00:04:03,552
+and node2.
+
+152
+00:04:06,602 --> 00:04:08,751
+Now modules that change things.
+
+153
+00:04:08,751 --> 00:04:09,861
+The file module.
+
+154
+00:04:09,861 --> 00:04:10,207
+Path,
+
+155
+00:04:10,207 --> 00:04:10,831
+a folder,
+
+156
+00:04:10,831 --> 00:04:12,703
+and state equals directory.
+
+157
+00:04:12,703 --> 00:04:13,882
+On the first run,
+
+158
+00:04:13,882 --> 00:04:15,823
+both hosts say changed true.
+
+159
+00:04:15,823 --> 00:04:17,418
+The folder was created.
+
+160
+00:04:19,468 --> 00:04:21,735
+Run the exact same command again.
+
+161
+00:04:21,735 --> 00:04:23,108
+Now it says success,
+
+162
+00:04:23,108 --> 00:04:24,070
+changed false.
+
+163
+00:04:24,070 --> 00:04:25,993
+The folder is already right,
+
+164
+00:04:25,993 --> 00:04:27,573
+so Ansible did nothing.
+
+165
+00:04:27,573 --> 00:04:28,535
+Remember this.
+
+166
+00:04:28,535 --> 00:04:31,351
+It is the most important idea in Ansible.
+
+167
+00:04:33,401 --> 00:04:35,781
+The copy module works the same way.
+
+168
+00:04:35,781 --> 00:04:36,325
+Content,
+
+169
+00:04:36,325 --> 00:04:37,550
+and a destination.
+
+170
+00:04:37,550 --> 00:04:39,386
+The first run says changed.
+
+171
+00:04:39,386 --> 00:04:41,291
+The second run says success,
+
+172
+00:04:41,291 --> 00:04:43,875
+because the file is already identical.
+
+173
+00:04:45,925 --> 00:04:47,855
+Ansible does not run commands.
+
+174
+00:04:47,855 --> 00:04:49,206
+It describes a state,
+
+175
+00:04:49,206 --> 00:04:50,557
+a folder that exists,
+
+176
+00:04:50,557 --> 00:04:52,165
+a file with this content,
+
+177
+00:04:52,165 --> 00:04:53,323
+and makes it true,
+
+178
+00:04:53,323 --> 00:04:54,288
+only if needed.
+
+179
+00:04:55,838 --> 00:04:56,240
+Facts.
+
+180
+00:04:56,240 --> 00:04:58,117
+Every time Ansible connects,
+
+181
+00:04:58,117 --> 00:05:01,468
+the setup module can collect facts about the host.
+
+182
+00:05:01,468 --> 00:05:02,876
+The operating system,
+
+183
+00:05:02,876 --> 00:05:03,680
+the version,
+
+184
+00:05:03,680 --> 00:05:04,149
+memory,
+
+185
+00:05:04,149 --> 00:05:04,819
+addresses.
+
+186
+00:05:05,369 --> 00:05:06,730
+Run it with a filter,
+
+187
+00:05:06,730 --> 00:05:08,610
+to see only the distribution.
+
+188
+00:05:08,610 --> 00:05:09,063
+Ubuntu,
+
+189
+00:05:09,063 --> 00:05:10,878
+version twenty four oh four.
+
+190
+00:05:10,878 --> 00:05:11,267
+Later,
+
+191
+00:05:11,267 --> 00:05:15,673
+a playbook can use this to do different things on different systems.
+
+192
+00:05:16,223 --> 00:05:21,386
+In a playbook, these become variables. ansible_distribution, for example.
+
+193
+00:05:22,936 --> 00:05:26,435
+One more thing that surprises beginners. Command, and shell.
+
+194
+00:05:26,985 --> 00:05:30,133
+The command module runs the program directly.
+
+195
+00:05:30,133 --> 00:05:32,162
+It does not understand pipes.
+
+196
+00:05:32,162 --> 00:05:33,001
+I send echo,
+
+197
+00:05:33,001 --> 00:05:33,491
+a pipe,
+
+198
+00:05:33,491 --> 00:05:34,471
+and translate.
+
+199
+00:05:34,471 --> 00:05:36,080
+And it prints the text,
+
+200
+00:05:36,080 --> 00:05:36,709
+as it is.
+
+201
+00:05:36,709 --> 00:05:38,249
+The pipe was not used.
+
+202
+00:05:40,299 --> 00:05:45,632
+The shell module uses a shell. The same line prints HI in capitals. The pipe worked.
+
+203
+00:05:47,682 --> 00:05:49,294
+Use command by default.
+
+204
+00:05:49,294 --> 00:05:50,135
+It is safer.
+
+205
+00:05:50,135 --> 00:05:52,587
+Use shell only when you need pipes,
+
+206
+00:05:52,587 --> 00:05:53,498
+or redirects.
+
+207
+00:05:53,498 --> 00:05:55,741
+And always prefer a real module,
+
+208
+00:05:55,741 --> 00:05:57,002
+like file or copy,
+
+209
+00:05:57,002 --> 00:06:00,226
+because modules know whether anything changed.
+
+210
+00:06:00,776 --> 00:06:01,599
+Also notice,
+
+211
+00:06:01,599 --> 00:06:03,039
+command says changed,
+
+212
+00:06:03,039 --> 00:06:03,794
+every time.
+
+213
+00:06:03,794 --> 00:06:07,223
+Ansible cannot know if a command changed anything.
+
+214
+00:06:07,223 --> 00:06:08,115
+A module can.
+
+215
+00:06:09,665 --> 00:06:11,094
+Five beginner mistakes.
+
+216
+00:06:11,644 --> 00:06:13,948
+Not testing SSH by hand first.
+
+217
+00:06:14,498 --> 00:06:16,674
+Using shell, when a module exists.
+
+218
+00:06:17,224 --> 00:06:21,939
+A wrong host pattern. Ansible only warns, no hosts matched, and does nothing.
+
+219
+00:06:22,489 --> 00:06:25,689
+Keeping private keys in the inventory file, or in Git.
+
+220
+00:06:26,239 --> 00:06:28,842
+Turning off host key checking on real servers.
+
+221
+00:06:30,392 --> 00:06:30,961
+Summary.
+
+222
+00:06:30,961 --> 00:06:33,095
+The control node runs Ansible.
+
+223
+00:06:33,095 --> 00:06:36,012
+Managed hosts need only SSH and Python.
+
+224
+00:06:36,012 --> 00:06:38,573
+The inventory lists hosts in groups,
+
+225
+00:06:38,573 --> 00:06:39,640
+with variables.
+
+226
+00:06:39,640 --> 00:06:41,845
+Ad hoc commands run one module,
+
+227
+00:06:41,845 --> 00:06:43,410
+on a pattern of hosts.
+
+228
+00:06:43,410 --> 00:06:45,189
+Modules describe a state,
+
+229
+00:06:45,189 --> 00:06:46,540
+and report changed,
+
+230
+00:06:46,540 --> 00:06:48,888
+only when they changed something.
+
+231
+00:06:49,438 --> 00:06:50,313
+Quick check.
+
+232
+00:06:50,863 --> 00:06:52,655
+What do you need on a managed host?
+
+233
+00:06:53,205 --> 00:06:54,783
+What does changed false mean?
+
+234
+00:06:55,333 --> 00:06:57,488
+When do you use shell, instead of command?
+
+235
+00:06:58,038 --> 00:07:00,705
+Objectives one and two of MC30 covered.
+
+236
+00:07:01,255 --> 00:07:03,324
+Pause the video, and answer out loud.
+
+237
+00:07:13,874 --> 00:07:18,781
+Next, playbooks. Many tasks, in one file, with variables, handlers, and templates.
+
+238
+00:07:19,331 --> 00:07:22,701
+If this helped, like, share, and subscribe, so you do not miss it.

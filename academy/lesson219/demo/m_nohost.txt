@@ -1,0 +1,2 @@
+[WARNING]: Could not match supplied host pattern, ignoring: ghost
+[WARNING]: No hosts matched, nothing to do

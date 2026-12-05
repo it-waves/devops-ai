@@ -1,0 +1,4 @@
+node1 | CHANGED | rc=0 >>
+ 22:50:25 up 2 min,  0 user,  load average: 0.40, 0.14, 0.05
+node2 | CHANGED | rc=0 >>
+ 22:50:26 up 2 min,  0 user,  load average: 0.40, 0.14, 0.05

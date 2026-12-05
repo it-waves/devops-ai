@@ -1,0 +1,30 @@
+node2 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/local/bin/python3.13"
+    },
+    "changed": false,
+    "stat": {
+        "atime": 1796442587.5158546,
+        "attr_flags": "e",
+        "attributes": [
+            "extents"
+        ],
+        "block_size": 4096,
+        "blocks": 8,
+        "charset": "us-ascii",
+        "checksum": "5a9df691eb20c30422cb95fdba0a686d40665be5",
+        "ctime": 1796442586.5998545,
+        "dev": 65024,
+        "device_type": 0,
+        "disk_usage_bytes": 4096,
+        "executable": false,
+        "exists": true,
+        "gid": 30041,
+        "gr_name": "node2",
+        "inode": 2574701,
+        "isblk": false,
+        "ischr": false,
+        "isdir": false,
+        "isfifo": false,
+        "isgid": false,
+        "islnk": false,

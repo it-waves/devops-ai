@@ -1,0 +1,9 @@
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The '-o' argument is deprecated. This feature will be removed from ansible-core version 2.23. Use callback configuration to enable the oneline callback instead.
+[DEPRECATION WARNING]: oneline has been deprecated. Use another callback plugin, or vendor and/or move the oneline callback to a collection. This feature will be removed from ansible-core version 2.23.
+Origin: <unknown>
+
+oneline
+
+node2 | CHANGED => {"changed": true,"checksum": "5a9df691eb20c30422cb95fdba0a686d40665be5","dest": "/home/node2/labdir/hello.txt","gid": 30041,"group": "node2","md5sum": "bcf847ab88629ed5e9939f2673335263","mode": "0644","owner": "node2","size": 28,"src": "/home/node2/.ansible/tmp/ansible-tmp-1796442610.4268079-1526-266422141306795/.source.txt","state": "file","uid": 30041}
+node1 | CHANGED => {"changed": true,"checksum": "5a9df691eb20c30422cb95fdba0a686d40665be5","dest": "/home/node1/labdir/hello.txt","gid": 30040,"group": "node1","md5sum": "bcf847ab88629ed5e9939f2673335263","mode": "0644","owner": "node1","size": 28,"src": "/home/node1/.ansible/tmp/ansible-tmp-1796442610.4367886-1525-91562130091517/.source.txt","state": "file","uid": 30040}

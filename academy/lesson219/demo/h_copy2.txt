@@ -1,0 +1,9 @@
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The '-o' argument is deprecated. This feature will be removed from ansible-core version 2.23. Use callback configuration to enable the oneline callback instead.
+[DEPRECATION WARNING]: oneline has been deprecated. Use another callback plugin, or vendor and/or move the oneline callback to a collection. This feature will be removed from ansible-core version 2.23.
+Origin: <unknown>
+
+oneline
+
+node1 | SUCCESS => {"changed": false,"checksum": "5a9df691eb20c30422cb95fdba0a686d40665be5","dest": "/home/node1/labdir/hello.txt","gid": 30040,"group": "node1","mode": "0644","owner": "node1","path": "/home/node1/labdir/hello.txt","size": 28,"state": "file","uid": 30040}
+node2 | SUCCESS => {"changed": false,"checksum": "5a9df691eb20c30422cb95fdba0a686d40665be5","dest": "/home/node2/labdir/hello.txt","gid": 30041,"group": "node2","mode": "0644","owner": "node2","path": "/home/node2/labdir/hello.txt","size": 28,"state": "file","uid": 30041}

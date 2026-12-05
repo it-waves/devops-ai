@@ -1,0 +1,11 @@
+0:00 Why Ansible
+0:27 What to expect
+0:58 Control node, managed hosts, inventory
+1:38 The inventory
+2:29 The SSH connection
+3:20 Your first ad hoc commands
+4:06 Modules and changed false
+4:55 Facts
+5:22 command versus shell
+6:09 Beginner mistakes
+6:29 Summary

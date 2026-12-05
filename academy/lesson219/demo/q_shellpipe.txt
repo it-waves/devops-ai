@@ -1,0 +1,2 @@
+node1 | CHANGED | rc=0 >>
+HI

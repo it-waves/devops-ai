@@ -1,0 +1,36 @@
+Ansible lets you configure many servers from one place, over SSH, with nothing to install on them. This lesson sets up the pieces and runs real ad hoc commands on two managed hosts: what the control node is, how the inventory works, how the SSH connection works, and how modules report changed or not.
+
+What you will learn:
+• Control node, managed hosts, inventory and modules: the agentless model (SSH and Python)
+• Inventory in INI format: hosts, groups, groups of groups, group variables
+• ansible-inventory --graph and --host
+• The SSH connection: key pairs, authorized_keys, testing SSH by hand first
+• Ad hoc commands: ansible PATTERN -m MODULE -a "ARGUMENTS"
+• Modules: ping, command, shell, file, copy, setup (facts)
+• changed true on the first run, changed false on the second: describing a state
+• command versus shell, and beginner mistakes
+
+Chapters:
+0:00 Why Ansible
+0:27 What to expect
+0:58 Control node, managed hosts, inventory
+1:38 The inventory
+2:29 The SSH connection
+3:20 Your first ad hoc commands
+4:06 Modules and changed false
+4:55 Facts
+5:22 command versus shell
+6:09 Beginner mistakes
+6:29 Summary
+
+DEMO STATUS: everything shown ran with real ansible-core 2.22 over real SSH (key authentication) on two managed hosts. The managed hosts are two separate Linux accounts on separate SSH servers on one machine, not cloud servers; the commands work the same on any Linux hosts. Host key checking was turned off for the lab only.
+
+Covers MC30 objectives 1 and 2 of the DevOps Engineering Bootcamp (Ansible).
+
+Previous: Terraform Mastery Lab: Fix 5 Faults, Create It on Real AWS, Then Destroy It (Lesson 218): https://youtu.be/yT5LcrN3H78
+Next: Ansible playbooks: variables, tasks, handlers and templates (Lesson 220).
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#Ansible #AnsibleTutorial #DevOps #Automation #Linux #DevOpsSimplified
