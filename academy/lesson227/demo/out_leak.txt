@@ -1,0 +1,13 @@
+$ detect-secrets scan --all-files .env
+.env line 2 Secret Keyword
+--- step 1: revoke and rotate first (the leaked value is dead)
+--- step 2: remove it from the file, read it from the environment
+$ grep -c lab-leaked .env
+0
+--- step 3: but history still has it
+$ git log -S lab-leaked-pw --oneline
+f9af2fc remove password from file
+a14fa53 add config
+$ git show HEAD~1:.env | head -2
+DB_HOST=db.lab.local
+DB_PASSWORD=lab-leaked-pw-7391

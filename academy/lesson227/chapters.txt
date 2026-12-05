@@ -1,0 +1,10 @@
+0:00 Why certificates and configs fail
+0:25 What to expect
+0:51 Inspect a certificate
+1:44 Expiry check and renewal
+2:45 Test before you change
+3:45 Apply and roll back
+4:35 A leaked password
+5:48 Recovery checklist
+6:16 Beginner mistakes
+6:36 Summary

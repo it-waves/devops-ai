@@ -1,0 +1,34 @@
+An expired certificate takes a site down, an untested config change takes it down, and a leaked password takes it over. This lesson shows how to prevent all three with real tools: inspect and renew a certificate with openssl and check expiry with a monitor-friendly exit code, make configuration changes safely (test, diff, back up, apply, verify, roll back) on a real nginx, and recover from a leaked password in a git repository with detect-secrets, revoke-first rotation and an honest look at what git history keeps.
+
+What you will learn:
+• What a certificate contains and how to inspect it with openssl
+• openssl x509 -checkend: a one-line expiry check for monitoring, and renewal with the same key
+• Safe configuration changes: nginx -t, diff, backup, reload, verify and rollback
+• Why a valid change is not always a safe change
+• Leaked credential recovery: detect, revoke and rotate first, remove from code, prevent, write up
+• Why deleting the line is not recovery (git history still has it)
+• Beginner mistakes
+
+Chapters:
+0:00 Why certificates and configs fail
+0:25 What to expect
+0:51 Inspect a certificate
+1:44 Expiry check and renewal
+2:45 Test before you change
+3:45 Apply and roll back
+4:35 A leaked password
+5:48 Recovery checklist
+6:16 Beginner mistakes
+6:36 Summary
+
+DEMO STATUS: PARTIALLY VERIFIED. Every run in this lesson is a real tool on a lab machine (openssl, nginx, git, detect-secrets) with fake lab values. The self-signed lab certificate stands in for one signed by a certificate authority, and no AWS or Azure console was used in this lesson.
+
+Covers MC31 objectives 7 and 8 of the DevOps Engineering Bootcamp (Secrets and Configuration Management).
+
+Previous: Rotate and Revoke Secrets: Audit Trails and a Real Secret Store (Real Demo) (Lesson 226): https://youtu.be/oehyINBeCpU
+Next: The Secrets and Configuration mastery lab (Lesson 228).
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#Secrets #Certificates #OpenSSL #DevSecOps #DevOps #DevOpsSimplified

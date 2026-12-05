@@ -1,0 +1,4 @@
+exec(open('/home/claude/academy/lesson184/head.py').read().replace('184', '227'))
+RB = 'REAL SHELL  ·  real processes'
+_SP.update({'227':'two hundred twenty seven','226':'two hundred twenty six','228':'two hundred twenty eight','MC31':'M C thirty one','openssl':'open S S L','nginx':'engine X','TLS':'T L S','HTTPS':'H T T P S','CSR':'C S R','CA':'C A','PEM':'pem','DNS':'D N S','API':'A P I','AI':'A I','AWS':'A W S','CLI':'C L I','SSH':'S S H','URL':'U R L','IAM':'I A M','GitHub':'Git Hub','CloudCart':'Cloud Cart','x509':'X five oh nine','SAN':'S A N','RSA':'R S A','CI':'C I','ID':'I D','env':'E N V','gitignore':'git ignore'})
+def head(title, sub, t): return [El(T('Secrets  ·  Lesson 227', 'b', 30, ACC), 100, 120, t), El(T(title, 'x', 64), 100, 162, t + 0.1), El(T(sub, 'm', 32, MUTED, maxw=1200), 100, 245, t + 0.4)]

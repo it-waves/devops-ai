@@ -1,0 +1,18 @@
+$ openssl req -x509 -newkey rsa:2048 -nodes -keyout app.key -out app.crt -days 2 -subj "/CN=shop.lab.local"
+(certificate created)
+$ openssl x509 -in app.crt -noout -subject -dates
+subject=CN = shop.lab.local
+notBefore=Dec  5 13:59:22 2026 GMT
+notAfter=Dec  7 13:59:22 2026 GMT
+$ openssl x509 -in app.crt -noout -checkend 604800
+Certificate will expire
+exit code: 1
+$ openssl x509 -in app.crt -noout -checkend 3600
+Certificate will not expire
+exit code: 0
+--- renew: same key, new certificate, 90 days
+$ openssl x509 -in app_new.crt -noout -enddate
+notAfter=Mar  5 13:59:22 2027 GMT
+$ openssl x509 -in app_new.crt -noout -checkend 604800
+Certificate will not expire
+exit code: 0

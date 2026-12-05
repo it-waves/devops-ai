@@ -1,0 +1,21 @@
+$ nginx -t -p . -c nginx.conf
+nginx: the configuration file ./nginx.conf syntax is ok
+nginx: configuration file ./nginx.conf test is successful
+--- a risky edit: a typo (missing semicolon)
+$ diff nginx.conf nginx.new
+6c6
+<     listen 8080;
+---
+>     listen 8081
+$ nginx -t -p . -c nginx.new
+2026/12/05 08:59:31 [emerg] 269#269: invalid parameter "server_name" in ./nginx.new:7
+nginx: configuration file ./nginx.new test failed
+--- a safe edit: change the port, test, then apply
+$ diff nginx.conf nginx.new2
+6c6
+<     listen 8080;
+---
+>     listen 8081;
+$ nginx -t -p . -c nginx.new2
+nginx: the configuration file ./nginx.new2 syntax is ok
+nginx: configuration file ./nginx.new2 test is successful

@@ -1,0 +1,12 @@
+$ nginx -p . -c nginx.conf
+$ curl -s localhost:8080
+shop v1
+$ nginx -p . -c nginx.conf -s reload
+$ curl -s localhost:8081
+shop v1
+$ curl -s localhost:8080       (the old address, still used by clients)
+curl: connection refused
+--- roll back from the backup
+$ cp nginx.conf.bak nginx.conf && nginx -p . -c nginx.conf -s reload
+$ curl -s localhost:8080
+shop v1

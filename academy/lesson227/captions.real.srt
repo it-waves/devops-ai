@@ -1,0 +1,975 @@
+1
+00:00:00,500 --> 00:00:02,159
+It is two in the morning.
+
+2
+00:00:02,159 --> 00:00:03,287
+The shop is down.
+
+3
+00:00:03,287 --> 00:00:05,875
+Every customer sees a security warning.
+
+4
+00:00:05,875 --> 00:00:06,604
+The reason?
+
+5
+00:00:06,604 --> 00:00:08,064
+A certificate expired,
+
+6
+00:00:08,064 --> 00:00:09,524
+and nobody remembered.
+
+7
+00:00:10,074 --> 00:00:13,115
+This lesson makes sure that never happens to you.
+
+8
+00:00:13,115 --> 00:00:15,350
+You will inspect a real certificate,
+
+9
+00:00:15,350 --> 00:00:16,405
+check its expiry,
+
+10
+00:00:16,405 --> 00:00:17,212
+and renew it.
+
+11
+00:00:17,212 --> 00:00:19,943
+Then you will change a configuration safely,
+
+12
+00:00:19,943 --> 00:00:20,936
+with a way back.
+
+13
+00:00:20,936 --> 00:00:23,667
+And you will recover from a leaked password,
+
+14
+00:00:23,667 --> 00:00:24,474
+step by step.
+
+15
+00:00:26,024 --> 00:00:27,565
+Lesson 227,
+
+16
+00:00:27,565 --> 00:00:31,290
+the fourth lesson of the Secrets and Configuration domain,
+
+17
+00:00:31,290 --> 00:00:32,253
+MC31.
+
+18
+00:00:32,803 --> 00:00:33,176
+First,
+
+19
+00:00:33,176 --> 00:00:33,982
+certificates.
+
+20
+00:00:33,982 --> 00:00:34,851
+What they are,
+
+21
+00:00:34,851 --> 00:00:36,029
+how to inspect one,
+
+22
+00:00:36,029 --> 00:00:38,077
+and how to check when it expires.
+
+23
+00:00:38,077 --> 00:00:38,883
+Then renewal.
+
+24
+00:00:39,433 --> 00:00:41,546
+Then safe configuration changes.
+
+25
+00:00:41,546 --> 00:00:42,273
+Test first,
+
+26
+00:00:42,273 --> 00:00:43,197
+keep a backup,
+
+27
+00:00:43,197 --> 00:00:44,980
+and roll back if it breaks.
+
+28
+00:00:44,980 --> 00:00:45,574
+And last,
+
+29
+00:00:45,574 --> 00:00:47,951
+recovering from a leaked credential.
+
+30
+00:00:47,951 --> 00:00:50,527
+This covers objectives 7 and 8.
+
+31
+00:00:52,077 --> 00:00:54,748
+A certificate is a small file that says,
+
+32
+00:00:54,748 --> 00:00:57,219
+this public key belongs to this name.
+
+33
+00:00:57,219 --> 00:01:00,090
+It is what lets a browser trust a web site,
+
+34
+00:01:00,090 --> 00:01:02,628
+and encrypt the connection with TLS.
+
+35
+00:01:02,628 --> 00:01:04,297
+A certificate has a name,
+
+36
+00:01:04,297 --> 00:01:05,166
+a public key,
+
+37
+00:01:05,166 --> 00:01:06,434
+and an expiry date.
+
+38
+00:01:06,984 --> 00:01:08,143
+Let us make one.
+
+39
+00:01:08,143 --> 00:01:09,374
+I use OpenSSL,
+
+40
+00:01:09,374 --> 00:01:10,243
+a real tool,
+
+41
+00:01:10,243 --> 00:01:12,633
+installed on almost every server.
+
+42
+00:01:12,633 --> 00:01:15,095
+One command creates a private key,
+
+43
+00:01:15,095 --> 00:01:19,006
+and a certificate for the name shop.lab.local.
+
+44
+00:01:19,006 --> 00:01:21,251
+This one is valid for two days,
+
+45
+00:01:21,251 --> 00:01:23,496
+so the demo can show an expiry.
+
+46
+00:01:25,546 --> 00:01:26,547
+Now inspect it.
+
+47
+00:01:26,547 --> 00:01:28,149
+The subject is the name.
+
+48
+00:01:28,149 --> 00:01:29,683
+And here are two dates.
+
+49
+00:01:29,683 --> 00:01:30,417
+Not before,
+
+50
+00:01:30,417 --> 00:01:31,351
+and not after.
+
+51
+00:01:31,351 --> 00:01:32,752
+After that last date,
+
+52
+00:01:32,752 --> 00:01:34,954
+browsers reject this certificate.
+
+53
+00:01:37,004 --> 00:01:38,732
+The private key is a secret.
+
+54
+00:01:38,732 --> 00:01:40,768
+Treat it exactly like a password.
+
+55
+00:01:40,768 --> 00:01:42,372
+The certificate is public,
+
+56
+00:01:42,372 --> 00:01:43,852
+and it is fine to share.
+
+57
+00:01:45,402 --> 00:01:47,474
+Checking by eye does not scale.
+
+58
+00:01:47,474 --> 00:01:49,613
+OpenSSL has a check for this.
+
+59
+00:01:49,613 --> 00:01:50,282
+checkend,
+
+60
+00:01:50,282 --> 00:01:51,953
+with a number of seconds.
+
+61
+00:01:51,953 --> 00:01:53,356
+It asks one question,
+
+62
+00:01:53,356 --> 00:01:56,431
+will this certificate expire within that time?
+
+63
+00:01:56,981 --> 00:01:58,490
+I ask about seven days.
+
+64
+00:01:58,490 --> 00:01:59,408
+The answer is,
+
+65
+00:01:59,408 --> 00:02:00,195
+will expire,
+
+66
+00:02:00,195 --> 00:02:01,834
+and the exit code is one.
+
+67
+00:02:01,834 --> 00:02:05,835
+That is the signal for a monitoring script to raise an alert.
+
+68
+00:02:07,885 --> 00:02:09,229
+I ask about one hour.
+
+69
+00:02:09,229 --> 00:02:10,253
+Will not expire,
+
+70
+00:02:10,253 --> 00:02:11,213
+exit code zero.
+
+71
+00:02:11,213 --> 00:02:13,517
+Two days is long enough for an hour,
+
+72
+00:02:13,517 --> 00:02:14,733
+but not for a week.
+
+73
+00:02:16,783 --> 00:02:17,289
+Renewal.
+
+74
+00:02:17,289 --> 00:02:20,451
+We make a fresh request with the same private key,
+
+75
+00:02:20,451 --> 00:02:22,159
+and sign a new certificate,
+
+76
+00:02:22,159 --> 00:02:23,550
+valid for ninety days.
+
+77
+00:02:23,550 --> 00:02:24,752
+Now the check says,
+
+78
+00:02:24,752 --> 00:02:25,764
+will not expire.
+
+79
+00:02:27,814 --> 00:02:28,707
+In real life,
+
+80
+00:02:28,707 --> 00:02:32,141
+a certificate authority signs the new certificate,
+
+81
+00:02:32,141 --> 00:02:36,949
+and tools such as cert manager or an automatic client do this for you,
+
+82
+00:02:36,949 --> 00:02:38,528
+every sixty days or so.
+
+83
+00:02:38,528 --> 00:02:40,108
+The lesson is the same.
+
+84
+00:02:40,108 --> 00:02:41,138
+Monitor expiry.
+
+85
+00:02:41,138 --> 00:02:42,649
+Renew before it hurts.
+
+86
+00:02:42,649 --> 00:02:44,091
+Never rely on memory.
+
+87
+00:02:45,641 --> 00:02:47,619
+Now safe configuration changes.
+
+88
+00:02:47,619 --> 00:02:49,342
+Most outages are not hacks.
+
+89
+00:02:49,342 --> 00:02:52,660
+They are a change that someone made with confidence.
+
+90
+00:02:53,210 --> 00:02:55,449
+The safe routine has four steps.
+
+91
+00:02:55,449 --> 00:02:55,799
+Test,
+
+92
+00:02:55,799 --> 00:02:56,359
+back up,
+
+93
+00:02:56,359 --> 00:02:56,779
+apply,
+
+94
+00:02:56,779 --> 00:02:57,549
+and verify.
+
+95
+00:02:57,549 --> 00:02:59,439
+And always keep a way back.
+
+96
+00:02:59,989 --> 00:03:01,879
+Here is a real web server,
+
+97
+00:03:01,879 --> 00:03:02,533
+nginx,
+
+98
+00:03:02,533 --> 00:03:04,496
+and its configuration file.
+
+99
+00:03:04,496 --> 00:03:04,932
+First,
+
+100
+00:03:04,932 --> 00:03:05,514
+test it.
+
+101
+00:03:05,514 --> 00:03:09,876
+The command -t checks the file without running anything.
+
+102
+00:03:09,876 --> 00:03:10,457
+It says,
+
+103
+00:03:10,457 --> 00:03:11,402
+syntax is ok.
+
+104
+00:03:13,452 --> 00:03:14,621
+Now a risky edit.
+
+105
+00:03:14,621 --> 00:03:16,409
+I want to change the port.
+
+106
+00:03:16,409 --> 00:03:17,647
+But I make a typo,
+
+107
+00:03:17,647 --> 00:03:19,229
+and forget a semicolon.
+
+108
+00:03:19,229 --> 00:03:22,255
+The diff command shows exactly what changed,
+
+109
+00:03:22,255 --> 00:03:22,874
+one line.
+
+110
+00:03:22,874 --> 00:03:24,524
+Always look at the diff.
+
+111
+00:03:25,074 --> 00:03:26,318
+I test the new file.
+
+112
+00:03:26,318 --> 00:03:27,250
+The test fails,
+
+113
+00:03:27,250 --> 00:03:29,053
+and it points at the problem.
+
+114
+00:03:29,053 --> 00:03:30,483
+Because I tested first,
+
+115
+00:03:30,483 --> 00:03:31,354
+nothing broke.
+
+116
+00:03:31,354 --> 00:03:33,778
+The running server never saw this file.
+
+117
+00:03:35,828 --> 00:03:37,088
+Now the same change,
+
+118
+00:03:37,088 --> 00:03:37,781
+done right.
+
+119
+00:03:37,781 --> 00:03:39,230
+The semicolon is there.
+
+120
+00:03:39,230 --> 00:03:41,246
+The diff shows one small change.
+
+121
+00:03:41,246 --> 00:03:42,506
+And the test passes.
+
+122
+00:03:45,556 --> 00:03:47,121
+The server is running now,
+
+123
+00:03:47,121 --> 00:03:48,928
+on port 8080,
+
+124
+00:03:48,928 --> 00:03:49,951
+and answers with,
+
+125
+00:03:49,951 --> 00:03:50,975
+shop version 1.
+
+126
+00:03:51,525 --> 00:03:53,810
+I keep a backup of the working file.
+
+127
+00:03:53,810 --> 00:03:55,334
+Then I apply the change,
+
+128
+00:03:55,334 --> 00:03:56,032
+and reload.
+
+129
+00:03:56,032 --> 00:03:58,254
+A reload does not drop connections.
+
+130
+00:03:58,254 --> 00:03:59,461
+The new port works.
+
+131
+00:04:01,511 --> 00:04:03,263
+But look at the old address.
+
+132
+00:04:03,263 --> 00:04:04,452
+Connection refused.
+
+133
+00:04:04,452 --> 00:04:05,766
+Clients still use it,
+
+134
+00:04:05,766 --> 00:04:07,268
+and they are now broken.
+
+135
+00:04:07,268 --> 00:04:08,582
+The change was valid,
+
+136
+00:04:08,582 --> 00:04:09,834
+but it was not safe,
+
+137
+00:04:09,834 --> 00:04:11,836
+because nobody told the clients.
+
+138
+00:04:13,886 --> 00:04:14,451
+Rollback.
+
+139
+00:04:14,451 --> 00:04:15,896
+I copy the backup back,
+
+140
+00:04:15,896 --> 00:04:16,587
+and reload.
+
+141
+00:04:16,587 --> 00:04:18,471
+The old address answers again.
+
+142
+00:04:18,471 --> 00:04:20,419
+That is why we keep the backup.
+
+143
+00:04:20,419 --> 00:04:22,931
+A change without a way back is a gamble.
+
+144
+00:04:24,981 --> 00:04:26,346
+The habit to build.
+
+145
+00:04:26,346 --> 00:04:27,352
+Small changes.
+
+146
+00:04:27,352 --> 00:04:28,646
+Test before apply.
+
+147
+00:04:28,646 --> 00:04:30,155
+Backup before change.
+
+148
+00:04:30,155 --> 00:04:31,089
+Verify after.
+
+149
+00:04:31,089 --> 00:04:32,526
+And roll back first,
+
+150
+00:04:32,526 --> 00:04:33,963
+ask questions later.
+
+151
+00:04:35,513 --> 00:04:36,477
+Now the bad day.
+
+152
+00:04:36,477 --> 00:04:38,645
+Someone committed a password to git.
+
+153
+00:04:38,645 --> 00:04:39,790
+Treat it as leaked,
+
+154
+00:04:39,790 --> 00:04:40,633
+because it is.
+
+155
+00:04:40,633 --> 00:04:41,416
+Do not panic,
+
+156
+00:04:41,416 --> 00:04:42,681
+and follow the order.
+
+157
+00:04:43,231 --> 00:04:46,722
+Here is a lab repository with an environment file.
+
+158
+00:04:46,722 --> 00:04:48,467
+It holds a fake password.
+
+159
+00:04:48,467 --> 00:04:48,886
+First,
+
+160
+00:04:48,886 --> 00:04:49,375
+detect.
+
+161
+00:04:49,375 --> 00:04:50,073
+A scanner,
+
+162
+00:04:50,073 --> 00:04:51,120
+detect-secrets,
+
+163
+00:04:51,120 --> 00:04:52,238
+checks the file,
+
+164
+00:04:52,238 --> 00:04:54,960
+and finds a secret keyword on line two.
+
+165
+00:04:54,960 --> 00:04:56,008
+In a real team,
+
+166
+00:04:56,008 --> 00:04:57,823
+this runs on every commit.
+
+167
+00:04:59,873 --> 00:05:02,018
+Step one is to revoke and rotate.
+
+168
+00:05:02,018 --> 00:05:03,384
+Before anything else.
+
+169
+00:05:03,384 --> 00:05:05,334
+Put a new secret in the store,
+
+170
+00:05:05,334 --> 00:05:07,154
+switch the application over,
+
+171
+00:05:07,154 --> 00:05:08,649
+and retire the old one,
+
+172
+00:05:08,649 --> 00:05:10,535
+exactly like the last lesson.
+
+173
+00:05:10,535 --> 00:05:11,640
+From this moment,
+
+174
+00:05:11,640 --> 00:05:13,590
+the leaked value is worthless.
+
+175
+00:05:14,140 --> 00:05:14,721
+Step two.
+
+176
+00:05:14,721 --> 00:05:16,720
+Remove the value from the file,
+
+177
+00:05:16,720 --> 00:05:20,267
+and have the application fetch it from the environment,
+
+178
+00:05:20,267 --> 00:05:21,299
+or from a store.
+
+179
+00:05:21,299 --> 00:05:22,460
+I commit that fix.
+
+180
+00:05:23,010 --> 00:05:23,685
+Step three,
+
+181
+00:05:23,685 --> 00:05:25,465
+and this surprises beginners.
+
+182
+00:05:25,465 --> 00:05:26,999
+The history still has it.
+
+183
+00:05:26,999 --> 00:05:29,945
+Git log with the search flag finds both commits.
+
+184
+00:05:29,945 --> 00:05:32,215
+And git show prints the old password,
+
+185
+00:05:32,215 --> 00:05:33,442
+from the old commit.
+
+186
+00:05:35,492 --> 00:05:38,089
+So deleting the line is not recovery.
+
+187
+00:05:38,089 --> 00:05:38,931
+Rotation is.
+
+188
+00:05:38,931 --> 00:05:40,825
+Rewriting history can help,
+
+189
+00:05:40,825 --> 00:05:45,176
+but anyone who already cloned the repository keeps their copy.
+
+190
+00:05:45,176 --> 00:05:47,140
+That is why we revoke first.
+
+191
+00:05:48,690 --> 00:05:50,728
+Here is the recovery checklist,
+
+192
+00:05:50,728 --> 00:05:51,254
+to keep.
+
+193
+00:05:51,254 --> 00:05:51,517
+One.
+
+194
+00:05:51,517 --> 00:05:53,358
+Revoke or rotate the secret.
+
+195
+00:05:53,358 --> 00:05:53,621
+Two.
+
+196
+00:05:53,621 --> 00:05:55,002
+Check the audit logs,
+
+197
+00:05:55,002 --> 00:05:56,777
+to see whether it was used.
+
+198
+00:05:56,777 --> 00:05:57,172
+Three.
+
+199
+00:05:57,172 --> 00:05:58,750
+Remove it from the code,
+
+200
+00:05:58,750 --> 00:06:00,262
+and move it to a store.
+
+201
+00:06:00,262 --> 00:06:00,591
+Four.
+
+202
+00:06:00,591 --> 00:06:01,511
+Add a scanner,
+
+203
+00:06:01,511 --> 00:06:03,221
+so it cannot happen again.
+
+204
+00:06:03,221 --> 00:06:03,550
+Five.
+
+205
+00:06:03,550 --> 00:06:05,194
+Write down what happened,
+
+206
+00:06:05,194 --> 00:06:06,311
+and what changed.
+
+207
+00:06:06,861 --> 00:06:07,917
+Notice the order.
+
+208
+00:06:07,917 --> 00:06:09,655
+The damage is stopped first.
+
+209
+00:06:09,655 --> 00:06:11,144
+The cleanup comes after.
+
+210
+00:06:11,144 --> 00:06:12,262
+And the last step,
+
+211
+00:06:12,262 --> 00:06:13,069
+the write up,
+
+212
+00:06:13,069 --> 00:06:15,800
+is how a team learns without blaming anyone.
+
+213
+00:06:17,350 --> 00:06:18,779
+Five beginner mistakes.
+
+214
+00:06:19,329 --> 00:06:22,593
+Letting a certificate expire, because nobody monitors it.
+
+215
+00:06:23,143 --> 00:06:26,130
+Changing a configuration without testing it first.
+
+216
+00:06:26,680 --> 00:06:28,515
+No backup, so no rollback.
+
+217
+00:06:29,065 --> 00:06:31,582
+Deleting the leaked line, and calling it fixed.
+
+218
+00:06:32,132 --> 00:06:35,161
+Sharing the private key, instead of only the certificate.
+
+219
+00:06:36,711 --> 00:06:37,282
+Summary.
+
+220
+00:06:37,282 --> 00:06:39,067
+A certificate has a name,
+
+221
+00:06:39,067 --> 00:06:39,495
+a key,
+
+222
+00:06:39,495 --> 00:06:40,495
+and an expiry.
+
+223
+00:06:40,495 --> 00:06:41,708
+Check the expiry,
+
+224
+00:06:41,708 --> 00:06:42,851
+and renew early.
+
+225
+00:06:42,851 --> 00:06:45,421
+Change configuration in small steps.
+
+226
+00:06:45,421 --> 00:06:45,778
+Test,
+
+227
+00:06:45,778 --> 00:06:46,349
+back up,
+
+228
+00:06:46,349 --> 00:06:46,777
+apply,
+
+229
+00:06:46,777 --> 00:06:47,277
+verify,
+
+230
+00:06:47,277 --> 00:06:48,705
+and keep a way back.
+
+231
+00:06:48,705 --> 00:06:50,133
+When a secret leaks,
+
+232
+00:06:50,133 --> 00:06:51,061
+revoke first,
+
+233
+00:06:51,061 --> 00:06:52,060
+then clean up,
+
+234
+00:06:52,060 --> 00:06:52,988
+then prevent.
+
+235
+00:06:53,538 --> 00:06:54,413
+Quick check.
+
+236
+00:06:54,963 --> 00:06:59,592
+Which OpenSSL option tells you whether a certificate is about to expire?
+
+237
+00:07:00,142 --> 00:07:02,809
+Why test a configuration before applying it?
+
+238
+00:07:03,359 --> 00:07:06,538
+Why is deleting a leaked password from the file not enough?
+
+239
+00:07:07,088 --> 00:07:10,245
+Objectives seven and eight of MC31 covered.
+
+240
+00:07:10,795 --> 00:07:12,864
+Pause the video, and answer out loud.
+
+241
+00:07:23,414 --> 00:07:23,725
+Next,
+
+242
+00:07:23,725 --> 00:07:25,217
+lesson 228.
+
+243
+00:07:25,217 --> 00:07:29,132
+The mastery lab for the whole Secrets and Configuration domain.
+
+244
+00:07:29,682 --> 00:07:33,052
+If this helped, like, share, and subscribe, so you do not miss it.
