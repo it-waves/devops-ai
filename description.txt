@@ -1,0 +1,34 @@
+Where should a password come from if not from your code? This lesson shows environment configuration, injecting secrets with environment variables and files in real runs, what other users can see (the process list), file permissions, and least privilege with scoped machine identities.
+
+What you will learn:
+• Configuration per environment: same code, different values (the twelve-factor way)
+• Injecting a secret with an environment variable, and failing loudly when it is missing
+• Why a secret must never be a command line argument (it shows in the process list)
+• Secret files: chmod 600, and what another user can and cannot open
+• Machine identities, one identity per application, and least privilege
+• A scoped policy compared with a wildcard policy
+• Beginner mistakes
+
+Chapters:
+0:00 Why secrets arrive from outside
+0:20 What to expect
+0:45 Configuration per environment
+1:19 Inject secrets: a real run
+2:12 What other users can see
+2:55 Secret files and permissions
+3:30 Machine identities
+4:01 Least privilege: a scoped policy
+4:43 Beginner mistakes
+5:02 Summary
+
+DEMO STATUS: PARTIALLY VERIFIED. The environment variable run, the process list and the file permission demos are real shell runs with fake lab values. The cloud policy shown is an example that is explained and not run in this lesson.
+
+Covers MC31 objectives 3 and 4 of the DevOps Engineering Bootcamp (Secrets and Configuration Management).
+
+Previous: Secrets in Code: Why Deleting a Password Is Not Enough (Real Demo) (Lesson 224): https://youtu.be/IZsg4o0rvQo
+Next: Rotation, revocation, audit trails and a real secret store (Lesson 226).
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#Secrets #LeastPrivilege #DevSecOps #DevOps #Security #DevOpsSimplified

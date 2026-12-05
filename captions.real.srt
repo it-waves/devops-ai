@@ -1,0 +1,651 @@
+1
+00:00:00,500 --> 00:00:02,779
+Your code needs a database password.
+
+2
+00:00:02,779 --> 00:00:04,298
+Where does it come from?
+
+3
+00:00:04,298 --> 00:00:05,438
+Not from the code.
+
+4
+00:00:05,438 --> 00:00:06,261
+Not from git.
+
+5
+00:00:06,261 --> 00:00:08,160
+It has to arrive from outside,
+
+6
+00:00:08,160 --> 00:00:10,249
+at the moment the program starts.
+
+7
+00:00:10,799 --> 00:00:12,194
+This lesson shows how,
+
+8
+00:00:12,194 --> 00:00:13,145
+with real runs.
+
+9
+00:00:13,145 --> 00:00:15,681
+And then the second half of the problem.
+
+10
+00:00:15,681 --> 00:00:17,709
+Even a safe secret is dangerous,
+
+11
+00:00:17,709 --> 00:00:19,738
+if the wrong program can use it.
+
+12
+00:00:21,288 --> 00:00:22,796
+Lesson 225,
+
+13
+00:00:22,796 --> 00:00:26,598
+the second lesson of the Secrets and Configuration domain,
+
+14
+00:00:26,598 --> 00:00:27,581
+MC31.
+
+15
+00:00:28,131 --> 00:00:28,533
+First,
+
+16
+00:00:28,533 --> 00:00:31,414
+configuration that changes per environment,
+
+17
+00:00:31,414 --> 00:00:33,892
+and the environment variable pattern.
+
+18
+00:00:33,892 --> 00:00:34,964
+Then a real run,
+
+19
+00:00:34,964 --> 00:00:36,840
+with and without the secret.
+
+20
+00:00:36,840 --> 00:00:37,577
+Then files,
+
+21
+00:00:37,577 --> 00:00:38,649
+and permissions.
+
+22
+00:00:39,199 --> 00:00:40,487
+Then least privilege,
+
+23
+00:00:40,487 --> 00:00:42,328
+and scoped machine identities.
+
+24
+00:00:42,328 --> 00:00:44,660
+This covers objectives three and four.
+
+25
+00:00:46,210 --> 00:00:47,029
+One program,
+
+26
+00:00:47,029 --> 00:00:48,257
+many environments.
+
+27
+00:00:48,257 --> 00:00:49,076
+Your laptop,
+
+28
+00:00:49,076 --> 00:00:50,031
+a test server,
+
+29
+00:00:50,031 --> 00:00:51,055
+and production.
+
+30
+00:00:51,055 --> 00:00:52,488
+The code is the same.
+
+31
+00:00:52,488 --> 00:00:53,921
+The settings are not.
+
+32
+00:00:53,921 --> 00:00:54,535
+The port,
+
+33
+00:00:54,535 --> 00:00:55,968
+the database address,
+
+34
+00:00:55,968 --> 00:00:56,855
+the password.
+
+35
+00:00:57,405 --> 00:00:58,626
+The rule is simple.
+
+36
+00:00:58,626 --> 00:01:00,875
+Keep configuration out of the code.
+
+37
+00:01:00,875 --> 00:01:02,675
+Code is the same everywhere,
+
+38
+00:01:02,675 --> 00:01:05,245
+and the environment supplies the values.
+
+39
+00:01:05,245 --> 00:01:08,008
+Developers call this the twelve-factor way.
+
+40
+00:01:10,058 --> 00:01:13,057
+The simplest carrier is an environment variable.
+
+41
+00:01:13,057 --> 00:01:15,807
+The program asks the environment for a name,
+
+42
+00:01:15,807 --> 00:01:17,994
+and the platform decides the value.
+
+43
+00:01:19,544 --> 00:01:22,181
+Here is a small CloudCart start up script.
+
+44
+00:01:22,181 --> 00:01:24,630
+It takes the port from the environment,
+
+45
+00:01:24,630 --> 00:01:27,142
+with a default of eight thousand eighty.
+
+46
+00:01:27,142 --> 00:01:29,528
+And it requires the database password.
+
+47
+00:01:30,078 --> 00:01:32,026
+Run it with no password set.
+
+48
+00:01:32,026 --> 00:01:32,652
+It stops,
+
+49
+00:01:32,652 --> 00:01:33,973
+with a clear error.
+
+50
+00:01:33,973 --> 00:01:35,642
+DB_PASSWORD is not set.
+
+51
+00:01:35,642 --> 00:01:36,547
+This is good.
+
+52
+00:01:36,547 --> 00:01:41,833
+A program that fails loudly is better than one that runs with a bad default.
+
+53
+00:01:43,883 --> 00:01:45,307
+Now supply the values,
+
+54
+00:01:45,307 --> 00:01:46,926
+on the same command line.
+
+55
+00:01:46,926 --> 00:01:48,609
+Port nine thousand ninety,
+
+56
+00:01:48,609 --> 00:01:49,839
+and a lab password.
+
+57
+00:01:49,839 --> 00:01:51,847
+It starts on the port we chose,
+
+58
+00:01:51,847 --> 00:01:53,530
+and it knows the password,
+
+59
+00:01:53,530 --> 00:01:54,760
+sixteen characters.
+
+60
+00:01:54,760 --> 00:01:55,408
+Same code,
+
+61
+00:01:55,408 --> 00:01:56,832
+different environment.
+
+62
+00:01:58,882 --> 00:02:00,259
+On a real platform,
+
+63
+00:02:00,259 --> 00:02:02,143
+something else sets these.
+
+64
+00:02:02,143 --> 00:02:03,447
+A systemd service,
+
+65
+00:02:03,447 --> 00:02:04,896
+a container setting,
+
+66
+00:02:04,896 --> 00:02:06,345
+a Kubernetes secret,
+
+67
+00:02:06,345 --> 00:02:07,577
+or a CI variable.
+
+68
+00:02:07,577 --> 00:02:09,823
+The pattern is always the same.
+
+69
+00:02:09,823 --> 00:02:10,620
+Outside in,
+
+70
+00:02:10,620 --> 00:02:11,490
+at start up.
+
+71
+00:02:13,040 --> 00:02:15,121
+But how you pass a secret matters.
+
+72
+00:02:15,121 --> 00:02:17,018
+Watch what other users can see.
+
+73
+00:02:17,018 --> 00:02:20,507
+The process list shows the command line of every program.
+
+74
+00:02:21,057 --> 00:02:24,291
+I start a program with the password as an argument.
+
+75
+00:02:24,291 --> 00:02:26,130
+Now look at the process list.
+
+76
+00:02:26,130 --> 00:02:26,890
+There it is,
+
+77
+00:02:26,890 --> 00:02:27,778
+in plain text,
+
+78
+00:02:27,778 --> 00:02:29,554
+for everyone on the machine.
+
+79
+00:02:29,554 --> 00:02:32,534
+Never pass a secret as a command line argument.
+
+80
+00:02:34,584 --> 00:02:35,848
+Now the same secret,
+
+81
+00:02:35,848 --> 00:02:37,555
+as an environment variable.
+
+82
+00:02:37,555 --> 00:02:39,768
+The process list shows the program,
+
+83
+00:02:39,768 --> 00:02:40,843
+and nothing else.
+
+84
+00:02:40,843 --> 00:02:43,245
+The secret is not on the command line.
+
+85
+00:02:43,795 --> 00:02:45,871
+Environment variables are better,
+
+86
+00:02:45,871 --> 00:02:46,877
+but not perfect.
+
+87
+00:02:46,877 --> 00:02:49,267
+They are inherited by child processes,
+
+88
+00:02:49,267 --> 00:02:52,348
+and they show up in crash dumps and debug output.
+
+89
+00:02:52,348 --> 00:02:54,675
+So never print the whole environment.
+
+90
+00:02:56,225 --> 00:02:58,472
+The other common carrier is a file.
+
+91
+00:02:58,472 --> 00:03:01,041
+Many platforms mount a secret as a file,
+
+92
+00:03:01,041 --> 00:03:02,646
+and the program opens it.
+
+93
+00:03:03,196 --> 00:03:08,274
+Look at the permissions. The owner can open and change it. Nobody else has any access.
+
+94
+00:03:08,824 --> 00:03:09,359
+Test it,
+
+95
+00:03:09,359 --> 00:03:10,430
+as another user.
+
+96
+00:03:10,430 --> 00:03:11,902
+With open permissions,
+
+97
+00:03:11,902 --> 00:03:14,311
+another account prints the password.
+
+98
+00:03:14,311 --> 00:03:15,315
+That is a leak,
+
+99
+00:03:15,315 --> 00:03:16,586
+inside one machine.
+
+100
+00:03:16,586 --> 00:03:19,062
+Now restrict the file and the folder.
+
+101
+00:03:19,062 --> 00:03:20,334
+The same user gets,
+
+102
+00:03:20,334 --> 00:03:21,538
+permission denied.
+
+103
+00:03:23,588 --> 00:03:26,218
+That is least privilege in its smallest form.
+
+104
+00:03:26,218 --> 00:03:27,737
+Not who the secret is for,
+
+105
+00:03:27,737 --> 00:03:28,964
+but who can touch it.
+
+106
+00:03:30,514 --> 00:03:32,044
+Now the bigger picture.
+
+107
+00:03:32,044 --> 00:03:34,106
+Who is allowed to use a secret?
+
+108
+00:03:34,106 --> 00:03:37,698
+Every program that runs in your system is an identity.
+
+109
+00:03:37,698 --> 00:03:38,962
+A machine identity.
+
+110
+00:03:38,962 --> 00:03:40,159
+A service account,
+
+111
+00:03:40,159 --> 00:03:41,223
+or a cloud role.
+
+112
+00:03:41,773 --> 00:03:44,124
+The mistake is one powerful identity,
+
+113
+00:03:44,124 --> 00:03:45,458
+shared by everything.
+
+114
+00:03:45,458 --> 00:03:47,681
+If any one application is attacked,
+
+115
+00:03:47,681 --> 00:03:50,349
+the attacker holds the keys to everything.
+
+116
+00:03:50,899 --> 00:03:53,265
+Least privilege means the opposite.
+
+117
+00:03:53,265 --> 00:03:55,225
+One identity per application.
+
+118
+00:03:55,225 --> 00:03:58,537
+And each identity may do only what its job needs.
+
+119
+00:04:01,587 --> 00:04:04,112
+Here is what a scoped policy looks like.
+
+120
+00:04:04,112 --> 00:04:05,311
+This is an example,
+
+121
+00:04:05,311 --> 00:04:07,394
+written for a cloud secret store.
+
+122
+00:04:07,394 --> 00:04:09,224
+It is not run in this lesson.
+
+123
+00:04:09,774 --> 00:04:10,540
+One action,
+
+124
+00:04:10,540 --> 00:04:11,515
+get parameter.
+
+125
+00:04:11,515 --> 00:04:12,420
+One resource,
+
+126
+00:04:12,420 --> 00:04:15,414
+the CloudCart production database password.
+
+127
+00:04:15,414 --> 00:04:16,319
+Nothing else.
+
+128
+00:04:16,319 --> 00:04:19,173
+The application can fetch that one value.
+
+129
+00:04:19,173 --> 00:04:20,217
+It cannot list,
+
+130
+00:04:20,217 --> 00:04:20,705
+change,
+
+131
+00:04:20,705 --> 00:04:21,401
+or delete.
+
+132
+00:04:23,451 --> 00:04:25,288
+Compare that with a wildcard.
+
+133
+00:04:25,288 --> 00:04:26,112
+Every action,
+
+134
+00:04:26,112 --> 00:04:27,252
+on every resource.
+
+135
+00:04:27,252 --> 00:04:28,899
+It works on the first day,
+
+136
+00:04:28,899 --> 00:04:31,750
+and it is a disaster on the day of an attack.
+
+137
+00:04:33,800 --> 00:04:34,574
+A good habit.
+
+138
+00:04:34,574 --> 00:04:35,706
+Start with nothing.
+
+139
+00:04:35,706 --> 00:04:37,434
+Add one permission at a time,
+
+140
+00:04:37,434 --> 00:04:39,639
+when an error tells you it is needed.
+
+141
+00:04:39,639 --> 00:04:42,440
+And give identities a short life where you can.
+
+142
+00:04:43,990 --> 00:04:45,419
+Five beginner mistakes.
+
+143
+00:04:45,969 --> 00:04:48,743
+Passing a password as a command line argument.
+
+144
+00:04:49,293 --> 00:04:51,682
+Printing the whole environment, for debugging.
+
+145
+00:04:52,232 --> 00:04:54,493
+Secret files readable by everyone.
+
+146
+00:04:55,043 --> 00:04:57,902
+One shared identity, with wildcard permissions.
+
+147
+00:04:58,452 --> 00:05:01,332
+A default password in the code, so it always starts.
+
+148
+00:05:02,882 --> 00:05:03,415
+Summary.
+
+149
+00:05:03,415 --> 00:05:05,482
+Keep configuration out of code.
+
+150
+00:05:05,482 --> 00:05:07,283
+Inject secrets at start up,
+
+151
+00:05:07,283 --> 00:05:09,683
+with environment variables or files.
+
+152
+00:05:09,683 --> 00:05:11,417
+Never on the command line.
+
+153
+00:05:11,417 --> 00:05:12,817
+Lock the permissions.
+
+154
+00:05:12,817 --> 00:05:15,684
+And give each application its own identity,
+
+155
+00:05:15,684 --> 00:05:17,751
+with the least access it needs.
+
+156
+00:05:18,301 --> 00:05:19,176
+Quick check.
+
+157
+00:05:19,726 --> 00:05:23,331
+Why is a command line argument a bad way to pass a secret?
+
+158
+00:05:23,881 --> 00:05:25,524
+What does a scoped policy name?
+
+159
+00:05:26,074 --> 00:05:28,847
+Why should a program fail when the secret is missing?
+
+160
+00:05:29,397 --> 00:05:32,491
+Objectives three and four of MC31 covered.
+
+161
+00:05:33,041 --> 00:05:35,110
+Pause the video, and answer out loud.
+
+162
+00:05:45,660 --> 00:05:51,825
+Next, lesson 226. Rotation, revocation, audit trails, and a real secret store.
+
+163
+00:05:52,375 --> 00:05:55,746
+If this helped, like, share, and subscribe, so you do not miss it.
