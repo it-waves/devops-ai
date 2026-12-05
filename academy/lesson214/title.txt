@@ -1,0 +1,1 @@
+Terraform for Beginners: Infrastructure as Code, Providers, Resources and Variables | Lesson 214

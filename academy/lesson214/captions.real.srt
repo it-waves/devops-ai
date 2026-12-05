@@ -1,0 +1,963 @@
+1
+00:00:00,500 --> 00:00:04,962
+Imagine building a production network by clicking through a console.
+
+2
+00:00:04,962 --> 00:00:07,522
+Now imagine doing it again for testing.
+
+3
+00:00:07,522 --> 00:00:09,490
+And again for a second region.
+
+4
+00:00:09,490 --> 00:00:10,278
+Same clicks,
+
+5
+00:00:10,278 --> 00:00:11,721
+same chance of a typo.
+
+6
+00:00:12,271 --> 00:00:14,818
+Terraform lets you write what you want once,
+
+7
+00:00:14,818 --> 00:00:15,686
+in a text file,
+
+8
+00:00:15,686 --> 00:00:16,728
+and then build it,
+
+9
+00:00:16,728 --> 00:00:17,307
+change it,
+
+10
+00:00:17,307 --> 00:00:19,333
+or delete it with a single command.
+
+11
+00:00:19,883 --> 00:00:22,232
+In this lesson you learn how it thinks,
+
+12
+00:00:22,232 --> 00:00:23,377
+what a provider is,
+
+13
+00:00:23,377 --> 00:00:24,521
+what a resource is,
+
+14
+00:00:24,521 --> 00:00:26,148
+how it works out the order,
+
+15
+00:00:26,148 --> 00:00:28,678
+and how variables keep your code flexible.
+
+16
+00:00:28,678 --> 00:00:29,823
+With real commands,
+
+17
+00:00:29,823 --> 00:00:30,485
+not slides.
+
+18
+00:00:32,035 --> 00:00:35,619
+Lesson two fourteen, the first lesson of the Terraform domain.
+
+19
+00:00:36,169 --> 00:00:41,908
+We start with the idea, declarative infrastructure as code. Then providers and resources.
+
+20
+00:00:42,458 --> 00:00:43,564
+Then a real demo,
+
+21
+00:00:43,564 --> 00:00:45,321
+from init to plan to apply.
+
+22
+00:00:45,321 --> 00:00:47,013
+Then the dependency graph,
+
+23
+00:00:47,013 --> 00:00:47,664
+variables,
+
+24
+00:00:47,664 --> 00:00:48,185
+outputs,
+
+25
+00:00:48,185 --> 00:00:50,137
+and the two checking commands,
+
+26
+00:00:50,137 --> 00:00:51,439
+format and validate.
+
+27
+00:00:51,989 --> 00:00:53,158
+One honest note.
+
+28
+00:00:53,158 --> 00:00:55,642
+Real Terraform runs in every demo,
+
+29
+00:00:55,642 --> 00:00:58,492
+with local providers that write a file.
+
+30
+00:00:58,492 --> 00:01:01,634
+The AWS part runs against a local emulator,
+
+31
+00:01:01,634 --> 00:01:03,680
+and I will label it clearly.
+
+32
+00:01:05,230 --> 00:01:05,599
+First,
+
+33
+00:01:05,599 --> 00:01:06,398
+the big idea.
+
+34
+00:01:06,398 --> 00:01:08,857
+There are two ways to give instructions.
+
+35
+00:01:08,857 --> 00:01:09,840
+One is a recipe.
+
+36
+00:01:09,840 --> 00:01:10,639
+Do this step,
+
+37
+00:01:10,639 --> 00:01:11,561
+then this step,
+
+38
+00:01:11,561 --> 00:01:12,483
+then this step.
+
+39
+00:01:13,033 --> 00:01:15,292
+The other is a picture of the result.
+
+40
+00:01:15,292 --> 00:01:16,391
+I want one bucket,
+
+41
+00:01:16,391 --> 00:01:17,978
+with versioning turned on.
+
+42
+00:01:17,978 --> 00:01:20,725
+Declarative means you describe the end state,
+
+43
+00:01:20,725 --> 00:01:22,740
+and the tool works out the steps.
+
+44
+00:01:23,290 --> 00:01:24,082
+That matters,
+
+45
+00:01:24,082 --> 00:01:25,727
+because run a recipe twice,
+
+46
+00:01:25,727 --> 00:01:27,860
+and you may build everything twice.
+
+47
+00:01:27,860 --> 00:01:29,444
+Describe the result twice,
+
+48
+00:01:29,444 --> 00:01:32,003
+and Terraform sees that it already exists,
+
+49
+00:01:32,003 --> 00:01:33,039
+and does nothing.
+
+50
+00:01:33,589 --> 00:01:34,938
+And because it is text,
+
+51
+00:01:34,938 --> 00:01:36,286
+you can keep it in Git,
+
+52
+00:01:36,286 --> 00:01:36,872
+review it,
+
+53
+00:01:36,872 --> 00:01:38,983
+and rebuild the same thing anywhere.
+
+54
+00:01:38,983 --> 00:01:40,800
+That is infrastructure as code.
+
+55
+00:01:42,350 --> 00:01:45,802
+Terraform itself knows nothing about AWS or Azure.
+
+56
+00:01:45,802 --> 00:01:48,771
+It learns through plugins called providers.
+
+57
+00:01:49,321 --> 00:01:53,951
+A provider is the translator between Terraform and one service.
+
+58
+00:01:53,951 --> 00:01:55,494
+There is one for AWS,
+
+59
+00:01:55,494 --> 00:01:56,523
+one for Azure,
+
+60
+00:01:56,523 --> 00:01:57,919
+one for Kubernetes,
+
+61
+00:01:57,919 --> 00:01:59,241
+and hundreds more.
+
+62
+00:01:59,791 --> 00:02:01,812
+You declare which ones you need,
+
+63
+00:02:01,812 --> 00:02:03,137
+in a terraform block,
+
+64
+00:02:03,137 --> 00:02:06,105
+and Terraform downloads them when you run init.
+
+65
+00:02:06,105 --> 00:02:08,504
+For this lesson we use two small ones,
+
+66
+00:02:08,504 --> 00:02:09,577
+local and random.
+
+67
+00:02:09,577 --> 00:02:10,903
+They need no account,
+
+68
+00:02:10,903 --> 00:02:11,408
+no cost,
+
+69
+00:02:11,408 --> 00:02:12,229
+and no cloud.
+
+70
+00:02:12,779 --> 00:02:13,350
+At work,
+
+71
+00:02:13,350 --> 00:02:15,708
+the AWS provider signs in as you,
+
+72
+00:02:15,708 --> 00:02:18,352
+with single sign-on or an access key,
+
+73
+00:02:18,352 --> 00:02:20,495
+and acts on your real account.
+
+74
+00:02:20,495 --> 00:02:23,211
+Never write keys into the code itself.
+
+75
+00:02:24,761 --> 00:02:26,558
+Now the main building block,
+
+76
+00:02:26,558 --> 00:02:27,393
+the resource.
+
+77
+00:02:27,393 --> 00:02:29,190
+A resource block has a type,
+
+78
+00:02:29,190 --> 00:02:29,640
+a name,
+
+79
+00:02:29,640 --> 00:02:31,822
+and settings between curly braces.
+
+80
+00:02:32,372 --> 00:02:34,711
+Our first resource is a random pet.
+
+81
+00:02:34,711 --> 00:02:36,248
+Its type is random pet,
+
+82
+00:02:36,248 --> 00:02:37,518
+its name is suffix,
+
+83
+00:02:37,518 --> 00:02:38,587
+and one setting,
+
+84
+00:02:38,587 --> 00:02:39,322
+length two.
+
+85
+00:02:39,322 --> 00:02:41,460
+It makes a random two word name.
+
+86
+00:02:42,010 --> 00:02:43,914
+The second is a local file.
+
+87
+00:02:43,914 --> 00:02:45,184
+It has a filename,
+
+88
+00:02:45,184 --> 00:02:46,383
+and some content.
+
+89
+00:02:46,383 --> 00:02:47,864
+Look at the filename.
+
+90
+00:02:47,864 --> 00:02:50,544
+It uses random_pet.suffix.id.
+
+91
+00:02:51,094 --> 00:02:52,272
+That is a reference.
+
+92
+00:02:52,272 --> 00:02:54,629
+One resource reads a value from another.
+
+93
+00:02:54,629 --> 00:02:57,280
+And that single line will matter in a moment.
+
+94
+00:02:58,830 --> 00:02:59,797
+Time to run it,
+
+95
+00:02:59,797 --> 00:03:00,377
+for real.
+
+96
+00:03:00,377 --> 00:03:03,213
+Open a terminal in the folder with the file.
+
+97
+00:03:03,213 --> 00:03:04,953
+Step one is terraform init.
+
+98
+00:03:05,503 --> 00:03:07,502
+Init reads the terraform block,
+
+99
+00:03:07,502 --> 00:03:09,566
+and downloads the two providers.
+
+100
+00:03:09,566 --> 00:03:11,436
+Both are signed by HashiCorp.
+
+101
+00:03:11,436 --> 00:03:12,274
+Then it says,
+
+102
+00:03:12,274 --> 00:03:13,887
+successfully initialized.
+
+103
+00:03:15,937 --> 00:03:16,519
+Step two,
+
+104
+00:03:16,519 --> 00:03:17,749
+terraform validate.
+
+105
+00:03:17,749 --> 00:03:20,079
+It checks that the code makes sense,
+
+106
+00:03:20,079 --> 00:03:21,762
+without touching anything.
+
+107
+00:03:21,762 --> 00:03:23,510
+The configuration is valid.
+
+108
+00:03:24,060 --> 00:03:24,833
+Step three,
+
+109
+00:03:24,833 --> 00:03:25,888
+terraform plan.
+
+110
+00:03:25,888 --> 00:03:27,153
+This is a preview.
+
+111
+00:03:27,153 --> 00:03:28,630
+Two resources to add,
+
+112
+00:03:28,630 --> 00:03:29,895
+nothing to change,
+
+113
+00:03:29,895 --> 00:03:31,231
+nothing to destroy.
+
+114
+00:03:31,231 --> 00:03:33,340
+A plan never changes anything.
+
+115
+00:03:35,390 --> 00:03:36,294
+See the words,
+
+116
+00:03:36,294 --> 00:03:37,457
+known after apply.
+
+117
+00:03:37,457 --> 00:03:39,911
+Terraform cannot know the random name,
+
+118
+00:03:39,911 --> 00:03:40,945
+or the file ID,
+
+119
+00:03:40,945 --> 00:03:42,366
+until it creates them.
+
+120
+00:03:43,916 --> 00:03:44,140
+Now,
+
+121
+00:03:44,140 --> 00:03:45,540
+which one is built first?
+
+122
+00:03:45,540 --> 00:03:47,556
+You did not write an order anywhere.
+
+123
+00:03:47,556 --> 00:03:48,844
+Terraform works it out.
+
+124
+00:03:49,394 --> 00:03:51,871
+Because the file uses the random pet,
+
+125
+00:03:51,871 --> 00:03:53,813
+Terraform draws a dependency.
+
+126
+00:03:53,813 --> 00:03:56,558
+The local file depends on the random pet.
+
+127
+00:03:56,558 --> 00:03:58,500
+This is the dependency graph,
+
+128
+00:03:58,500 --> 00:04:00,509
+and terraform graph prints it.
+
+129
+00:04:01,059 --> 00:04:02,404
+Run terraform apply,
+
+130
+00:04:02,404 --> 00:04:03,817
+and confirm with yes.
+
+131
+00:04:03,817 --> 00:04:05,028
+Look at the order.
+
+132
+00:04:05,028 --> 00:04:07,181
+The random pet is created first,
+
+133
+00:04:07,181 --> 00:04:08,931
+and the local file second.
+
+134
+00:04:10,981 --> 00:04:11,715
+The result,
+
+135
+00:04:11,715 --> 00:04:12,383
+two added.
+
+136
+00:04:12,383 --> 00:04:15,388
+If two resources do not depend on each other,
+
+137
+00:04:15,388 --> 00:04:17,992
+Terraform builds them at the same time.
+
+138
+00:04:17,992 --> 00:04:20,263
+Dependencies come from references,
+
+139
+00:04:20,263 --> 00:04:21,465
+so use references,
+
+140
+00:04:21,465 --> 00:04:22,266
+not guesses.
+
+141
+00:04:23,816 --> 00:04:25,011
+Same workflow,
+
+142
+00:04:25,011 --> 00:04:26,120
+AWS provider.
+
+143
+00:04:26,120 --> 00:04:27,912
+This is a local demo,
+
+144
+00:04:27,912 --> 00:04:30,728
+on an emulator on my own machine,
+
+145
+00:04:30,728 --> 00:04:31,837
+not real AWS.
+
+146
+00:04:32,387 --> 00:04:33,763
+The code is a bucket,
+
+147
+00:04:33,763 --> 00:04:37,103
+and a versioning setting that points at the bucket.
+
+148
+00:04:37,103 --> 00:04:39,199
+Init downloads the AWS provider.
+
+149
+00:04:39,199 --> 00:04:40,378
+Validate is happy.
+
+150
+00:04:40,378 --> 00:04:43,587
+The graph shows versioning depends on the bucket.
+
+151
+00:04:44,137 --> 00:04:45,326
+Apply creates both,
+
+152
+00:04:45,326 --> 00:04:45,889
+in order.
+
+153
+00:04:45,889 --> 00:04:49,517
+And terraform state list shows what Terraform is tracking.
+
+154
+00:04:49,517 --> 00:04:52,457
+Those names are how it remembers what it built.
+
+155
+00:04:54,507 --> 00:04:55,029
+At work,
+
+156
+00:04:55,029 --> 00:04:57,310
+the only difference is the sign in.
+
+157
+00:04:57,310 --> 00:04:58,222
+Same commands,
+
+158
+00:04:58,222 --> 00:04:59,917
+against your real account,
+
+159
+00:04:59,917 --> 00:05:00,895
+with real cost.
+
+160
+00:05:00,895 --> 00:05:03,241
+That is why plan comes before apply,
+
+161
+00:05:03,241 --> 00:05:03,958
+every time.
+
+162
+00:05:05,508 --> 00:05:09,625
+Hard coded values make code rigid. Three small tools fix that.
+
+163
+00:05:10,175 --> 00:05:11,772
+A variable is an input.
+
+164
+00:05:11,772 --> 00:05:13,022
+Ours is shop_name,
+
+165
+00:05:13,022 --> 00:05:13,647
+a string,
+
+166
+00:05:13,647 --> 00:05:14,689
+with a default.
+
+167
+00:05:14,689 --> 00:05:17,258
+You refer to it as var.shop_name.
+
+168
+00:05:17,808 --> 00:05:19,908
+A local is a named calculation,
+
+169
+00:05:19,908 --> 00:05:21,331
+used inside the code.
+
+170
+00:05:21,331 --> 00:05:24,651
+Ours builds the greeting text from the shop_name.
+
+171
+00:05:24,651 --> 00:05:27,225
+An output is a result you want to see,
+
+172
+00:05:27,225 --> 00:05:28,377
+or use elsewhere.
+
+173
+00:05:28,377 --> 00:05:30,139
+Ours prints the file name.
+
+174
+00:05:30,689 --> 00:05:32,363
+Terraform output shows it,
+
+175
+00:05:32,363 --> 00:05:32,943
+any time.
+
+176
+00:05:32,943 --> 00:05:35,390
+Now watch what a different input does.
+
+177
+00:05:35,390 --> 00:05:37,579
+Plan with shop_name set to shopx.
+
+178
+00:05:38,129 --> 00:05:39,729
+The file must be replaced,
+
+179
+00:05:39,729 --> 00:05:42,560
+because the name and the content both changed.
+
+180
+00:05:42,560 --> 00:05:43,606
+The plan says it,
+
+181
+00:05:43,606 --> 00:05:44,775
+forces replacement.
+
+182
+00:05:44,775 --> 00:05:47,729
+Reading the plan is the skill that protects you.
+
+183
+00:05:50,779 --> 00:05:52,976
+Two commands you will run all day.
+
+184
+00:05:52,976 --> 00:05:55,107
+Terraform fmt tidies your layout.
+
+185
+00:05:55,107 --> 00:05:57,627
+Terraform validate checks your meaning.
+
+186
+00:05:58,177 --> 00:06:00,412
+Here is a badly laid out variable.
+
+187
+00:06:00,412 --> 00:06:03,502
+Fmt with the check option shows the difference,
+
+188
+00:06:03,502 --> 00:06:05,145
+the equals signs line up,
+
+189
+00:06:05,145 --> 00:06:06,723
+and the indent is fixed.
+
+190
+00:06:06,723 --> 00:06:09,484
+Teams run it so every file looks the same.
+
+191
+00:06:11,534 --> 00:06:12,274
+Now a typo.
+
+192
+00:06:12,274 --> 00:06:13,418
+I wrote shop_nam,
+
+193
+00:06:13,418 --> 00:06:14,832
+instead of shop_name.
+
+194
+00:06:14,832 --> 00:06:15,841
+Validate stops,
+
+195
+00:06:15,841 --> 00:06:17,053
+and even suggests,
+
+196
+00:06:17,053 --> 00:06:18,601
+did you mean shop_name.
+
+197
+00:06:18,601 --> 00:06:20,283
+That is a free proofread,
+
+198
+00:06:20,283 --> 00:06:21,966
+before anything is built.
+
+199
+00:06:25,016 --> 00:06:25,505
+Cleanup.
+
+200
+00:06:25,505 --> 00:06:26,055
+In a lab,
+
+201
+00:06:26,055 --> 00:06:27,704
+you delete what you create.
+
+202
+00:06:27,704 --> 00:06:29,292
+Terraform destroy does it,
+
+203
+00:06:29,292 --> 00:06:30,392
+in the safe order.
+
+204
+00:06:30,942 --> 00:06:32,937
+It deletes the local file first,
+
+205
+00:06:32,937 --> 00:06:34,183
+then the random pet,
+
+206
+00:06:34,183 --> 00:06:36,178
+the reverse of how it was built.
+
+207
+00:06:36,178 --> 00:06:37,237
+Destroy complete,
+
+208
+00:06:37,237 --> 00:06:38,110
+two destroyed.
+
+209
+00:06:40,160 --> 00:06:44,085
+The habit is the same as with every lab. Build, check, and delete.
+
+210
+00:06:45,635 --> 00:06:47,064
+Five beginner mistakes.
+
+211
+00:06:47,614 --> 00:06:49,748
+Skipping the plan, and applying blind.
+
+212
+00:06:50,298 --> 00:06:54,735
+Editing a resource in the console, then wondering why Terraform disagrees.
+
+213
+00:06:55,285 --> 00:06:57,610
+Putting keys or passwords inside the code.
+
+214
+00:06:58,160 --> 00:07:00,592
+Forgetting init after adding a provider.
+
+215
+00:07:01,142 --> 00:07:04,214
+Never running destroy on a lab, and paying for it later.
+
+216
+00:07:05,764 --> 00:07:06,345
+Summary.
+
+217
+00:07:06,345 --> 00:07:08,159
+Terraform is declarative.
+
+218
+00:07:08,159 --> 00:07:10,119
+Providers talk to services.
+
+219
+00:07:10,119 --> 00:07:12,587
+Resources are the building blocks.
+
+220
+00:07:12,587 --> 00:07:15,418
+References create the dependency graph.
+
+221
+00:07:15,418 --> 00:07:16,144
+Variables,
+
+222
+00:07:16,144 --> 00:07:18,902
+locals and outputs make code flexible.
+
+223
+00:07:18,902 --> 00:07:19,700
+Fmt tidies,
+
+224
+00:07:19,700 --> 00:07:20,862
+validate checks,
+
+225
+00:07:20,862 --> 00:07:21,878
+plan previews,
+
+226
+00:07:21,878 --> 00:07:22,821
+apply builds,
+
+227
+00:07:22,821 --> 00:07:23,983
+destroy removes.
+
+228
+00:07:24,533 --> 00:07:25,407
+Quick check.
+
+229
+00:07:25,957 --> 00:07:27,536
+What does declarative mean?
+
+230
+00:07:28,086 --> 00:07:30,923
+How does Terraform know which resource to build first?
+
+231
+00:07:31,473 --> 00:07:33,287
+Why do you run plan before apply?
+
+232
+00:07:33,837 --> 00:07:37,037
+Objectives covered, one and two of MC29.
+
+233
+00:07:37,587 --> 00:07:39,656
+Pause the video, and answer out loud.
+
+234
+00:07:50,206 --> 00:07:50,550
+Next,
+
+235
+00:07:50,550 --> 00:07:52,474
+the full workflow in detail,
+
+236
+00:07:52,474 --> 00:07:52,817
+init,
+
+237
+00:07:52,817 --> 00:07:53,161
+plan,
+
+238
+00:07:53,161 --> 00:07:53,573
+apply,
+
+239
+00:07:53,573 --> 00:07:54,398
+and destroy,
+
+240
+00:07:54,398 --> 00:07:56,734
+and what the state file really is.
+
+241
+00:07:57,284 --> 00:08:00,655
+If this helped, like, share, and subscribe, so you do not miss it.

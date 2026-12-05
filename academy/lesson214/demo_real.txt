@@ -1,0 +1,96 @@
+### init
+Initializing the backend...
+Initializing provider plugins...
+- Installing hashicorp/random v3.9.1...
+- Installed hashicorp/random v3.9.1 (signed by HashiCorp)
+- Installing hashicorp/local v2.9.1...
+- Installed hashicorp/local v2.9.1 (signed by HashiCorp)
+Terraform has been successfully initialized!
+### validate
+Success! The configuration is valid.
+
+### graph
+"local_file.welcome" [label="local_file.welcome"];
+"random_pet.suffix" [label="random_pet.suffix"];
+"local_file.welcome" -> "random_pet.suffix";
+### plan
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+Terraform will perform the following actions:
+  # local_file.welcome will be created
+  + resource "local_file" "welcome" {
+      + content              = "Welcome to cloudcart"
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = (known after apply)
+      + id                   = (known after apply)
+    }
+  # random_pet.suffix will be created
+  + resource "random_pet" "suffix" {
+      + id        = (known after apply)
+      + length    = 2
+      + separator = "-"
+    }
+Plan: 2 to add, 0 to change, 0 to destroy.
+Changes to Outputs:
+  + welcome_file = (known after apply)
+### validate typo
+Error: Reference to undeclared input variable
+  on main.tf line 14, in resource "local_file" "welcome":
+  14:   content  = "Welcome to ${var.shop_nam}"
+An input variable with the name "shop_nam" has not been declared. Did you
+mean "shop_name"?
+### fmt check
+main.tf
+--- old/main.tf
++++ new/main.tf
+@@ -1,4 +1,4 @@
+ variable "shop_name" {
+-type = string
+-    default   = "cloudcart"
++  type    = string
++  default = "cloudcart"
+ }
+main.tf
+after fmt:
+variable "shop_name" {
+  type    = string
+  default = "cloudcart"
+}
+### apply
+  + welcome_file = (known after apply)
+random_pet.suffix: Creating...
+random_pet.suffix: Creation complete after 0s [id=helped-spaniel]
+local_file.welcome: Creating...
+local_file.welcome: Creation complete after 0s [id=098960596d49a337f3ba535f94d21e599ce94248]
+Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+welcome_file = "./cloudcart-helped-spaniel.txt"
+### output
+welcome_file = "./cloudcart-helped-spaniel.txt"
+### ls
+cloudcart-helped-spaniel.txt
+Welcome to cloudcart
+### override
+  # local_file.welcome must be replaced
+      ~ content              = "Welcome to cloudcart" -> "Welcome to shopx" # forces replacement
+      ~ content_base64sha256 = "yWtg3NebSC22wuCKclKs3en7WyeBSXMnEhNXTSQ4og8=" -> (known after apply)
+      ~ content_base64sha512 = "zsM2oy1c9vWa+N1T+n1Ow0cW6ZYLDpI2Qzw0UZ8pt9W/H8K3dW3MlQWIDhZThDTHXgjGaThIR5zdxxoY2y9fGA==" -> (known after apply)
+      ~ content_md5          = "a87efe056c4d15ddafbd28050d084a2d" -> (known after apply)
+      ~ content_sha1         = "098960596d49a337f3ba535f94d21e599ce94248" -> (known after apply)
+      ~ content_sha256       = "c96b60dcd79b482db6c2e08a7252acdde9fb5b27814973271213574d2438a20f" -> (known after apply)
+      ~ content_sha512       = "cec336a32d5cf6f59af8dd53fa7d4ec34716e9960b0e9236433c34519f29b7d5bf1fc2b7756dcc9505880e16538434c75e08c6693848479cddc71a18db2f5f18" -> (known after apply)
+      ~ filename             = "./cloudcart-helped-spaniel.txt" -> "./shopx-helped-spaniel.txt" # forces replacement
+      ~ id                   = "098960596d49a337f3ba535f94d21e599ce94248" -> (known after apply)
+### destroy
+local_file.welcome: Destroying... [id=098960596d49a337f3ba535f94d21e599ce94248]
+local_file.welcome: Destruction complete after 0s
+random_pet.suffix: Destroying... [id=helped-spaniel]
+random_pet.suffix: Destruction complete after 0s
+Destroy complete! Resources: 2 destroyed.

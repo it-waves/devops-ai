@@ -1,0 +1,39 @@
+### init
+Initializing the backend...
+Initializing provider plugins...
+- Installing hashicorp/aws v6.75.0...
+- Installed hashicorp/aws v6.75.0 (signed by HashiCorp)
+Terraform has been successfully initialized!
+### validate
+Success! The configuration is valid.
+
+### graph
+"aws_s3_bucket_versioning.assets" -> "aws_s3_bucket.assets";
+### plan
+  # aws_s3_bucket.assets will be created
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "cloudcart-assets-demo"
+      + bucket_domain_name          = (known after apply)
+      + bucket_namespace            = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_region               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+### apply
+aws_s3_bucket.assets: Creating...
+aws_s3_bucket.assets: Creation complete after 1s [id=cloudcart-assets-demo]
+aws_s3_bucket_versioning.assets: Creating...
+aws_s3_bucket_versioning.assets: Creation complete after 1s [id=cloudcart-assets-demo]
+Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+### state list
+aws_s3_bucket.assets
+aws_s3_bucket_versioning.assets
+### destroy
+aws_s3_bucket_versioning.assets: Destroying... [id=cloudcart-assets-demo]
+aws_s3_bucket_versioning.assets: Destruction complete after 0s
+aws_s3_bucket.assets: Destroying... [id=cloudcart-assets-demo]
+aws_s3_bucket.assets: Destruction complete after 0s
+Destroy complete! Resources: 2 destroyed.

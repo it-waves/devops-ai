@@ -1,0 +1,13 @@
+0:00 Why Terraform
+0:31 What to expect
+1:04 Declarative infrastructure as code
+1:41 Providers
+2:24 Resources and references
+2:58 Real demo: init, validate, plan
+3:43 Dependency graph and apply
+4:23 AWS provider (local emulator)
+5:05 Variables, locals, outputs
+5:50 Format and validate
+6:24 Destroy and cleanup
+6:45 Beginner mistakes
+7:05 Summary

@@ -1,0 +1,37 @@
+Terraform lets you describe infrastructure in a text file and build, change or delete it with one command. In this first lesson of the Terraform domain you learn how it thinks, then run real commands: init, validate, plan, apply, graph and destroy.
+
+What you will learn:
+• Declarative infrastructure as code: describe the end state, not the steps
+• Providers: the plugins that let Terraform talk to AWS, Azure and more
+• Resources and references, and how a reference creates a dependency
+• The dependency graph: how Terraform decides what to build first
+• Variables, locals and outputs, and reading a plan that forces replacement
+• terraform fmt and terraform validate, with a real typo caught
+• Destroy and cleanup
+
+Chapters:
+0:00 Why Terraform
+0:31 What to expect
+1:04 Declarative infrastructure as code
+1:41 Providers
+2:24 Resources and references
+2:58 Real demo: init, validate, plan
+3:43 Dependency graph and apply
+4:23 AWS provider (local emulator)
+5:05 Variables, locals, outputs
+5:50 Format and validate
+6:24 Destroy and cleanup
+6:45 Beginner mistakes
+7:05 Summary
+
+DEMO STATUS: every demo on screen is real Terraform v1.17 running with the local and random providers (no account, no cost). The AWS provider segment runs against a local emulator, not real AWS, and is labelled that way in the video. At work, Terraform signs in with single sign-on or an access key and acts on your real account.
+
+Covers MC29 objectives 1 and 2 of the DevOps Engineering Bootcamp (Terraform).
+
+Previous: Mastery Lab: Fix an Exposed AWS Network (Lesson 213): https://youtu.be/-ljFuR4ZalU
+Next: Terraform workflow: init, plan, apply, destroy and state (Lesson 215).
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#Terraform #InfrastructureAsCode #IaC #DevOps #CloudEngineering #DevOpsSimplified
