@@ -1,0 +1,22 @@
+---
+- name: Fault 5 - write the config and reload
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Create the output folder
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/out"
+        state: directory
+
+    - name: Write the config
+      ansible.builtin.copy:
+        content: "env=lab\n"
+        dest: "{{ playbook_dir }}/out/p5.conf"
+      notify: Reload the app
+
+  handlers:
+    - name: Reload app
+      ansible.builtin.copy:
+        content: "reloaded\n"
+        dest: "{{ playbook_dir }}/out/p5.reloaded"

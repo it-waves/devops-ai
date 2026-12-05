@@ -1,0 +1,17 @@
+---
+- name: Fault 2 - write the CloudCart port
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    app_port: 8080
+  tasks:
+    - name: Create the output folder
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/out"
+        state: directory
+
+    - name: Write the port
+      ansible.builtin.copy:
+        content: "port={{ app_prt }}\n"
+        dest: "{{ playbook_dir }}/out/p2.txt"

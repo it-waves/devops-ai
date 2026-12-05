@@ -1,0 +1,15 @@
+---
+- name: Fault 1 - write the CloudCart banner
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Create the output folder
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/out"
+        state: directory
+
+    - name: Write the banner
+      ansible.builtin.copy:
+        content: "CloudCart v0.2.0\n"
+        dest: "{{ playbook_dir }}/out/p1.txt"

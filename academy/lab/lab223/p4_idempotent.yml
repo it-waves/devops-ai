@@ -1,0 +1,11 @@
+---
+- name: Fault 4 - write the CloudCart config
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Create the output folder
+      ansible.builtin.command: mkdir -p {{ playbook_dir }}/out
+
+    - name: Add the port line
+      ansible.builtin.shell: echo "port=8080" >> {{ playbook_dir }}/out/p4.conf

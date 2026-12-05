@@ -1,0 +1,15 @@
+---
+- name: Fault 3 - write the CloudCart environment name
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Create the output folder
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/out"
+        state: directory
+
+    - name: Write the environment name
+      ansible.builtin.copyy:
+        content: "env=lab\n"
+        dest: "{{ playbook_dir }}/out/p3.txt"
