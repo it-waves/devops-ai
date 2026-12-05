@@ -1,0 +1,10 @@
+0:00 Why secrets arrive from outside
+0:20 What to expect
+0:45 Configuration per environment
+1:19 Inject secrets: a real run
+2:12 What other users can see
+2:55 Secret files and permissions
+3:30 Machine identities
+4:01 Least privilege: a scoped policy
+4:43 Beginner mistakes
+5:02 Summary

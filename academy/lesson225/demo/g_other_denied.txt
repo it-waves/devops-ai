@@ -1,0 +1,1 @@
+cat: /tmp/inj225/db_password: Permission denied

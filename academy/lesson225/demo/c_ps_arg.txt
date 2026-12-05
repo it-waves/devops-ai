@@ -1,0 +1,1 @@
+python3 -c import time,sys;time.sleep(6) --db-password=lab-only-pw-1234
